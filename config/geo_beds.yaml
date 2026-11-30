@@ -1,0 +1,179 @@
+random_seed: 20261204
+query: '"Arabidopsis thaliana"[Organism] AND bed[Supplementary Files] AND gse[Entry
+  Type] AND ("2011"[PDAT] : "2025"[PDAT])'
+series:
+- accession: GSE181486
+  file: GSE181486_BTE1-ChIP_WT.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE181nnn/GSE181486/suppl/GSE181486_BTE1-ChIP_WT.bed.gz
+  local_path: data/raw/geo/GSE181486__GSE181486_BTE1-ChIP_WT.bed.gz
+  expected_sha256: 4dbe84cb77ed699b9e2f0cfc79546cda675682ce0ad832d432ce9c3dee2fc801
+  bytes: 17410
+  notes: GSE181486 (2022/06/28)
+- accession: GSE99587
+  file: GSE99587_BCOT_peaks.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99587/suppl/GSE99587_BCOT_peaks.bed.gz
+  local_path: data/raw/geo/GSE99587__GSE99587_BCOT_peaks.bed.gz
+  expected_sha256: 815fca13e510351ebee002bf9801fa6154eaf458db8eea7f6c64d98f4e7edc97
+  bytes: 93359
+  notes: GSE99587 (2017/07/12)
+- accession: GSE126929
+  file: GSE126929_CG_Balanced_greater_than_Lethal_paternal_excess.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE126nnn/GSE126929/suppl/GSE126929_CG_Balanced_greater_than_Lethal_paternal_excess.bed.gz
+  local_path: data/raw/geo/GSE126929__GSE126929_CG_Balanced_greater_than_Lethal_paternal_excess.bed.gz
+  expected_sha256: c6adc23917fc5b1c21e203fcc5dcc074b34cabc08b576ec877525b30c62f48da
+  bytes: 3985
+  notes: GSE126929 (2019/05/01)
+- accession: GSE80564
+  file: GSE80564_AT1G22640_MYB3_ABA_optimal_narrowPeak_p16.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE80nnn/GSE80564/suppl/GSE80564_AT1G22640_MYB3_ABA_optimal_narrowPeak_p16.bed.gz
+  local_path: data/raw/geo/GSE80564__GSE80564_AT1G22640_MYB3_ABA_optimal_narrowPeak_p16.bed.gz
+  expected_sha256: afcc1f0f4e2e2c5a36dd6410b0961cbb85011fc423e537baa82d743c75f7368b
+  bytes: 124099
+  notes: GSE80564 (2017/02/03)
+- accession: GSE261431
+  file: GSE261431_AtMYB67_binding_motif1_coords.fimo_qval_0.05.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261431/suppl/GSE261431_AtMYB67_binding_motif1_coords.fimo_qval_0.05.bed.gz
+  local_path: data/raw/geo/GSE261431__GSE261431_AtMYB67_binding_motif1_coords.fimo_qval_0.05.bed.gz
+  expected_sha256: 2ffcd081efb781ac5ebf8c4d363262c0305e8f32c281789aac95188884b6040c
+  bytes: 78133
+  notes: GSE261431 (2024/12/05)
+- accession: GSE155623
+  file: GSE155623_JMJ28_FLAG.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE155nnn/GSE155623/suppl/GSE155623_JMJ28_FLAG.bed.gz
+  local_path: data/raw/geo/GSE155623__GSE155623_JMJ28_FLAG.bed.gz
+  expected_sha256: 773c2bc4ff9852789da2ddb1d779ebefec8afe5461dcdba8477f0e1b3fac6db0
+  bytes: 207531
+  notes: GSE155623 (2021/03/30)
+- accession: GSE45213
+  file: GSE45213_SPL7_ChIPseq_peaks.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GSE45213/suppl/GSE45213_SPL7_ChIPseq_peaks.bed.gz
+  local_path: data/raw/geo/GSE45213__GSE45213_SPL7_ChIPseq_peaks.bed.gz
+  expected_sha256: 415ca7ba70bc139418fb6ee7f18e16dc30eb8bffb415490aef2ffc0b60ad3c59
+  bytes: 21697
+  notes: GSE45213 (2014/04/15)
+- accession: GSE71397
+  file: GSE71397_PRR5broad_peaks.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71397/suppl/GSE71397_PRR5broad_peaks.bed.gz
+  local_path: data/raw/geo/GSE71397__GSE71397_PRR5broad_peaks.bed.gz
+  expected_sha256: 2cc80bbd8a60780157c3b23d84994a5572102cd4cd3d07c066652ed47d8be963
+  bytes: 132549
+  notes: GSE71397 (2015/12/03)
+- accession: GSE166205
+  file: GSE166205_SEP3AGiAP1_seqDAPseq.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE166nnn/GSE166205/suppl/GSE166205_SEP3AGiAP1_seqDAPseq.bed.gz
+  local_path: data/raw/geo/GSE166205__GSE166205_SEP3AGiAP1_seqDAPseq.bed.gz
+  expected_sha256: 4efe45772ff2662637b7972f394fd57835d3362295dd55c817078532aeb162bb
+  bytes: 29579
+  notes: GSE166205 (2021/07/08)
+- accession: GSE115358
+  file: GSE115358_mTCP4_vs_Col.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE115nnn/GSE115358/suppl/GSE115358_mTCP4_vs_Col.bed.gz
+  local_path: data/raw/geo/GSE115358__GSE115358_mTCP4_vs_Col.bed.gz
+  expected_sha256: f1a162898cd436610fb5a8151055853dd9128c401fe8fc293cf04be0acd0aabe
+  bytes: 208701
+  notes: GSE115358 (2019/03/28)
+- accession: GSE197357
+  file: GSE197357_INPUT_NLP2-T0_peaks.qval2.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE197nnn/GSE197357/suppl/GSE197357_INPUT_NLP2-T0_peaks.qval2.bed.gz
+  local_path: data/raw/geo/GSE197357__GSE197357_INPUT_NLP2-T0_peaks.qval2.bed.gz
+  expected_sha256: 0ccfd1249033070b0f1989a68ae6992cb42735a716f0b15c1068eb0491ad3500
+  bytes: 1794
+  notes: GSE197357 (2023/02/08)
+- accession: GSE130290
+  file: GSE130290_PolV_peaks_q0.05_FC2.summit.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE130nnn/GSE130290/suppl/GSE130290_PolV_peaks_q0.05_FC2.summit.bed.gz
+  local_path: data/raw/geo/GSE130290__GSE130290_PolV_peaks_q0.05_FC2.summit.bed.gz
+  expected_sha256: 7417e615ff2f987ed1750459753dd3a75083f9240ca3fa59b1bc46c78bf8357a
+  bytes: 134005
+  notes: GSE130290 (2019/07/09)
+- accession: GSE155344
+  file: GSE155344_SNsp.peaks.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE155nnn/GSE155344/suppl/GSE155344_SNsp.peaks.bed.gz
+  local_path: data/raw/geo/GSE155344__GSE155344_SNsp.peaks.bed.gz
+  expected_sha256: a24614131b61178760f48920b944ddbfed1cc89327558422f900a8fb1f00fccd
+  bytes: 16264
+  notes: GSE155344 (2021/01/26)
+- accession: GSE71656
+  file: GSE71656_BRM_vs_Input_peaks_20_1.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71656/suppl/GSE71656_BRM_vs_Input_peaks_20_1.bed.gz
+  local_path: data/raw/geo/GSE71656__GSE71656_BRM_vs_Input_peaks_20_1.bed.gz
+  expected_sha256: 78f7ea7f7a835b5643421eb2abcab0fd4e8e100fc0b4a3f25e439021e0d54d9b
+  bytes: 48509
+  notes: GSE71656 (2016/12/20)
+- accession: GSE192568
+  file: GSE192568_all_samples_coverage_header.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE192nnn/GSE192568/suppl/GSE192568_all_samples_coverage_header.bed.gz
+  local_path: data/raw/geo/GSE192568__GSE192568_all_samples_coverage_header.bed.gz
+  expected_sha256: 52704bbd1ed0f135594711867e197da597fb30329baa7184ea9eff2b249dd351
+  bytes: 20752
+  notes: GSE192568 (2022/01/21)
+- accession: GSE243032
+  file: GSE243032_j01_epic2_peak.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE243nnn/GSE243032/suppl/GSE243032_j01_epic2_peak.bed.gz
+  local_path: data/raw/geo/GSE243032__GSE243032_j01_epic2_peak.bed.gz
+  expected_sha256: 2f14e1349c0666e087b7ab15f4f224382e694f28d3f20bf913c6367d78fe0866
+  bytes: 266136
+  notes: GSE243032 (2024/05/02)
+- accession: GSE34318
+  file: GSE34318_dhsites_region.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE34nnn/GSE34318/suppl/GSE34318_dhsites_region.bed.gz
+  local_path: data/raw/geo/GSE34318__GSE34318_dhsites_region.bed.gz
+  expected_sha256: 38fe0dfe123082a181a88dc85d47fc6ce227045f5c61b1d40d7fa1880bb63d62
+  bytes: 568216
+  notes: GSE34318 (2012/07/06)
+- accession: GSE275810
+  file: GSE275810_ChIP-seq_H2AZ_genes_islands_overlap.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE275nnn/GSE275810/suppl/GSE275810_ChIP-seq_H2AZ_genes_islands_overlap.bed.gz
+  local_path: data/raw/geo/GSE275810__GSE275810_ChIP-seq_H2AZ_genes_islands_overlap.bed.gz
+  expected_sha256: 0788cdb6211cb67b06910ec232a2ceb1954618aa42bf3cd7a37e23ca0da632a8
+  bytes: 292546
+  notes: GSE275810 (2024/12/11)
+- accession: GSE116287
+  file: GSE116287_Roots_WT_All_diffRepsFC1.2.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116287/suppl/GSE116287_Roots_WT_All_diffRepsFC1.2.bed.gz
+  local_path: data/raw/geo/GSE116287__GSE116287_Roots_WT_All_diffRepsFC1.2.bed.gz
+  expected_sha256: ad20efb73e61fb7b56d51538299c9cbc6db7bf398daf87119d7d43264f075e21
+  bytes: 5317
+  notes: GSE116287 (2018/09/27)
+- accession: GSE86459
+  file: GSE86459_hair_rep1_dsRNase_merged.CSAR_PPS_FDR05.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86459/suppl/GSE86459_hair_rep1_dsRNase_merged.CSAR_PPS_FDR05.bed.gz
+  local_path: data/raw/geo/GSE86459__GSE86459_hair_rep1_dsRNase_merged.CSAR_PPS_FDR05.bed.gz
+  expected_sha256: 07ed1e86a6f66a77c3117c4979c0300a1e713fdb680400d59673b54c910aed27
+  bytes: 259460
+  notes: GSE86459 (2017/04/21)
+- accession: GSE132563
+  file: GSE132563_pHDA6_GFP.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132563/suppl/GSE132563_pHDA6_GFP.bed.gz
+  local_path: data/raw/geo/GSE132563__GSE132563_pHDA6_GFP.bed.gz
+  expected_sha256: 41b63bc26333616c6c31e261ebeef0a726e646a3ad2576474531574578e3e17b
+  bytes: 59133
+  notes: GSE132563 (2021/03/30)
+- accession: GSE129523
+  file: GSE129523_col-0.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129523/suppl/GSE129523_col-0.bed.gz
+  local_path: data/raw/geo/GSE129523__GSE129523_col-0.bed.gz
+  expected_sha256: c07bf98241329e12604d7dee68401218ac7102e2e3850410907b1c56257c5e90
+  bytes: 342220
+  notes: GSE129523 (2019/10/29)
+- accession: GSE250329
+  file: GSE250329_tss.csRNAseq.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250329/suppl/GSE250329_tss.csRNAseq.bed.gz
+  local_path: data/raw/geo/GSE250329__GSE250329_tss.csRNAseq.bed.gz
+  expected_sha256: ee723c6d5045bbf60a191784602e9ad582a9f9c7a85b73ce74225fad65b29f1f
+  bytes: 489365
+  notes: GSE250329 (2024/02/01)
+- accession: GSE209640
+  file: GSE209640_Accessibility_decreased_in_h3.3ko.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE209nnn/GSE209640/suppl/GSE209640_Accessibility_decreased_in_h3.3ko.bed.gz
+  local_path: data/raw/geo/GSE209640__GSE209640_Accessibility_decreased_in_h3.3ko.bed.gz
+  expected_sha256: 3d9ea0453f7d78684142fa5e278b954c0385bae95b9ef804a848314ef622b09b
+  bytes: 73416
+  notes: GSE209640 (2022/12/01)
+- accession: GSE64245
+  file: GSE64245_peaks_p35SLFY.bed.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64245/suppl/GSE64245_peaks_p35SLFY.bed.gz
+  local_path: data/raw/geo/GSE64245__GSE64245_peaks_p35SLFY.bed.gz
+  expected_sha256: 385ad3357c81fd6aa420c3bccd2e94d9828f2dd32c319fc38f632ccb12e85275
+  bytes: 29224
+  notes: GSE64245 (2016/04/08)

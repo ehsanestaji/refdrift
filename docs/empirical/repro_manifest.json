@@ -1,0 +1,107 @@
+{
+  "datasets": [
+    {
+      "id": "a0_summary",
+      "path": "data/derived/day1/a0_summary.json",
+      "sha256": "534e88f0094794b1e5ee6801c621b44d64ad0fa35b1ed3298d663d88bee8ebcf",
+      "provenance": "real_public",
+      "accession": "PRJEB100887"
+    },
+    {
+      "id": "a0_locus_map",
+      "path": "data/derived/tair12_locus_transition_map.tsv",
+      "sha256": "450dbdffb3fd6781f637a5f57122bd7bb8a94eda391231655bda167b6c088ac7",
+      "provenance": "real_public",
+      "accession": "PRJEB100887"
+    },
+    {
+      "id": "a1_confirmatory",
+      "path": "data/derived/a1/arm_a1_confirmatory_summary.json",
+      "sha256": "cdbb0a7eb1a9ebf8a1ececd3117aba6a698b00ed5ae70605ea4fefb480416a05",
+      "provenance": "real_public",
+      "accession": "PMCID"
+    },
+    {
+      "id": "a1_oa_rep",
+      "path": "data/derived/corpus_oa_representativeness.json",
+      "sha256": "8e03823720f22d97b694a6097cbb871a5e862235f94057f9dac2cbcc756bc1e9",
+      "provenance": "real_public",
+      "accession": "PMCID"
+    },
+    {
+      "id": "a1_validation",
+      "path": "data/derived/validation/validation_summary.json",
+      "sha256": "370c8231fe40caa282b76b3cf8e10439091a051aa38ed2878c22c7193c0474fd",
+      "provenance": "real_public",
+      "accession": "PRJEB100887"
+    },
+    {
+      "id": "a2_coordinates",
+      "path": "data/derived/coordinates/arm_a2_summary.json",
+      "sha256": "4b1ee1906c35981be0acaa0dc9536e26f97d26f229ba65de8d1078b2acad468b",
+      "provenance": "real_public",
+      "accession": "Col-CC.v2"
+    },
+    {
+      "id": "a3_databases",
+      "path": "data/derived/a3/arm_a3_databases.json",
+      "sha256": "5ca829dba88fad311a950e391c1179541d18a3f2b69c73348368743fdf278ecc",
+      "provenance": "real_public",
+      "accession": "UP000006548"
+    },
+    {
+      "id": "a4_enrichment",
+      "path": "data/derived/a4/arm_a4_summary.json",
+      "sha256": "f0d6c50bec762c93607c1da694283856738eb417cfd6407f93cbc8c14c89d43f",
+      "provenance": "real_public",
+      "accession": "UP000006548"
+    }
+  ],
+  "headline_anchors": {
+    "a0_removed_pct": {
+      "value": 0.19623209055647906,
+      "format": ".2f",
+      "percent": true
+    },
+    "a1_affected_list_pct": {
+      "value": 0.47534516765285995,
+      "format": ".1f",
+      "percent": true
+    },
+    "a1_primary_list_pct": {
+      "value": 0.5164835164835165,
+      "format": ".1f",
+      "percent": true
+    },
+    "a2_snp_fail_pct": {
+      "value": 0.00176,
+      "format": ".2f",
+      "percent": true
+    },
+    "a2_liftoff_diff_pct": {
+      "value": 0.4069794163028134,
+      "format": ".2f",
+      "percent": true
+    },
+    "a3_ensembl_stale_pct": {
+      "value": 0.13229691532505838,
+      "format": ".2f",
+      "percent": true
+    },
+    "a3_uniprot_stale_pct": {
+      "value": 0.04134029590948651,
+      "format": ".2f",
+      "percent": true
+    },
+    "a4_any_shift_pct": {
+      "value": 0.89,
+      "format": ".1f",
+      "percent": true
+    },
+    "a4_fixedbg_shift_pct": {
+      "value": 0.66,
+      "format": ".1f",
+      "percent": true
+    }
+  }
+}

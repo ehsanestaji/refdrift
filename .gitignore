@@ -1,0 +1,36 @@
+# Downloaded and derived data (never commit third-party data)
+data/raw/
+data/derived/
+data/cache/
+
+# Credentials and local environment
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+neo4j.conf
+
+# Python / uv / pytest / ruff / local tool envs
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# OS / editor / LaTeX build intermediates and local submission/outreach working files
+.DS_Store
+.academic-suite.json
+.licenses/
+docs/submission/
+docs/outreach/
+paper/cover_letter.*
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

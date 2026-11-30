@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{lineno}
+\usepackage[numbers,sort&compress]{natbib}
+
+\input{numbers}
+
+\definecolor{upscblue}{HTML}{1F4E79}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=upscblue,
+  citecolor=upscblue,
+  urlcolor=upscblue,
+  pdftitle={Identifier and coordinate drift across the Arabidopsis TAIR12 reference transition},
+  pdfauthor={Ehsan Estaji and Jian-Feng Mao}
+}
+\setlength{\emergencystretch}{2em}
+
+\title{TAIR12 retires, reassigns, or merges a gene named in one in \AOneOneInN{} published \textit{Arabidopsis} gene lists}
+\author{
+Ehsan Estaji\textsuperscript{1,$\dag$}
+\href{https://orcid.org/0009-0005-0838-228X}{\small(ORCID 0009-0005-0838-228X)} \quad
+Jian-Feng Mao\textsuperscript{1,$\dag$}
+\href{https://orcid.org/0000-0001-9735-8516}{\small(ORCID 0000-0001-9735-8516)} \\[6pt]
+\small \textsuperscript{1}Ume{\aa} Plant Science Centre,
+Department of Plant Physiology, Ume{\aa} University,
+SE-901\,87 Ume{\aa}, Sweden \\[4pt]
+\small \textsuperscript{$\dag$}Correspondence:
+       \href{mailto:ehsan.estaji@umu.se}{\texttt{ehsan.estaji@umu.se}},
+       \href{mailto:jianfeng.mao@umu.se}{\texttt{jianfeng.mao@umu.se}}
+}
+\date{}
+
+\begin{document}
+\linenumbers
+\maketitle
+
+\begin{abstract}
+In November 2026, The Arabidopsis Information Resource replaced Araport11 on the TAIR10 assembly with TAIR12 on the telomere-to-telomere Col-CC.v2 assembly as its default \textit{Arabidopsis thaliana} genome annotation, shifting every nuclear chromosome coordinate and retiring or reassigning thousands of locus identifiers. What this reference transition leaves stale across published supplementary gene lists, deposited genomic intervals, and public molecular databases had not been measured. Across \AOneQualifyingLists{} supplementary nuclear gene lists extracted from a stratified random sample of \AOnePapersAttempted{} open-access articles published between 2010 and 2026, \AOneAffectedPct{}\% (\AOneAffectedLists{} of \AOneQualifyingLists{}; \AOnePrimaryPct{}\% among primary identifier columns) contain at least one locus identifier that TAIR12 retired, reassigned to repetitive sequence, or merged. In \AFourLists{} affected gene lists tested offline for functional enrichment, full transition to TAIR12 altered the ten highest-ranked ontology terms or moved at least one term across the five percent false discovery rate threshold in \AFourAnyShiftPct{}\% of lists (\AFourCtrlShiftPct{}\% across unaffected control lists from nuclear background shrinkage alone, and \AFourFixedBgShiftPct{}\% from query-identifier mapping under a fixed background). Sequence-checked coordinate liftover from TAIR10 to Col-CC.v2 succeeded on more than 99.5\% of euchromatic variants, exons, introns, and deposited peaks, whereas \ATwoLiftoffPct{}\% of lifted Araport11 gene models diverged from TAIR12 re-annotations. Public databases still carry \AThreeUniprotPct{}\% to \AThreeRefSeqPct{}\% stale pre-TAIR12 identifiers. We release a sequence-checked transition map, chromosome-alias-aware liftover chains, and an audit utility, and recommend explicit annotation-version reporting.
+\end{abstract}
+
+\section{Introduction}
+Reference genome assemblies and gene annotations are revised periodically as sequencing technologies resolve repetitive regions and transcriptomics refines exon boundaries. For \textit{Arabidopsis thaliana}, the TAIR10 nuclear assembly \citep{lamesch2012} paired with the Araport11 re-annotation \citep{cheng2017} served as the community reference standard for more than a decade, building upon the initial Columbia-0 sequence \citep{agi2000}. Practically every published \textit{Arabidopsis} transcriptomic, epigenomic, genetic, and proteomic study from 2011 through 2026 reported results using Arabidopsis Genome Initiative (AGI) locus codes (\texttt{AT[1-5]Gxxxxx}) and TAIR10 chromosome coordinates.
+
+In November 2026, The Arabidopsis Information Resource (TAIR) switched its default genome assembly and annotation to TAIR12 on the telomere-to-telomere Community-Consensus assembly Col-CC.v2 (\texttt{GCA\_028009825.2}; annotated International Nucleotide Sequence Database Collaboration release \texttt{GCA\_978657495.1}, BioProject \texttt{PRJEB100887}) \citep{reiser2024,reiser2026}. Closure of the five centromeric satellite arrays and nucleolus organizer ribosomal DNA (rDNA) tracts \citep{naish2021} expanded the nuclear assembly from 119.15~Mb in TAIR10 to 142.48~Mb in Col-CC.v2, altering the genomic coordinates of every nuclear feature. Although TAIR retained existing five-digit AGI codes wherever homology permitted, long-read transcript evidence and repeat masking led to the retirement, repeat reassignment, or merging of thousands of Araport11 nuclear loci and the addition of thousands of newly annotated genes.
+
+Prior literature audits have quantified distinct classes of genomic metadata decay. Ziemann et al.\ \citep{ziemann2016} and Abeysooriya et al.\ \citep{abeysooriya2021} demonstrated that spreadsheet auto-formatting corrupts human and plant gene symbols into calendar dates, while noting that structured locus identifiers such as AGI codes largely resist date conversion. Wadi et al.\ \citep{wadi2016} showed that multi-year lag in pathway database updates distorts functional enrichment results in human cohorts, and Kanduri et al.\ \citep{kanduri2017} reported that genomic track deposits frequently omit assembly build identifiers. Yet the empirical exposure of published literature, coordinate deposits, and molecular databases to an organism-wide reference switch that preserves locus syntax while retiring loci and shifting all coordinates remains unmeasured.
+
+Here we execute a pre-registered, four-arm audit of the Araport11-to-TAIR12 transition across: (i) all \AZeroAraportTotal{} Araport11 nuclear AGI loci; (ii) \AOneQualifyingLists{} published supplementary gene lists sampled across 2010--2026; (iii) sequence-checked coordinate liftover across single-nucleotide polymorphisms (SNPs), exons, splice-site introns, deposited peak tracks, and lifted gene models; (iv) five public molecular databases; and (v) downstream Gene Ontology (GO) enrichment analyses.
+
+\section{Results}
+
+\subsection{Locus transitions between Araport11 and TAIR12}
+Comparing the public RefSeq Araport11 annotation on TAIR10.1 (\texttt{GCF\_000001735.4}) against the public INSDC TAIR12 annotation on Col-CC.v2 (\texttt{GCA\_978657495.1}) partitioned all \AZeroAraportTotal{} Araport11 nuclear AGI loci into six mutually exclusive classes (Table~\ref{tab:a0}; Fig.~\ref{fig:f1}). Only \AZeroUnchanged{} nuclear loci (\AZeroUnchangedPct{}\%) retained an identical transcript, untranslated region (UTR), and coding sequence (CDS) structure in TAIR12. A further \AZeroModelChanged{} loci (\AZeroModelChangedPct{}\%) kept their AGI identifier under an updated gene model, comprising \AZeroModelUtrOnly{} loci whose 5$'$-anchored CDS exons and biotype remained invariant (UTR or isoform count updates only) and \AZeroModelCdsBiotype{} loci with altered CDS boundaries or biotype reclassifications.
+
+\begin{table}[htbp]
+\centering
+\caption{Transition classification of all \AZeroAraportTotal{} Araport11 nuclear AGI loci in TAIR12 (\texttt{GCA\_978657495.1}).}
+\label{tab:a0}
+\input{table1_rows}
+\end{table}
+
+Crucially for identifier stability, \AZeroRemovedTotal{} Araport11 nuclear AGI loci (\AZeroRemovedPct{}\%) are absent as distinct active AGI genes in TAIR12: \AZeroRetired{} (\AZeroRetiredPct{}\%) were retired without a repeat or merge target, \AZeroReassigned{} (\AZeroReassignedPct{}\%) mapped with $\ge 90\%$ sequence identity and $\ge 50\%$ query coverage to TAIR12 centromeric satellite, mobile element, or \texttt{AT[1-5]R} rRNA annotations, and \AZeroMerged{} overlapped a retained neighbor locus. Conversely, TAIR12 introduced \AZeroNewTairTwelve{} nuclear \texttt{AT[1-5]G} loci absent from Araport11 (\AZeroFiveDigitNew{} five-digit codes plus three four-digit codes: \texttt{AT1G3408}, \texttt{AT1G3695}, \texttt{AT3G4412}), yielding \AZeroTairTwelveTotal{} top-level nuclear \texttt{AT[1-5]G} genes (\AZeroFiveDigitTotal{} five-digit) alongside \AZeroAtRTotal{} \texttt{AT[1-5]R} loci (\AZeroAtRRrnaBiotype{} with \texttt{rRNA} biotype).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_a0_alluvial.pdf}
+\caption{Alluvial mapping from Araport11 nuclear gene biotypes ($N = \AZeroAraportTotal{}$) and newly introduced TAIR12 nuclear loci ($N = \AZeroNewTairTwelve{}$) to TAIR12 transition outcomes.}
+\label{fig:f1}
+\end{figure}
+
+\subsection{Stale identifiers in published supplementary gene lists and enrichment consequences}
+Across 2010--2026, Europe PMC indexed \AllHitsTotal{} \textit{Arabidopsis thaliana} articles, of which \OAHitsTotal{} (\OASharePct{}\%) were open access and \OASupplHitsTotal{} carried supplementary files \citep{ferguson2021}. Excluding \AOneNonPmcidExcluded{} records lacking a \texttt{PMCID} and all 45 Day-1 pilot \texttt{PMCID}s left \EligibleNonPilotPapers{} eligible open-access articles across the 17 publication years. From our pre-registered stratified random sample of \AOnePapersAttempted{} articles (50 per year), \AOneArchivesDownloaded{} supplementary packages were retrieved via the NIH PMC Open Access Subset and Europe PMC (\AOneOversizedSkipped{} archives $>40$~MB skipped; 0 HTTP errors), yielding \AOnePapersWithLists{} articles containing \AOneQualifyingLists{} qualifying nuclear gene lists ($\ge 10$ distinct nuclear AGIs per table column) and \AOneGeneMentionsTotal{} nuclear AGI entries (Fig.~\ref{fig:f2}; Supplementary Table~S1). Independent cross-verification on the confirmatory corpus confirmed \ValAgiMatch{} of \ValAgiTotal{} randomly sampled AGIs against NCBI RefSeq/INSDC feature tables (100\%; Clopper-Pearson 95\% confidence interval [CI] [\ValAgiLowPct{}\%, 100\%]) and \ValListMatch{} of \ValListTotal{} sampled lists via an independent raw-file column parser (100\%; 95\% CI [\ValListLowPct{}\%, 100\%]).
+
+Overall, \AOneAffectedPct{}\% of published nuclear gene lists (\AOneAffectedLists{} / \AOneQualifyingLists{}; one in \AOneOneInN{} lists; Wilson 95\% CI [\AOneWilsonLow{}\%, \AOneWilsonHigh{}\%]; paper-clustered bootstrap 95\% CI [\AOneBootLow{}\%, \AOneBootHigh{}\%]) contained at least one AGI identifier that was retired, reassigned to repetitive sequence, or merged in TAIR12 (Fig.~\ref{fig:f2}A--B). Restricting the analysis to pre-registered primary identifier columns ($\ge 50\%$ AGI row density and non-descriptive headers) yielded \AOnePrimaryPct{}\% affected lists (\AOnePrimaryAffected{} / \AOnePrimaryTotal{}; Wilson 95\% CI [\AOnePrimaryWilsonLow{}\%, \AOnePrimaryWilsonHigh{}\%]; cluster bootstrap 95\% CI [\AOnePrimaryBootLow{}\%, \AOnePrimaryBootHigh{}\%]). At the article level, \AOneAffectedPapersPct{}\% of papers contributing gene lists (\AOneAffectedPapers{} / \AOnePapersWithLists{}; Wilson 95\% CI [\AOnePaperWilsonLow{}\%, \AOnePaperWilsonHigh{}\%]) had at least one affected list. Per-gene entry staleness was \AOneGeneMentionsPct{}\% (\AOneGeneMentionsAffected{} / \AOneGeneMentionsTotal{}), illustrating how a low per-locus rate compounds across multi-gene tables, while \AOneModelChangedListsPct{}\% of lists (\AOneModelChangedLists{} / \AOneQualifyingLists{}) contained at least one model-changed locus. Exposure remained stable across functional categories (differentially expressed genes \AOneDegPct{}\%, proteomics \AOneProtPct{}\%, pathway/cluster lists \AOneClusterPct{}\%, ChIP/DAP targets \AOneChipPct{}\%, unspecified \AOneUnspecPct{}\%) and across publication years (annual logistic odds ratio \AOneTrendORPerYear{}, paper-clustered bootstrap 95\% CI [\AOneTrendORBootLow{}, \AOneTrendORBootHigh{}], $P = \AOneTrendPval{}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_gene_lists.pdf}
+\caption{Exposure of published \textit{Arabidopsis} supplementary gene lists ($N = \AOneQualifyingLists{}$ lists across \AOnePapersWithLists{} articles, 2010--2026) to TAIR12 locus retirement, repeat reassignment, or merging. (A) Annual share of affected lists with Wilson 95\% CIs and logistic regression trend. (B) Comparison of per-entry, primary-column, all-list, and per-paper exposure (bars: unclustered Wilson 95\% CIs; paper-clustered bootstrap CIs in text). (C) Non-retained nuclear AGI occurrences across sampled lists by transition class. (D) Corpus sampling flow.}
+\label{fig:f2}
+\end{figure}
+
+To quantify downstream functional enrichment sensitivity without judging biological validity, we ran offline Fisher's exact GO enrichment with Benjamini-Hochberg false discovery rate (FDR) control \citep{klopfenstein2018,goconsortium2023} on \AFourLists{} stratified affected primary-ID lists across \AFourPapers{} articles (Supplementary Table~S4). Under the full Araport11-to-TAIR12 transition (updating both query identifiers and the nuclear genome background from \AZeroAraportTotal{} to \AZeroTairTwelveTotal{} loci), \AFourAnyShiftPct{}\% of affected lists (\AFourAnyShift{} / \AFourLists{}; Wilson 95\% CI [\AFourAnyShiftLow{}\%, \AFourAnyShiftHigh{}\%]; paper-clustered bootstrap 95\% CI [\AFourAnyShiftBootLow{}\%, \AFourAnyShiftBootHigh{}\%]; identical \AFourDropSplitPct{}\% under split-drop sensitivity) showed an altered top-10 GO ranking (\AFourTopTenChgPct{}\%, median Jaccard \AFourJaccardMed{}) or at least one GO term crossing $\mathrm{FDR} = 0.05$ (\AFourFdrCrossPct{}\%, cluster bootstrap 95\% CI [\AFourFdrBootLow{}\%, \AFourFdrBootHigh{}\%]). Evaluating 100 stratified unaffected primary-ID control lists showed that the 7.1\% nuclear background reduction alone shifted \AFourCtrlShiftPct{}\% (\AFourCtrlShift{} / 100; cluster bootstrap 95\% CI [\AFourCtrlBootLow{}\%, \AFourCtrlBootHigh{}\%]) of lists; holding the genome background fixed to isolate query-identifier mapping (where unaffected control lists have 0\% change by construction) shifted top-10 rankings (\AFourFixedBgTopTenPct{}\%) or $\mathrm{FDR} = 0.05$ significance (\AFourFixedBgFdrPct{}\%) in \AFourFixedBgShiftPct{}\% (\AFourFixedBgShift{} / \AFourLists{}; Wilson 95\% CI [\AFourFixedBgLow{}\%, \AFourFixedBgHigh{}\%]; cluster bootstrap 95\% CI [\AFourFixedBgBootLow{}\%, \AFourFixedBgBootHigh{}\%]) of affected lists.
+
+\subsection{Genomic coordinate liftover and gene-model divergence}
+Whole-genome alignment of TAIR10.1 to Col-CC.v2 (\texttt{minimap2 -cx asm5}) produced 1,712 alignment chains covering \ATwoUniqueBpPct{}\% (118,062,312 / 119,146,348~bp) of the TAIR10 nuclear genome in unique one-to-one blocks, leaving \ATwoNonOneToOnePct{}\% multi-mapping (328,661~bp) or unaligned (755,375~bp) \citep{li2018,zhao2014}. On Chromosome~2, short-arm coordinates between \texttt{NOR2} and \texttt{CEN2} shifted by $+5.41$~Mb, while long-arm coordinates downstream of both \texttt{NOR2} and \texttt{CEN2} shifted by $+8.02$ to $+8.08$~Mb.
+
+Across sequence-checked interval features, unique liftover and sequence verification failed for \ATwoSnpPct{}\% of stratified 1001 Genomes biallelic SNPs (\ATwoSnpFail{} / \ATwoSnpTotal{}) \citep{alonsoblanco2016}, \ATwoExonPct{}\% of Araport11 nuclear exons (\ATwoExonFail{} / \ATwoExonTotal{}), \ATwoIntronPct{}\% of canonical \texttt{GT..AG} introns (\ATwoIntronFail{} / \ATwoIntronTotal{}), and \ATwoGeoPct{}\% of evaluated peaks across \ATwoGeoSeries{} qualifying Gene Expression Omnibus (GEO) BED series (\ATwoGeoFail{} / \ATwoGeoTotal{}, capped at $\le 10{,}000$ peaks per series from 25 sampled deposits after excluding \ATwoGeoSkipped{} out-of-bounds track; series-clustered bootstrap 95\% CI [\ATwoGeoBootLow{}\%, \ATwoGeoBootHigh{}\%]) (Fig.~\ref{fig:f3}A; Supplementary Table~S2). Spatial binning in 100~kb windows along TAIR10 confirmed that interval failures concentrate inside \texttt{CEN1}--\texttt{CEN5}, \texttt{NOR2}, and the Chromosome~5 pericentromeric heterochromatic block (peaking at \ATwoMaxBinPct{}\% failure per 100~kb bin), while \texttt{NOR4} (0.09\%) and euchromatic arms remained near zero (Fig.~\ref{fig:f3}C). By contrast, transferring Araport11 models onto Col-CC.v2 did not reproduce TAIR12 structures: \ATwoCdsPct{}\% (\ATwoCdsDiff{} / \ATwoCdsTotal{}) of retained protein-coding genes differed in CDS coordinates from chain-lifted Araport11 CDSs, and \ATwoLiftoffPct{}\% (\ATwoLiftoffDiff{} / \ATwoLiftoffTotal{}) of nuclear genes lifted with \texttt{Liftoff} \citep{shumate2021} diverged from TAIR12's re-annotation (Fig.~\ref{fig:f3}B).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_coordinates.pdf}
+\caption{Sequence-verified \texttt{TAIR10 -> Col-CC.v2} coordinate liftover and gene-model concordance. (A) Interval and SNP liftover failure breakdown. (B) Divergence between lifted Araport11 models and TAIR12 re-annotations for retained AGIs. (C) Spatial failure rates in 100~kb windows across TAIR10 Chromosomes 1--5.}
+\label{fig:f3}
+\end{figure}
+
+\subsection{Stale pre-TAIR12 identifiers in public molecular databases}
+Auditing five public molecular resources on 2026-11-30 revealed universal retention of pre-TAIR12 AGI inventories (Fig.~\ref{fig:f4}; Supplementary Table~S3). Stale pre-TAIR12 nuclear AGI shares were \AThreeRefSeqPct{}\% in NCBI RefSeq (\AThreeRefSeqStale{} / \AThreeRefSeqTotal{}; \texttt{GCF\_000001735.4}) \citep{oleary2016}, \AThreeEnsemblPct{}\% in Ensembl Plants release~63 (\AThreeEnsemblStale{} / \AThreeEnsemblTotal{}) \citep{dyer2025}, \AThreeUniprotPct{}\% in UniProtKB release \texttt{2026\_04} (\AThreeUniprotStale{} / \AThreeUniprotTotal{}; reference proteome \texttt{UP000006548}) \citep{uniprot2025}, \AThreeStringPct{}\% in STRING \texttt{v12.5} (\AThreeStringStale{} / \AThreeStringTotal{}) \citep{szklarczyk2023}, and \AThreeGoaPct{}\% in European Bioinformatics Institute Gene Ontology Annotation (EBI GOA; \AThreeGoaStale{} / \AThreeGoaTotal{}). Genome-wide annotation portals exhibited higher stale fractions because TAIR12 retired thousands of non-coding, pseudogene, and transposable-element loci, whereas protein-centric databases retained approximately 1,130--1,140 retired or repeat-reassigned protein-coding AGIs alongside 49--118 legacy pre-Araport11 identifiers and at most 7 of the \AZeroNewTairTwelve{} newly added TAIR12 nuclear genes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4_databases.pdf}
+\caption{Stale pre-TAIR12 nuclear AGI identifiers across five public molecular databases (snapshot 2026-11-30). (A) Percentage of nuclear gene entries retired, reassigned, or merged in TAIR12 (bars: Wilson 95\% CIs). (B) Composition of entries absent from TAIR12 and count of newly added TAIR12 loci present.}
+\label{fig:f4}
+\end{figure}
+
+\section{Discussion}
+TAIR's decision to preserve five-digit AGI codes across the Col-CC.v2 transition prevented complete namespace breakage, yet silent identifier and coordinate drift remains substantial. Roughly one in \AOneOneInN{} published supplementary gene lists names at least one locus that no longer exists as an active gene in TAIR12, and over a third of retained coding loci have altered CDS coordinates that simple coordinate liftover of Araport11 cannot capture. Meanwhile, major external databases continue to serve TAIR10/Araport11 gene sets immediately following the switch, creating version mismatches whenever users intersect TAIR12 query lists with pre-TAIR12 pathway, interaction, or proteome catalogs.
+
+Four practical recommendations follow from these measurements. First, manuscripts reporting \textit{Arabidopsis} genomic analyses should state both the assembly accession and the explicit annotation release and access date (for example, ``TAIR12 on Col-CC.v2, \texttt{GCA\_978657495.1}'') rather than citing ``TAIR'' generically. Second, public repositories such as GEO and ArrayExpress should pair assembly build fields \citep{kanduri2017} with structured gene-annotation version metadata. Third, molecular databases and knowledge-graph builders should expose locus retirement history and attach an explicit annotation release tag to every gene record. Fourth, researchers lifting legacy TAIR10 intervals to Col-CC.v2 can safely convert euchromatic SNPs and ChIP/ATAC peaks using sequence-verified chains ($<0.5\%$ failure), but should re-quantify RNA-seq and variant consequences directly against native TAIR12 gene models rather than relying on lifted Araport11 annotations, and should inspect centromeric and rDNA intervals manually.
+
+Several limitations bound this study. First, Arm~A1 sampled open-access Europe PMC articles (\OASharePct{}\% of \textit{Arabidopsis} literature); subscription-only supplements were not parsed. Second, supplementary extraction targeted standard five-digit AGI codes (\texttt{AT[1-5]G\textbackslash d\{5\}}), excluding free-text gene symbols, TAIR12's three four-digit loci, and \texttt{AT[1-5]R} rRNA identifiers. Third, direct web downloads from \texttt{arabidopsis.org} are gated by subscriber/firewall controls; we therefore anchored reproducible builds on TAIR's unrestricted public INSDC release (\texttt{GCA\_978657495.1}), where curator split sub-labels not encoded in GFF3 \texttt{overlaps} notes fall under \texttt{retired} without changing total affected counts. Fourth, database staleness represents a November 2026 post-switch snapshot that can be tracked longitudinally via an automated annual rescan.
+
+\section{Materials and Methods}
+Pre-registered study definitions, sampling seeds (\texttt{20261130} for Day-1 pilot; \texttt{20261204} for confirmatory arms), and analysis rules are archived in \texttt{prereg/osf.md} (full technical details in Supplementary Methods). All \AZeroAraportTotal{} nuclear AGIs in \texttt{GCF\_000001735.4} and \AZeroTairTwelveTotal{} nuclear AGIs in \texttt{GCA\_978657495.1} were classified by locus survival, 5$'$-anchored exon/CDS signatures, \texttt{overlaps} merge tags, and \texttt{minimap2} alignment ($\ge 90\%$ identity, $\ge 50\%$ coverage) of removed transcripts against TAIR12 repeat/rRNA features. Supplementary files (\texttt{.xlsx}, \texttt{.xls}, \texttt{.csv}, \texttt{.tsv}, \texttt{.txt}, \texttt{.docx}, and nested archives) from \AOnePapersAttempted{} stratified non-pilot open-access articles were scanned case-insensitively with the regular expression \texttt{AT([1-5CM])G(\textbackslash d\{5\})\allowbreak(?:\textbackslash .(\textbackslash d+))?} at word boundaries; organellar (\texttt{C}, \texttt{M}) hits were excluded from headlines. Whole-genome \texttt{TAIR10 -> Col-CC.v2} chains were built with \texttt{minimap2 -cx asm5} (v2.30-r1287; minimum block 1,000~bp) across four chromosome-naming conventions, format-verified with \texttt{CrossMap} v0.7.3 and \texttt{pyliftover} v0.4.1, evaluated across features via \texttt{ChainIndex}, and compared against \texttt{Liftoff} v1.6.3. Proportions are reported with Wilson 95\% score intervals \citep{wilson1927} and paper- or series-clustered nonparametric bootstrap 95\% CIs (10,000 resamples).
+
+\section*{Data and Code Availability}
+Source code, the \AZeroAraportTotal{}-plus-\AZeroNewTairTwelve{}-locus transition map (\path{tair12_locus_transition_map.tsv}), chromosome-alias-aware \texttt{TAIR10 -> Col-CC.v2} liftover chains, the standalone \texttt{tair12\allowbreak audit} command-line checker, and SHA-256 provenance manifests regenerating all tables and figures from public accessions are available at \url{https://github.com/ehsanestaji/refdrift} (MIT license) and staged for Zenodo archival (\textit{[Author Placeholder: Zenodo DOI upon upload approval]}). All analyzed reference assemblies, supplementary files, GEO tracks, and database dumps were obtained from unrestricted public repositories logged in \path{logs/provenance.jsonl}; no third-party sequence or subscriber-restricted files are redistributed.
+
+\section*{Ethics Statement}
+Not applicable; this study analyzes publicly available plant genomic annotations and literature metadata without human or animal subjects.
+
+\section*{Author Contributions}
+Following CRediT, E.E.: conceptualisation, methodology, formal analysis, software, validation, investigation, data curation, and writing of the original draft. J.-F.M.: supervision and writing through review and editing. Both authors read and approved the final manuscript.
+
+\section*{Funding}
+This work was partially supported by the Wallenberg Initiatives in Forest Research (WIFORCE) funded by the Knut and Alice Wallenberg Foundation.
+
+\section*{Conflict of Interest}
+The authors declare no competing interests.
+
+\section*{AI Usage Disclosure}
+\textit{[Author Placeholder: Insert authors' generative-AI usage disclosure statement per Oxford University Press and Plant Physiology author guidelines prior to submission.]}
+
+\section*{Acknowledgements}
+We thank the maintainers of The Arabidopsis Information Resource, NCBI/INSDC, Europe PMC, Ensembl Plants, UniProtKB, STRING, and the Gene Ontology Consortium for maintaining the public genomic resources analyzed in this study.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

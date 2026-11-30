@@ -1,0 +1,41 @@
+# Pre-registered thresholds, seeds, and operational definitions.
+# Recorded 2026-11-29 BEFORE opening TAIR12_locushistory.txt or any supplementary gene list.
+
+recorded_at: "2026-11-29T22:41:00+01:00"
+random_seed: 20261130
+bootstrap_resamples: 10000
+
+agi_pattern: "\\bAT[1-5CM]G\\d{5}(?:\\.\\d+)?\\b"
+nuclear_chromosomes: ["1", "2", "3", "4", "5"]
+organellar_chromosomes: ["C", "M"]
+
+list_unit:
+  min_distinct_nuclear_agis: 10
+  granularity: "one spreadsheet sheet column or delimited/document table column"
+
+affected_classes_headline:
+  - "retired"
+  - "split"
+  - "merged"
+  - "reassigned"
+
+separate_coordinate_class:
+  - "model_changed"
+
+kill_test:
+  min_lists: 30
+  max_lists: 50
+  go_threshold_affected_list_share: 0.05
+  corpus_years: [2010, 2026]
+
+enrichment_arm:
+  sampled_affected_lists: 100
+  fdr_threshold: 0.05
+  top_k_jaccard: 10
+  split_rule: "expand_all_targets_with_drop_sensitivity"
+  merge_rule: "collapse_to_merged_target_deduplicated"
+  retired_reassigned_rule: "remove_unmapped"
+
+validation_hand_checks:
+  random_agis: 50
+  parsed_lists: 20

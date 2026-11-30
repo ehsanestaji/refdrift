@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setlength{\emergencystretch}{2em}
+
+\input{numbers}
+
+\title{Supplementary Material: TAIR12 retires, reassigns, or merges a gene named in one in \AOneOneInN{} published \textit{Arabidopsis} gene lists}
+\author{
+Ehsan Estaji\textsuperscript{1,$\dag$}
+\href{https://orcid.org/0009-0005-0838-228X}{\small(ORCID 0009-0005-0838-228X)} \quad
+Jian-Feng Mao\textsuperscript{1,$\dag$}
+\href{https://orcid.org/0000-0001-9735-8516}{\small(ORCID 0000-0001-9735-8516)} \\[6pt]
+\small \textsuperscript{1}Ume{\aa} Plant Science Centre,
+Department of Plant Physiology, Ume{\aa} University,
+SE-901\,87 Ume{\aa}, Sweden \\[4pt]
+\small \textsuperscript{$\dag$}Correspondence:
+       \href{mailto:ehsan.estaji@umu.se}{\texttt{ehsan.estaji@umu.se}},
+       \href{mailto:jianfeng.mao@umu.se}{\texttt{jianfeng.mao@umu.se}}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Supplementary Methods}
+
+\subsection{Access Verification, INSDC Reference Mapping, and Neighbor-Swapped AGIs}
+Direct automated requests to \texttt{www.arabidopsis.org/download/} return HTTP \texttt{403 Forbidden} under AWS WAF / institutional subscription access controls. To ensure that every number and figure rebuilds deterministically from a clean clone without institutional credentials or redistribution of subscriber-gated files, all reference sequence and annotation comparisons use TAIR's official annotated INSDC submission \texttt{GCA\_978657495.1} (\texttt{BioProject PRJEB100887}, released 2026-02-09; nuclear chromosomes \texttt{OZ408683.1}--\texttt{OZ408687.1}, identical in length and sequence to \texttt{Col-CC.v2} \texttt{GCA\_028009825.2} accessions \texttt{CP116280.1}--\texttt{CP116284.1}) paired with NCBI RefSeq \texttt{GCF\_000001735.4} (Araport11 on TAIR10.1; \texttt{NC\_003070.9}--\texttt{NC\_003076.8}). Three retained AGI codes documented by TAIR as reassigned to a neighboring retired gene's structural model (\texttt{AT1G29179}, \texttt{AT5G05420}, \texttt{AT1G19715}) are explicitly classified under \texttt{model\_changed} (\texttt{cds\_or\_biotype}). If a user places \texttt{TAIR12\_locushistory.txt} locally under institutional terms, \texttt{tair12audit} overlays curator \texttt{split}/\allowbreak\texttt{merged} sub-labels without redistributing the file.
+
+\subsection{Corpus Enumeration, Open-Access Representativeness, and Validation}
+For each publication year from 2010 through 2026, all open-access articles matching \texttt{"Arabidopsis thaliana" AND OPEN\_ACCESS:y AND IN\_EPMC:y AND HAS\_SUPPL:y} were enumerated via cursor-paginated Europe PMC REST queries (\OASupplHitsTotal{} hits; excluding \AOneNonPmcidExcluded{} records without a \texttt{PMCID} and all 45 Day-1 kill-test \texttt{PMCID}s left \EligibleNonPilotPapers{} eligible \texttt{PMCID}s). Within each year, 50 articles were drawn uniformly at random (\texttt{seed = 20261204}, $N = \AOnePapersAttempted{}$), retrieving \AOneArchivesDownloaded{} archives (\AOneOversizedSkipped{} archives $>40$~MB skipped; 0 HTTP errors). Across all \AllHitsTotal{} \textit{Arabidopsis thaliana} Europe PMC records (2010--2026), the open-access share rose from 31.89\% in 2010 to 80.49\%--82.49\% in 2022--2026 (\OASharePct{}\% overall), with core plant journals (\textit{Plant Physiology}, \textit{The Plant Cell}, \textit{The Plant Journal}, \textit{New Phytologist}, \textit{Frontiers in Plant Science}) well represented in both pools (\path{corpus_oa_representativeness.json}). Tabular and archive supplements (\texttt{.xlsx}, \texttt{.xls}, \texttt{.csv}, \texttt{.tsv}, \texttt{.txt}, \texttt{.docx}, \texttt{.zip}, \texttt{.gz}, recursive depth $\le 3$) were retrieved from the NIH PMC Open Access Subset on AWS (\texttt{pmc-oa-opendata}) with fallback to Europe PMC \texttt{supplementaryFiles}. Legacy \texttt{.xls} date cells (\texttt{XL\_CELL\_DATE}) were ignored and merged \texttt{.docx} table cells were deduplicated by XML \texttt{w:tc} identity. Independent validation on the confirmatory corpus (\texttt{seed = 20261204}) cross-checked \ValAgiTotal{} sampled AGIs against NCBI \texttt{feature\_table.txt.gz} records and re-extracted \ValListTotal{} sampled columns via an independent raw-file parser (\path{validation_summary.json}).
+
+\subsection{Chain Construction, GEO BED Sampling, Database Audit, and Offline GO Enrichment}
+Whole-genome alignment used \texttt{minimap2 2.30-r1287} (\texttt{-cx asm5 --secondary=yes -N 5 -p 0.8}), retaining alignment blocks $\ge 1,000$~bp and emitting UCSC \texttt{.chain} files verified for format compatibility with \texttt{CrossMap} v0.7.3 and \texttt{pyliftover} v0.4.1; \texttt{Liftoff} v1.6.3 (\texttt{-copies -sc 0.98 -exclude\_\allowbreak partial}, bundled \texttt{minimap2 2.31-r1302}) evaluated full gene-model transfer. For deposited interval tracks, NCBI GEO was queried via E-utilities for \textit{Arabidopsis thaliana} \texttt{GSE} records (2011--2025) carrying \texttt{.bed.gz} supplements ($\le 15$~MB, excluding titles naming \texttt{Col-CEN}, \texttt{Col-CC}, or \texttt{TAIR12}), and 25 series were sampled uniformly at random (\texttt{seed = 20261204}, pinned in \path{config/geo_beds.yaml}). One deposit (\texttt{GSE192568}) contained coordinates exceeding TAIR10 chromosome lengths and was automatically excluded (\ATwoGeoSeries{} series evaluated); the 8 series exceeding 10,000 peaks were deterministically subsampled to 10,000 intervals (282,646 raw valid intervals $\to$ \ATwoGeoTotal{} evaluated) so no single study dominated pooled rates. In Arm~A3, \texttt{STRING} was audited at its current \texttt{v12.5} alias release (byte-identical to \texttt{v12.0} for taxon \texttt{3702}), and \texttt{EBI GOA} (\texttt{goa\_arabidopsis.gaf.gz} 2.2, 2026-11-04) was audited alongside the four pre-registered portals because it supplies the Arm~A4 annotation universe. Offline GO enrichment (\texttt{goatools} v1.6.9, \texttt{go-basic.obo} 2026-08-08, excluding \texttt{NOT} qualifiers) evaluated \AFourLists{} stratified affected primary-ID gene lists ($\le 500$ nuclear AGIs) alongside 100 stratified unaffected primary-ID control lists ($\le 500$ nuclear AGIs, \texttt{seed = 20261204}) and an exploratory fixed-background query-only comparison isolating query-identifier mapping from genome-background shrinkage.
+
+\section{Supplementary Summary Tables}
+Aggregate outcomes for all four study arms are provided in Table~S1 (published supplementary gene lists), Table~S2 (coordinate liftover and gene-model checks), Table~S3 (public molecular database snapshots), and Table~S4 (offline Gene Ontology enrichment discrepancies).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Arm~A1 confirmatory supplementary gene-list audit ($N = \AOneQualifyingLists{}$ lists across \AOnePapersWithLists{} articles).}
+\label{tab:s1}
+\footnotesize
+\begin{tabular}{lrrp{4.6cm}}
+\toprule
+Metric & Affected / Total & Pct & 95\% Confidence Interval \\
+\midrule
+All qualifying lists ($\ge 10$ nuclear AGIs) & \AOneAffectedLists{} / \AOneQualifyingLists{} & \AOneAffectedPct{}\% & Wilson [\AOneWilsonLow{}\%, \AOneWilsonHigh{}\%]; cluster [\AOneBootLow{}\%, \AOneBootHigh{}\%] \\
+Primary identifier columns only & \AOnePrimaryAffected{} / \AOnePrimaryTotal{} & \AOnePrimaryPct{}\% & Wilson [\AOnePrimaryWilsonLow{}\%, \AOnePrimaryWilsonHigh{}\%]; cluster [\AOnePrimaryBootLow{}\%, \AOnePrimaryBootHigh{}\%] \\
+Articles with $\ge 1$ affected list & \AOneAffectedPapers{} / \AOnePapersWithLists{} & \AOneAffectedPapersPct{}\% & Wilson [\AOnePaperWilsonLow{}\%, \AOnePaperWilsonHigh{}\%] \\
+Lists with $\ge 1$ model-changed AGI & \AOneModelChangedLists{} / \AOneQualifyingLists{} & \AOneModelChangedListsPct{}\% & --- \\
+Nuclear AGI entries across all lists & \AOneGeneMentionsAffected{} / \AOneGeneMentionsTotal{} & \AOneGeneMentionsPct{}\% & --- \\
+\midrule
+\multicolumn{4}{l}{\textit{By inferred list category (all qualifying lists):} DEG \AOneDegPct{}\% (\AOneDegAff{}/\AOneDegTot{}); Proteomics \AOneProtPct{}\% (\AOneProtAff{}/\AOneProtTot{});} \\
+\multicolumn{4}{l}{Pathway/cluster \AOneClusterPct{}\% (\AOneClusterAff{}/\AOneClusterTot{}); ChIP/DAP \AOneChipPct{}\% (\AOneChipAff{}/\AOneChipTot{}); Unspecified \AOneUnspecPct{}\% (\AOneUnspecAff{}/\AOneUnspecTot{}).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Arm~A2 \texttt{TAIR10 -> Col-CC.v2} coordinate liftover and model concordance checks.}
+\label{tab:s2}
+\small
+\begin{tabular}{lrr}
+\toprule
+Feature class & Failed or ambiguous / Total & Rate \\
+\midrule
+1001 Genomes biallelic SNPs & \ATwoSnpFail{} / \ATwoSnpTotal{} & \ATwoSnpPct{}\% \\
+Araport11 nuclear exons & \ATwoExonFail{} / \ATwoExonTotal{} & \ATwoExonPct{}\% \\
+Araport11 canonical \texttt{GT..AG} introns & \ATwoIntronFail{} / \ATwoIntronTotal{} & \ATwoIntronPct{}\% \\
+Deposited GEO BED peaks (\ATwoGeoSeries{} series, $\le 10$k/series) & \ATwoGeoFail{} / \ATwoGeoTotal{} & \ATwoGeoPct{}\% \\
+Chain-lifted Araport11 CDS vs.\ TAIR12 CDS & \ATwoCdsDiff{} / \ATwoCdsTotal{} & \ATwoCdsPct{}\% \\
+\texttt{Liftoff} v1.6.3 genes vs.\ TAIR12 model & \ATwoLiftoffDiff{} / \ATwoLiftoffTotal{} & \ATwoLiftoffPct{}\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Arm~A3 stale pre-TAIR12 nuclear AGI shares across public databases (snapshot 2026-11-30).}
+\label{tab:s3}
+\small
+\begin{tabular}{lrr}
+\toprule
+Database resource & Stale in TAIR12 / Total nuclear AGIs & Stale share \\
+\midrule
+NCBI RefSeq (\texttt{GCF\_000001735.4}) & \AThreeRefSeqStale{} / \AThreeRefSeqTotal{} & \AThreeRefSeqPct{}\% \\
+Ensembl Plants (release 63) & \AThreeEnsemblStale{} / \AThreeEnsemblTotal{} & \AThreeEnsemblPct{}\% \\
+UniProtKB (release \texttt{2026\_04}, \texttt{UP000006548}) & \AThreeUniprotStale{} / \AThreeUniprotTotal{} & \AThreeUniprotPct{}\% \\
+STRING (\texttt{v12.5}, taxon 3702) & \AThreeStringStale{} / \AThreeStringTotal{} & \AThreeStringPct{}\% \\
+EBI GOA (\texttt{goa\_arabidopsis.gaf} 2.2) & \AThreeGoaStale{} / \AThreeGoaTotal{} & \AThreeGoaPct{}\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Arm~A4 offline GO enrichment discrepancy across \AFourLists{} sampled affected primary-ID gene lists (\AFourPapers{} articles) and 100 unaffected control lists.}
+\label{tab:s4}
+\footnotesize
+\begin{tabular}{p{6.6cm}rrp{4.1cm}}
+\toprule
+Enrichment comparison & Lists & Pct & 95\% CI (Wilson; cluster) \\
+\midrule
+Primary transition: any shift (top-10 or $\mathrm{FDR}=0.05$) & \AFourAnyShift{} / \AFourLists{} & \AFourAnyShiftPct{}\% & [\AFourAnyShiftLow{}\%, \AFourAnyShiftHigh{}\%]; [\AFourAnyShiftBootLow{}\%, \AFourAnyShiftBootHigh{}\%] \\
+Primary transition: $\ge 1$ term crossing $\mathrm{FDR} = 0.05$ & \AFourFdrCross{} / \AFourLists{} & \AFourFdrCrossPct{}\% & [\AFourFdrCrossLow{}\%, \AFourFdrCrossHigh{}\%]; [\AFourFdrBootLow{}\%, \AFourFdrBootHigh{}\%] \\
+Primary transition: top-10 GO terms altered & \AFourTopTenChg{} / \AFourLists{} & \AFourTopTenChgPct{}\% & median Jaccard \AFourJaccardMed{} \\
+Pre-registered sensitivity: drop split AGIs & \AFourDropSplitShift{} / \AFourLists{} & \AFourDropSplitPct{}\% & identical (\texttt{split} $= 0$) \\
+Unaffected control lists: full transition (background shift) & \AFourCtrlShift{} / 100 & \AFourCtrlShiftPct{}\% & cluster [\AFourCtrlBootLow{}\%, \AFourCtrlBootHigh{}\%] \\
+Exploratory: query-only mapping (fixed background) & \AFourFixedBgShift{} / \AFourLists{} & \AFourFixedBgShiftPct{}\% & [\AFourFixedBgLow{}\%, \AFourFixedBgHigh{}\%]; [\AFourFixedBgBootLow{}\%, \AFourFixedBgBootHigh{}\%] \\
+Unaffected control lists: fixed background & 0 / 100 & 0.0\% & deterministic control \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

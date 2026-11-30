@@ -1,0 +1,93 @@
+user_agent: tair12audit/0.1 (reproducible academic research; rate-limited)
+sources:
+  ncbi_tair12_gff3:
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/978/657/495/GCA_978657495.1_TAIR12/GCA_978657495.1_TAIR12_genomic.gff.gz
+    release: TAIR12 (GCA_978657495.1 / PRJEB100887, 2026-02-09)
+    access: public_insdc
+    license: INSDC open data / NCBI public domain
+    local_path: data/raw/ncbi/GCA_978657495.1_TAIR12_genomic.gff.gz
+    expected_sha256: 356020254d6121b6ec154cc450e7433caf2acf71ab2f977c7834a08ac1890812
+  ncbi_tair12_fna:
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/978/657/495/GCA_978657495.1_TAIR12/GCA_978657495.1_TAIR12_genomic.fna.gz
+    release: TAIR12 / Col-CC.v2 (GCA_978657495.1 / PRJEB100887, 2026-02-09)
+    access: public_insdc
+    license: INSDC open data / NCBI public domain
+    local_path: data/raw/ncbi/GCA_978657495.1_TAIR12_genomic.fna.gz
+    expected_sha256: 305730131386cf53043ae26d6d209ca938066ee2a63b0c71505f28ab16146657
+  ncbi_araport11_tair10_gff3:
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/735/GCF_000001735.4_TAIR10.1/GCF_000001735.4_TAIR10.1_genomic.gff.gz
+    release: Araport11 on TAIR10.1 (GCF_000001735.4)
+    access: public_insdc
+    license: INSDC / NCBI RefSeq public domain
+    local_path: data/raw/ncbi/GCF_000001735.4_TAIR10.1_genomic.gff.gz
+    expected_sha256: d6a3aa3c00df97cf0a458608572fbe721424a4740e64e9ddef9398c4eef7db5f
+  ncbi_tair10_fna:
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/735/GCF_000001735.4_TAIR10.1/GCF_000001735.4_TAIR10.1_genomic.fna.gz
+    release: TAIR10.1 (GCF_000001735.4)
+    access: public_insdc
+    license: INSDC / NCBI RefSeq public domain
+    local_path: data/raw/ncbi/GCF_000001735.4_TAIR10.1_genomic.fna.gz
+    expected_sha256: a182f3c71662973dc636cacd7722588c9bbe3c8ea6ce62b1bae7dac940545d47
+  ncbi_tair12_feature_table:
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/978/657/495/GCA_978657495.1_TAIR12/GCA_978657495.1_TAIR12_feature_table.txt.gz
+    release: TAIR12 (GCA_978657495.1 / PRJEB100887)
+    access: public_insdc
+    license: INSDC open data / NCBI public domain
+    local_path: data/raw/ncbi/GCA_978657495.1_TAIR12_feature_table.txt.gz
+    expected_sha256: 674b7fa8a5286302c71d41159ddfcf3241751932594f6ef02eaa652196264e2f
+  ncbi_araport11_feature_table:
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/735/GCF_000001735.4_TAIR10.1/GCF_000001735.4_TAIR10.1_feature_table.txt.gz
+    release: Araport11 on TAIR10.1 (GCF_000001735.4)
+    access: public_insdc
+    license: INSDC / NCBI RefSeq public domain
+    local_path: data/raw/ncbi/GCF_000001735.4_TAIR10.1_feature_table.txt.gz
+    expected_sha256: 77362452c26e6214e51227f2806d6e181d97f50b11e0534e9e59f8ddd4eba4b3
+  ensembl_plants_63_gff3:
+    url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gff3.gz
+    release: Ensembl Plants release 63 (TAIR10 / Araport11, 2026-04-06)
+    access: public
+    license: EMBL-EBI / Ensembl open data
+    local_path: data/raw/ensembl/Arabidopsis_thaliana.TAIR10.63.gff3.gz
+    expected_sha256: 39f97354999cc9599ee93198c196d23355f1c34162ae0b98e2b82197cf325903
+  ensembl_1001g_tair10_vcf:
+    url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/variation/vcf/arabidopsis_thaliana/arabidopsis_thaliana.vcf.gz
+    release: Ensembl Plants release 63 / 1001 Genomes TAIR10 site VCF
+    access: public
+    license: EMBL-EBI / 1001 Genomes open data
+    local_path: data/raw/variation/arabidopsis_thaliana.tair10.vcf.gz
+    expected_sha256: d491ca9cdfaa3bbae7544286bf60ad2faf10599ddc2124996d26e2fc6d0419f5
+  uniprot_up000006548_idmapping:
+    url: https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/reference_proteomes/Eukaryota/UP000006548/UP000006548_3702.idmapping.gz
+    release: UniProtKB Release 2026_04 (UP000006548, 2026-11-04)
+    access: public
+    license: UniProt CC BY 4.0
+    local_path: data/raw/uniprot/UP000006548_3702.idmapping.gz
+    expected_sha256: 219624bb196b16c5246223305871ffae62923c41116e3c2728cf8f506e6d97ea
+  string_3702_v12_5_aliases:
+    url: https://stringdb-downloads.org/download/protein.aliases.v12.5/3702.protein.aliases.v12.5.txt.gz
+    release: STRING v12.5 / v12.0 (taxon 3702)
+    access: public
+    license: STRING CC BY 4.0
+    local_path: data/raw/string/3702.protein.aliases.v12.5.txt.gz
+    expected_sha256: 18b48b5f7dbd3449366c15dc99a01849314628d510434fa778698a811f0f2270
+  go_basic_obo:
+    url: https://current.geneontology.org/ontology/go-basic.obo
+    release: Gene Ontology go-basic.obo (2026-08-08)
+    access: public
+    license: Gene Ontology CC BY 4.0
+    local_path: data/raw/go/go-basic.obo
+    expected_sha256: b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc
+  ebi_goa_arabidopsis:
+    url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/ARABIDOPSIS/goa_arabidopsis.gaf.gz
+    release: EBI GOA Arabidopsis GAF 2.2 (2026-11-04, GO 2026-10-23)
+    access: public
+    license: EBI GOA CC BY 4.0
+    local_path: data/raw/go/goa_arabidopsis.gaf.gz
+    expected_sha256: 66950ae334755ae16bdb3e29c8a59e031c06e2344f6bf7832980b5623dcca732
+  tair12_direct_locushistory_optional:
+    url: https://www.arabidopsis.org/download/file?path=Genes%2FTAIR12_genome_release%2FTAIR12_locushistory.txt
+    release: TAIR12 (Genes/TAIR12_genome_release)
+    access: http_403_waf_or_subscriber_gate
+    license: TAIR Terms of Use (check README before any redistribution)
+    local_path: data/raw/tair12/TAIR12_locushistory.txt
+    expected_sha256: null
