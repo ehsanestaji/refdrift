@@ -47,19 +47,15 @@ def _summarize_outcomes(counts: Counter[str]) -> dict[str, Any]:
     }
 
 
-def audit_1001g_snps(
+def sample_1001g_snps(
     vcf_path: Path,
-    idx: ChainIndex,
     tair10_nuc: dict[str, str],
-    colcc_nuc: dict[str, str],
-    fail_bins: dict[str, np.ndarray],
-    tot_bins: dict[str, np.ndarray],
     per_chrom_sample: int = 20_000,
     seed: int = 20261204,
-) -> dict[str, Any]:
-    """Reservoir-sample 20,000 biallelic SNPs per chromosome and verify lifted REF alleles."""
+) -> tuple[dict[str, list[tuple[int, str, str]]], int]:
+    """Reservoir-sample biallelic SNPs per chromosome whose REF matches TAIR10."""
     rng = np.random.default_rng(seed)
-    reservoirs: dict[str, list[tuple[int, str]]] = {str(c): [] for c in range(1, 6)}
+    reservoirs: dict[str, list[tuple[int, str, str]]] = {str(c): [] for c in range(1, 6)}
     seen_counts: Counter[str] = Counter()
 
     with gzip.open(vcf_path, "rt", encoding="utf-8", errors="replace") as fh:
@@ -83,15 +79,30 @@ def audit_1001g_snps(
             n_seen = seen_counts[ch]
             bucket = reservoirs[ch]
             if len(bucket) < per_chrom_sample:
-                bucket.append((pos0, ref))
+                bucket.append((pos0, ref, alt))
             else:
                 j = int(rng.integers(0, n_seen))
                 if j < per_chrom_sample:
-                    bucket[j] = (pos0, ref)
+                    bucket[j] = (pos0, ref, alt)
+    return reservoirs, int(sum(seen_counts.values()))
+
+
+def audit_1001g_snps(
+    vcf_path: Path,
+    idx: ChainIndex,
+    tair10_nuc: dict[str, str],
+    colcc_nuc: dict[str, str],
+    fail_bins: dict[str, np.ndarray],
+    tot_bins: dict[str, np.ndarray],
+    per_chrom_sample: int = 20_000,
+    seed: int = 20261204,
+) -> dict[str, Any]:
+    """Reservoir-sample 20,000 biallelic SNPs per chromosome and verify lifted REF alleles."""
+    reservoirs, n_scanned = sample_1001g_snps(vcf_path, tair10_nuc, per_chrom_sample, seed)
 
     counts: Counter[str] = Counter()
     for ch in sorted(reservoirs):
-        for pos0, ref in reservoirs[ch]:
+        for pos0, ref, _alt in reservoirs[ch]:
             st, target = idx.lift_point(ch, pos0)
             if st != "unique" or target is None:
                 counts[st] += 1
@@ -105,7 +116,7 @@ def audit_1001g_snps(
             _record_bin_failure(fail_bins, tot_bins, ch, pos0, not ok)
 
     res = _summarize_outcomes(counts)
-    res["eligible_biallelic_snps_scanned"] = int(sum(seen_counts.values()))
+    res["eligible_biallelic_snps_scanned"] = n_scanned
     return res
 
 

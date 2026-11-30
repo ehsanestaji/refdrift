@@ -50,6 +50,9 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
         ("data/derived/a3/arm_a3_databases.json", "tables/arm_a3_databases.json"),
         ("data/derived/a3/arm_a3_databases.tsv", "tables/arm_a3_databases.tsv"),
         ("data/derived/a4/arm_a4_summary.json", "tables/arm_a4_summary.json"),
+        ("data/derived/a4/arm_a4_null_summary.json", "tables/arm_a4_null_summary.json"),
+        ("data/derived/a1/a1_robustness.json", "tables/a1_robustness.json"),
+        ("data/derived/coordinates/snp_consequence.json", "tables/snp_consequence.json"),
         ("data/derived/chains/TAIR10_to_ColCCv2.num.chain", "chains/TAIR10_to_ColCCv2.num.chain"),
         ("data/derived/chains/TAIR10_to_ColCCv2.chr.chain", "chains/TAIR10_to_ColCCv2.chr.chain"),
         (

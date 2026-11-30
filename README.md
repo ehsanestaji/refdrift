@@ -44,6 +44,9 @@ uv run tair12audit check my_tair10_peaks.bed.gz --output bed_report.json
 - `make all`: Regenerate all confirmatory derived tables, statistical summaries, and figures (`A0`, `A1`, `A2`, `A3`, `A4`) from raw downloads.
 - `make figures`: Regenerate manuscript `Figures 1-4` from `data/derived/`.
 - `make paper`: Generate `paper/numbers.tex`, `docs/empirical/repro_manifest.json`, and compile `paper/main.pdf` and `paper/supplementary.pdf`.
+- `uv run tair12audit robustness`: List-size strata, list-type screen, deduplication, and design-weighted Arm A1 estimates (also writes a 100-list sheet for manual coding).
+- `uv run tair12audit consequence`: Most severe consequence of the Arm A2 SNP sample under Araport11 and TAIR12.
+- `uv run tair12audit enrich-null`: GO enrichment with an annotated universe and a matched random-deletion null.
 - `make zenodo`: Stage the clean archival bundle (`dist/zenodo_package/` with `SHA256SUMS.txt` and `ZENODO_METADATA.json`).
 
 ## Data Policy

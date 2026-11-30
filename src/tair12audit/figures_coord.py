@@ -100,16 +100,21 @@ def plot_figure3_coordinates(
     coord_summary: dict[str, Any],
     spatial_tsv: Path,
     out_prefix: Path,
+    consequence: dict[str, Any] | None = None,
 ) -> None:
-    """Render Figure 3: interval checks (A), gene-model divergence (B), and ideogram (C)."""
+    """Render Figure 3: liftover checks, model divergence, SNP consequences, and ideogram."""
     out_prefix.parent.mkdir(parents=True, exist_ok=True)
 
-    fig = plt.figure(figsize=(11.8, 9.0))
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.62], hspace=0.35)
+    has_c = consequence is not None
+    fig = plt.figure(figsize=(11.8, 11.6 if has_c else 9.0))
+    ratios = [1.05, 1.0, 1.62] if has_c else [1.05, 1.62]
+    gs = fig.add_gridspec(len(ratios), 1, height_ratios=ratios, hspace=0.42)
     gs_top = gs[0].subgridspec(1, 2, width_ratios=[1.12, 1.0], wspace=0.46)
     ax_coord = fig.add_subplot(gs_top[0])
     ax_model = fig.add_subplot(gs_top[1])
-    gs_chr = gs[1].subgridspec(5, 1, hspace=0.42)
+    if has_c:
+        _plot_consequence_panel(fig.add_subplot(gs[1]), consequence)
+    gs_chr = gs[-1].subgridspec(5, 1, hspace=0.42)
 
     n_geo = coord_summary["geo_beds"]["series_evaluated"]
     coord_rows = [
@@ -212,7 +217,8 @@ def plot_figure3_coordinates(
         ax_c.set_ylabel(f"Chr{ch}\n(%)", fontsize=8.3, rotation=0, labelpad=18, va="center")
         if idx_c == 0:
             ax_c.set_title(
-                "C. Spatial clustering of failed/ambiguous coordinate lifts along TAIR10 "
+                f"{'D' if has_c else 'C'}. Spatial clustering of failed/ambiguous coordinate "
+                "lifts along TAIR10 "
                 "(100 kb bins; dashed line = TAIR10 telomere)",
                 loc="left",
                 fontweight="bold",
@@ -226,3 +232,67 @@ def plot_figure3_coordinates(
     fig.savefig(out_prefix.with_suffix(".pdf"), bbox_inches="tight")
     fig.savefig(out_prefix.with_suffix(".png"), dpi=220, bbox_inches="tight")
     plt.close(fig)
+
+
+CONSEQUENCE_LABELS = (
+    ("stop_or_start_change", "Stop/start change"),
+    ("splice_site", "Splice site (+/-2 bp)"),
+    ("missense", "Missense"),
+    ("synonymous", "Synonymous"),
+    ("utr", "UTR"),
+    ("noncoding_exon", "Non-coding exon"),
+    ("intron", "Intron"),
+    ("intergenic", "Intergenic"),
+)
+
+
+def _plot_consequence_panel(ax: plt.Axes, consequence: dict[str, Any]) -> None:
+    s = consequence["summary"]
+    a = s["araport11_class_counts"]
+    b = s["tair12_class_counts"]
+    y = np.arange(len(CONSEQUENCE_LABELS))
+    va = np.array([a.get(k, 0) for k, _ in CONSEQUENCE_LABELS], dtype=float)
+    vb = np.array([b.get(k, 0) for k, _ in CONSEQUENCE_LABELS], dtype=float)
+    ax.barh(
+        y - 0.2,
+        va,
+        height=0.38,
+        color=OKABE_ITO["sky"],
+        edgecolor="#222222",
+        lw=0.5,
+        label="Araport11 on TAIR10",
+    )
+    ax.barh(
+        y + 0.2,
+        vb,
+        height=0.38,
+        color=OKABE_ITO["vermilion"],
+        edgecolor="#222222",
+        lw=0.5,
+        label="TAIR12 on Col-CC.v2 (lifted)",
+    )
+    for i in range(len(y)):
+        ax.text(
+            max(va[i], vb[i]) * 1.12 + 10,
+            y[i],
+            f"{int(va[i]):,} \u2192 {int(vb[i]):,}",
+            va="center",
+            fontsize=7.8,
+        )
+    ax.set_xscale("log")
+    ax.set_xlim(50, 4.0e5)
+    ax.set_yticks(y, [lab for _, lab in CONSEQUENCE_LABELS], fontsize=8.4)
+    ax.invert_yaxis()
+    ax.set_xlabel(f"1001 Genomes SNPs (n = {s['snps_annotated']:,}; log scale)", fontsize=8.8)
+    cc = s["class_changed"]
+    pa = s["protein_altering_status_changed"]
+    ax.set_title(
+        f"C. Most severe SNP consequence: class changed for {100 * cc['proportion']:.1f}% of SNPs; "
+        f"protein-altering status changed for {100 * pa['proportion']:.2f}%",
+        loc="left",
+        fontweight="bold",
+        fontsize=9.9,
+    )
+    ax.legend(frameon=False, fontsize=8.3, loc="upper right")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)

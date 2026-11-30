@@ -171,3 +171,43 @@ def logistic_year_trend(
         "lrt_chi2": lrt_chi2,
         "p_value": p_val,
     }
+
+
+def _fit_logit(design: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, float]:
+    def nll(beta: np.ndarray) -> float:
+        eta = design @ beta
+        return float(np.sum(np.logaddexp(0.0, eta) - y * eta))
+
+    def grad(beta: np.ndarray) -> np.ndarray:
+        return design.T @ (stats.logistic.cdf(design @ beta) - y)
+
+    res = optimize.minimize(nll, np.zeros(design.shape[1]), jac=grad, method="BFGS")
+    return res.x, float(res.fun)
+
+
+def logistic_multi(
+    covariates: Mapping[str, Sequence[float]],
+    outcomes: Sequence[int],
+) -> dict[str, dict[str, float]]:
+    """Multivariable logistic regression with per-covariate odds ratio and drop-one LRT p-value."""
+    y = np.asarray(outcomes, dtype=np.float64)
+    names = list(covariates)
+    cols = [np.asarray(covariates[k], dtype=np.float64) for k in names]
+    design = np.column_stack([np.ones_like(y), *cols])
+    beta, full_nll = _fit_logit(design, y)
+    probs = stats.logistic.cdf(design @ beta)
+    fisher = design.T @ (design * (probs * (1.0 - probs))[:, None])
+    se = np.sqrt(np.clip(np.diag(np.linalg.pinv(fisher)), 0.0, None))
+    out: dict[str, dict[str, float]] = {}
+    for i, name in enumerate(names, start=1):
+        _, reduced_nll = _fit_logit(np.delete(design, i, axis=1), y)
+        chi2 = max(0.0, 2.0 * (reduced_nll - full_nll))
+        b = float(beta[i])
+        out[name] = {
+            "log_odds": round(b, 6),
+            "odds_ratio": round(float(np.exp(b)), 4),
+            "or_ci_low": round(float(np.exp(b - 1.96 * se[i])), 4),
+            "or_ci_high": round(float(np.exp(b + 1.96 * se[i])), 4),
+            "lrt_p_value": float(stats.chi2.sf(chi2, df=1)),
+        }
+    return out

@@ -235,6 +235,7 @@ def plot_figure2_gene_lists(
     report: dict[str, Any],
     out_prefix: Path,
     pilot_label: bool = True,
+    robustness: dict[str, Any] | None = None,
 ) -> None:
     """Render Figure 2: 4-panel gene-list exposure summary."""
     out_prefix.parent.mkdir(parents=True, exist_ok=True)
@@ -314,6 +315,15 @@ def plot_figure2_gene_lists(
         ("Per list\n(all cols)", stats["per_list_affected_wilson"], OKABE_ITO["purple"]),
         ("Per paper\nwith lists", stats["per_paper_affected_wilson"], OKABE_ITO["vermilion"]),
     ]
+    if robustness is not None:
+        units.insert(
+            2,
+            (
+                "Curated list\n(<=500, dedup.)",
+                robustness["deduplicated_curated_lists"]["wilson"],
+                OKABE_ITO["green"],
+            ),
+        )
     x_pos = np.arange(len(units))
     u_vals = [100.0 * u[1]["proportion"] for u in units]
     u_lo = [100.0 * (u[1]["proportion"] - u[1]["ci_low"]) for u in units]
@@ -343,40 +353,18 @@ def plot_figure2_gene_lists(
             va="bottom",
             fontsize=8.0,
         )
-    ax_comp.set_xticks(x_pos, [u[0] for u in units], fontsize=8.8)
+    ax_comp.set_xticks(x_pos, [u[0] for u in units], fontsize=8.2)
     ax_comp.set_ylim(0, 105)
     ax_comp.set_ylabel("Share with stale TAIR12 AGI (%)")
     ax_comp.set_title("B. Exposure by reporting unit", loc="left", fontweight="bold", fontsize=10.5)
     ax_comp.legend(frameon=False, fontsize=8.5, loc="upper left")
     _ = bars
 
-    # Panel C: Class breakdown of affected + changed entries vs retained
-    cls_totals = stats["class_entry_totals"]
-    cat_items = [
-        ("Retired AGI", cls_totals.get("retired", 0), OKABE_ITO["vermilion"]),
-        ("Reassigned\n(repeat/rRNA)", cls_totals.get("reassigned", 0), OKABE_ITO["orange"]),
-        (
-            "Merged / split",
-            cls_totals.get("merged", 0) + cls_totals.get("split", 0),
-            OKABE_ITO["purple"],
-        ),
-        ("Not in A11/T12", cls_totals.get("not_found", 0), OKABE_ITO["grey"]),
-        ("New in TAIR12", cls_totals.get("new_in_tair12", 0), OKABE_ITO["green"]),
-    ]
-    y_pos = np.arange(len(cat_items))
-    c_vals = [c[1] for c in cat_items]
-    ax_col.barh(
-        y_pos, c_vals, height=0.55, color=[c[2] for c in cat_items], edgecolor="#222222", lw=0.7
-    )
-    max_c = max(max(c_vals, default=1), 10)
-    for idx, val in enumerate(c_vals):
-        ax_col.text(val + max_c * 0.02, idx, f"{val:,}", va="center", ha="left", fontsize=8.5)
-    ax_col.set_yticks(y_pos, [c[0] for c in cat_items], fontsize=8.8)
-    ax_col.set_xlim(0, max_c * 1.22)
-    ax_col.set_xlabel("Nuclear AGI occurrences in sampled lists")
-    ax_col.set_title(
-        "C. Non-retained AGI occurrences by class", loc="left", fontweight="bold", fontsize=10.5
-    )
+    # Panel C: affected share by list size (falls back to class breakdown without robustness data)
+    if robustness is not None:
+        _plot_size_strata(ax_col, robustness)
+    else:
+        _plot_class_breakdown(ax_col, stats["class_entry_totals"])
 
     # Panel D: Flow diagram of denominators
     ax_flow.axis("off")
@@ -431,3 +419,59 @@ def plot_figure2_gene_lists(
     fig.savefig(out_prefix.with_suffix(".pdf"), bbox_inches="tight")
     fig.savefig(out_prefix.with_suffix(".png"), dpi=220, bbox_inches="tight")
     plt.close(fig)
+
+
+def _plot_size_strata(ax: plt.Axes, robustness: dict[str, Any]) -> None:
+    strata = robustness["size_strata"]
+    labels = list(strata)
+    vals = [100.0 * strata[k]["proportion"] for k in labels]
+    lo = [100.0 * (strata[k]["proportion"] - strata[k]["ci_low"]) for k in labels]
+    hi = [100.0 * (strata[k]["ci_high"] - strata[k]["proportion"]) for k in labels]
+    x = np.arange(len(labels))
+    ax.bar(x, vals, width=0.58, color=OKABE_ITO["blue"], edgecolor="#222222", lw=0.7)
+    ax.errorbar(x, vals, yerr=[lo, hi], fmt="none", ecolor="#222222", capsize=3.5, lw=1.1)
+    for i, k in enumerate(labels):
+        d = strata[k]
+        ax.text(
+            i,
+            100.0 * d["ci_high"] + 2.5,
+            f"{d['successes']}/{d['total']}",
+            ha="center",
+            va="bottom",
+            fontsize=8.0,
+        )
+    ax.set_xticks(x, [k.replace("-", "\u2013") for k in labels], fontsize=8.6)
+    ax.set_xlabel("Nuclear AGIs per list")
+    ax.set_ylabel("Affected gene lists (%)")
+    ax.set_ylim(0, 112)
+    ax.set_title(
+        "C. Exposure by list size (95% Wilson CI)", loc="left", fontweight="bold", fontsize=10.5
+    )
+
+
+def _plot_class_breakdown(ax: plt.Axes, cls_totals: dict[str, int]) -> None:
+    cat_items = [
+        ("Retired AGI", cls_totals.get("retired", 0), OKABE_ITO["vermilion"]),
+        ("Reassigned\n(repeat/rRNA)", cls_totals.get("reassigned", 0), OKABE_ITO["orange"]),
+        (
+            "Merged / split",
+            cls_totals.get("merged", 0) + cls_totals.get("split", 0),
+            OKABE_ITO["purple"],
+        ),
+        ("Not in A11/T12", cls_totals.get("not_found", 0), OKABE_ITO["grey"]),
+        ("New in TAIR12", cls_totals.get("new_in_tair12", 0), OKABE_ITO["green"]),
+    ]
+    y_pos = np.arange(len(cat_items))
+    c_vals = [c[1] for c in cat_items]
+    ax.barh(
+        y_pos, c_vals, height=0.55, color=[c[2] for c in cat_items], edgecolor="#222222", lw=0.7
+    )
+    max_c = max(max(c_vals, default=1), 10)
+    for idx, val in enumerate(c_vals):
+        ax.text(val + max_c * 0.02, idx, f"{val:,}", va="center", ha="left", fontsize=8.5)
+    ax.set_yticks(y_pos, [c[0] for c in cat_items], fontsize=8.8)
+    ax.set_xlim(0, max_c * 1.22)
+    ax.set_xlabel("Nuclear AGI occurrences in sampled lists")
+    ax.set_title(
+        "C. Non-retained AGI occurrences by class", loc="left", fontweight="bold", fontsize=10.5
+    )

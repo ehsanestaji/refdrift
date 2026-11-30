@@ -207,15 +207,21 @@ def regenerate_all_figures(repo_root: Path, a0_map: A0Map) -> None:
     plot_figure1_alluvial(a0_map.alluvial_flows(), fig_dir / "fig1_a0_alluvial")
 
     a1_json = repo_root / "data" / "derived" / "a1" / "arm_a1_confirmatory_summary.json"
+    rob_json = repo_root / "data" / "derived" / "a1" / "a1_robustness.json"
     if a1_json.exists():
         a1_data = json.loads(a1_json.read_text(encoding="utf-8"))
-        plot_figure2_gene_lists(a1_data, fig_dir / "fig2_gene_lists", pilot_label=False)
+        rob = json.loads(rob_json.read_text(encoding="utf-8")) if rob_json.exists() else None
+        plot_figure2_gene_lists(
+            a1_data, fig_dir / "fig2_gene_lists", pilot_label=False, robustness=rob
+        )
 
     a2_json = repo_root / "data" / "derived" / "coordinates" / "arm_a2_summary.json"
     a2_tsv = repo_root / "data" / "derived" / "coordinates" / "spatial_failure_bins_100kb.tsv"
     if a2_json.exists() and a2_tsv.exists():
         a2_data = json.loads(a2_json.read_text(encoding="utf-8"))
-        plot_figure3_coordinates(a2_data, a2_tsv, fig_dir / "fig3_coordinates")
+        cq_json = repo_root / "data" / "derived" / "coordinates" / "snp_consequence.json"
+        cq = json.loads(cq_json.read_text(encoding="utf-8")) if cq_json.exists() else None
+        plot_figure3_coordinates(a2_data, a2_tsv, fig_dir / "fig3_coordinates", consequence=cq)
 
     a3_json = repo_root / "data" / "derived" / "a3" / "arm_a3_databases.json"
     if a3_json.exists():
@@ -273,6 +279,15 @@ def run_full_pipeline(repo_root: Path) -> int:
     a3_res = run_databases_audit(repo_root, sources_cfg, a0_map, fetcher)
     plot_figure4_databases(a3_res, repo_root / "paper" / "figures" / "fig4_databases")
     a4_res = run_arm_a4(repo_root, sources_cfg, a0_map, fetcher, seed=20261204)
+
+    from tair12audit.a1_robustness import run_a1_robustness
+    from tair12audit.consequence import run_snp_consequence_audit
+    from tair12audit.enrich_null import run_enrichment_null_audit
+
+    run_a1_robustness(repo_root, a0_map)
+    run_snp_consequence_audit(repo_root, sources_cfg)
+    run_enrichment_null_audit(repo_root, sources_cfg, a0_map)
+    regenerate_all_figures(repo_root, a0_map)
 
     print(
         json.dumps(

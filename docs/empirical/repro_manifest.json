@@ -55,6 +55,27 @@
       "sha256": "f0d6c50bec762c93607c1da694283856738eb417cfd6407f93cbc8c14c89d43f",
       "provenance": "real_public",
       "accession": "UP000006548"
+    },
+    {
+      "id": "a1_robustness",
+      "path": "data/derived/a1/a1_robustness.json",
+      "sha256": "6beb4fa356ed5342abe38ef1c984ebdd88668257db7dcac41f642716aba75b01",
+      "provenance": "real_public",
+      "accession": "Europe PMC OA supplements (derived)"
+    },
+    {
+      "id": "snp_consequence",
+      "path": "data/derived/coordinates/snp_consequence.json",
+      "sha256": "77ed3c445de27bd6d126e6de247f7f0b851efd65514a3fa2a3588f26782c08a1",
+      "provenance": "real_public",
+      "accession": "1001 Genomes + GCF_000001735.4 + GCA_978657495.1"
+    },
+    {
+      "id": "a4_null_summary",
+      "path": "data/derived/a4/arm_a4_null_summary.json",
+      "sha256": "d2633f051e71245e1c0db96688773cc26a8fc499cee7c22a0db711aafd7800c1",
+      "provenance": "real_public",
+      "accession": "EBI GOA 2.2 + go-basic 2026-08-08"
     }
   ],
   "headline_anchors": {
@@ -100,6 +121,21 @@
     },
     "a4_fixedbg_shift_pct": {
       "value": 0.66,
+      "format": ".1f",
+      "percent": true
+    },
+    "a1_curated_list_pct": {
+      "value": 0.2960199004975124,
+      "format": ".1f",
+      "percent": true
+    },
+    "snp_consequence_changed_pct": {
+      "value": 0.20169498317037987,
+      "format": ".1f",
+      "percent": true
+    },
+    "go_matched_null_pct": {
+      "value": 0.8056,
       "format": ".1f",
       "percent": true
     }
