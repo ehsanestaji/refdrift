@@ -28,6 +28,7 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
         ("config/confirmatory_sample_850.json", "tables/confirmatory_sample_850.json"),
         ("docs/empirical/repro_manifest.json", "tables/repro_manifest.json"),
         ("data/derived/day1/a0_summary.json", "tables/a0_summary.json"),
+        ("data/derived/day1/proteins_and_splits.json", "tables/proteins_and_splits.json"),
         ("data/derived/table1_a0_classes.tsv", "tables/table1_a0_classes.tsv"),
         (
             "data/derived/tair12_locus_transition_map.tsv",

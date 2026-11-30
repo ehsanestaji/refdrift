@@ -64,6 +64,13 @@
       "accession": "Europe PMC OA supplements (derived)"
     },
     {
+      "id": "proteins_and_splits",
+      "path": "data/derived/day1/proteins_and_splits.json",
+      "sha256": "3b1917f05c9e192f1e3b70e24ead31c6eaff9277e9bfe2b2a14c2ff36a68fdfc",
+      "provenance": "real_public",
+      "accession": "GCF_000001735.4 + GCA_978657495.1"
+    },
+    {
       "id": "snp_consequence",
       "path": "data/derived/coordinates/snp_consequence.json",
       "sha256": "77ed3c445de27bd6d126e6de247f7f0b851efd65514a3fa2a3588f26782c08a1",
@@ -126,6 +133,11 @@
     },
     "a1_curated_list_pct": {
       "value": 0.2960199004975124,
+      "format": ".1f",
+      "percent": true
+    },
+    "prot_any_preserved_pct": {
+      "value": 0.9467604028120844,
       "format": ".1f",
       "percent": true
     },

@@ -154,6 +154,7 @@ Spreadsheet parser & Row cap raised from 60,000 to 250,000 & 20-list check found
 Arm~A4 primary and split-drop rules only & Unaffected control lists, fixed-background comparison, annotated universe, matched random-deletion null & Added after internal review to separate identifier effects from background effects \\
 Headline per all extracted columns & Size-stratified and curated-list estimates added & List size dominated the primary estimate \\
 --- & SNP consequence re-annotation under both annotations & Added after internal review \\
+--- & Locus-level protein translation comparison, lifted-footprint split/merge/TE decomposition, and count check against Reiser et al.\ (2026) & Added after internal review to resolve exon-coordinate vs.\ protein-level change \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -164,5 +165,7 @@ Headline per all extracted columns & Size-stratified and curated-list estimates 
 \textbf{SNP consequences.} The same \ATwoSnpTotal{} 1001 Genomes SNPs were annotated under Araport11 on TAIR10 and, after unique and allele-checked liftover, under TAIR12 on Col-CC.v2. For each SNP the most severe consequence across overlapping transcripts was recorded in the order stop or start change, splice site ($\pm 2$~bp of an internal exon boundary), missense, synonymous, UTR, non-coding exon, intron, intergenic. Codon effects used the first-CDS phase; at least \CqQcMetPct{}\% of coding transcripts in both annotations translate from Met to a terminal stop without internal stops.
 
 \textbf{Enrichment null.} The universe was restricted to genes with at least one GO annotation (\GoUnivAraport{} Araport11; \GoUnivTair{} TAIR12). For each affected list, the observed removal of $k$ stale identifiers under a fixed universe was compared with \GoNullReps{} random removals of $k$ retained genes from the same list, using the binary endpoint, the Jaccard index of FDR-significant term sets, and the Spearman correlation of $-\log_{10} p$ across tested terms.
+
+\textbf{Protein comparison and lifted-footprint split/merge check.} All nuclear CDS features in \texttt{GCF\_000001735.4} and \texttt{GCA\_978657495.1} were translated using their GFF3 phase and terminal-stop-stripped amino-acid sets were compared per retained protein-coding AGI (\ProtRetainedTotal{} loci: \ProtExactSet{} [\ProtExactSetPct{}\%] identical isoform proteome, \ProtIsoformDiffOnly{} sharing $\ge 1$ exact protein with pruned/added isoforms, \ProtAllAltered{} [\ProtAllAlteredPct{}\%] altering all encoded proteins, \ProtDemoted{} reclassified non-coding/pseudogenic; \ProtLongestSame{} [\ProtLongestSamePct{}\%] identical longest ORF). All \AZeroRetired{} retired Araport11 spans were lifted via \texttt{ChainIndex} onto Col-CC.v2 and tested for $\ge 50\%$ span overlap against same-strand TAIR12 \texttt{AT[1-5]G} genes and \texttt{AT[1-5]TE} loci (\InsdcTeTair{} nuclear TE genes in \texttt{GCA\_978657495.1}; \path{proteins_and_splits.json}).
 
 \end{document}

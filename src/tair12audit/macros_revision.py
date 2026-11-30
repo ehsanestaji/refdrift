@@ -30,6 +30,7 @@ def _load(repo_root: Path, rel: str) -> dict[str, Any]:
 ROBUSTNESS = "data/derived/a1/a1_robustness.json"
 CONSEQUENCE = "data/derived/coordinates/snp_consequence.json"
 GO_NULL = "data/derived/a4/arm_a4_null_summary.json"
+PROT_SPLITS = "data/derived/day1/proteins_and_splits.json"
 
 
 def revision_outputs(
@@ -39,6 +40,10 @@ def revision_outputs(
     rb = _load(repo_root, ROBUSTNESS)
     cq = _load(repo_root, CONSEQUENCE)["summary"]
     go = _load(repo_root, GO_NULL)
+    ps = _load(repo_root, PROT_SPLITS)
+    pr = ps["protein_comparison"]
+    dc = ps["retired_and_split_merge_decomposition"]
+    rc = ps["reiser2026_table2_reconciliation"]
     a2 = _load(repo_root, "data/derived/coordinates/arm_a2_summary.json")
     fails = [
         a2[k]["non_unambiguous_wilson_95ci"]["proportion"]
@@ -132,9 +137,38 @@ def revision_outputs(
         "GoMoreDisruptive": _int(go["lists_more_disruptive_than_all_null_draws"]),
         "GoNoAnnotRemoved": _int(go["lists_removing_no_annotated_gene"]),
         "GoNearShare": _pct(go["fixed_crossings_share_with_q_0p01_to_0p05"]),
+        # Protein-level comparison & split/merge decomposition
+        "ProtRetainedTotal": _int(pr["retained_protein_coding_total"]),
+        "ProtExactSet": _int(pr["identical_isoform_proteome"]["successes"]),
+        "ProtExactSetPct": _pct(pr["identical_isoform_proteome"]["proportion"]),
+        "ProtLongestSame": _int(pr["longest_orf_identical"]["successes"]),
+        "ProtLongestSamePct": _pct(pr["longest_orf_identical"]["proportion"]),
+        "ProtAnySame": _int(pr["at_least_one_exact_protein_preserved"]["successes"]),
+        "ProtAnySamePct": _pct(pr["at_least_one_exact_protein_preserved"]["proportion"]),
+        "ProtIsoformDiffOnly": _int(pr["shared_protein_isoforms_pruned_or_added"]),
+        "ProtAllAltered": _int(pr["all_isoform_proteins_altered"]["successes"]),
+        "ProtAllAlteredPct": _pct(pr["all_isoform_proteins_altered"]["proportion"], 2),
+        "ProtDemoted": _int(pr["demoted_noncoding_or_pseudogene"]["successes"]),
+        "RetSplitCandidates": _int(dc["putative_split_loci"]),
+        "RetSingleGeneOverlap": _int(dc["retired_decomposition"]["overlaps_single_tair12_gene"]),
+        "RetMergeTargets": _int(dc["putative_merge_target_tair12_loci"]),
+        "RetInMerges": _int(dc["retired_loci_in_putative_merges"]),
+        "RetTeRetyped": _int(dc["retired_decomposition"]["retyped_to_at_te_locus"]),
+        "RetUnannotated": _int(dc["retired_decomposition"]["unannotated_on_colcc"]),
+        "RetUnlifted": _int(dc["retired_decomposition"]["unlifted_or_ambiguous"]),
+        "ReiserPcTair": _int(rc["reiser2026_tair12_protein_coding"]),
+        "InsdcPcTair": _int(rc["insdc_gca978657495_nuclear_protein_coding"]),
+        "InsdcTeTair": _int(rc["insdc_tair12_nuclear_at_te_loci"]),
+        "ReiserAltTair": _int(rc["reiser2026_tair12_alt_spliced_genes"]),
+        "ReiserAltAraport": _int(rc["reiser2026_araport11_alt_spliced_genes"]),
     }
     anchors = {
         "a1_curated_list_pct": {"value": cw["proportion"], "format": ".1f", "percent": True},
+        "prot_any_preserved_pct": {
+            "value": pr["at_least_one_exact_protein_preserved"]["proportion"],
+            "format": ".1f",
+            "percent": True,
+        },
         "snp_consequence_changed_pct": {
             "value": cq["class_changed"]["proportion"],
             "format": ".1f",
@@ -148,6 +182,7 @@ def revision_outputs(
     }
     tracked = [
         ("a1_robustness", ROBUSTNESS, "Europe PMC OA supplements (derived)"),
+        ("proteins_and_splits", PROT_SPLITS, "GCF_000001735.4 + GCA_978657495.1"),
         ("snp_consequence", CONSEQUENCE, "1001 Genomes + GCF_000001735.4 + GCA_978657495.1"),
         ("a4_null_summary", GO_NULL, "EBI GOA 2.2 + go-basic 2026-08-08"),
     ]

@@ -238,6 +238,7 @@ def main() -> None:
             "robustness",
             "enrich-null",
             "consequence",
+            "proteins-splits",
         ],
     )
     parser.add_argument("input_path", nargs="?", type=Path, default=None)
@@ -344,6 +345,11 @@ def main() -> None:
         from tair12audit.consequence import run_snp_consequence_audit
 
         print(json.dumps(run_snp_consequence_audit(root, sources_cfg)["summary"], indent=2))
+        raise SystemExit(0)
+    if args.command == "proteins-splits":
+        from tair12audit.proteins_splits import run_proteins_and_splits_audit
+
+        print(json.dumps(run_proteins_and_splits_audit(root, sources_cfg, a0_map), indent=2))
         raise SystemExit(0)
     if args.command == "paper":
         from tair12audit.manuscript import build_paper_artifacts
