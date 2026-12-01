@@ -71,6 +71,13 @@
       "accession": "GCF_000001735.4 + GCA_978657495.1"
     },
     {
+      "id": "vignettes_and_attrition",
+      "path": "data/derived/day1/vignettes_and_attrition.json",
+      "sha256": "d4c922adcb7c4df77e9e36f3fdfa686f68a7ba15954db8d19c2f3d5389422c5e",
+      "provenance": "real_public",
+      "accession": "GCA_000001735.1 + NCBI Gene History + EPMC"
+    },
+    {
       "id": "snp_consequence",
       "path": "data/derived/coordinates/snp_consequence.json",
       "sha256": "77ed3c445de27bd6d126e6de247f7f0b851efd65514a3fa2a3588f26782c08a1",
@@ -148,6 +155,11 @@
     },
     "go_matched_null_pct": {
       "value": 0.8056,
+      "format": ".1f",
+      "percent": true
+    },
+    "legacy_verified_pct": {
+      "value": 0.8474,
       "format": ".1f",
       "percent": true
     }

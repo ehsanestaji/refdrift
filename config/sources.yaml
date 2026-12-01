@@ -42,6 +42,20 @@ sources:
     license: INSDC / NCBI RefSeq public domain
     local_path: data/raw/ncbi/GCF_000001735.4_TAIR10.1_feature_table.txt.gz
     expected_sha256: 77362452c26e6214e51227f2806d6e181d97f50b11e0534e9e59f8ddd4eba4b3
+  ncbi_genbank_tair10_2010_gff3:
+    url: https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/735/GCA_000001735.1_TAIR10/GCA_000001735.1_TAIR10_genomic.gff.gz
+    release: Original TAIR10 GenBank GFF3 (GCA_000001735.1, 2010-12)
+    access: public_insdc
+    license: INSDC open data / NCBI public domain
+    local_path: data/raw/ncbi/GCA_000001735.1_TAIR10_genomic.gff.gz
+    expected_sha256: 2d7a9e64db7961caecf60a8f454f3c0b851f320402983b9a59ba760ea702b536
+  ncbi_gene_history:
+    url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene_history.gz
+    release: NCBI Entrez Gene discontinued identifier history (taxon 3702)
+    access: public_insdc
+    license: NCBI Entrez Gene public domain
+    local_path: data/raw/ncbi/gene_history.gz
+    expected_sha256: a2795bbc42e53e68ec7cb4b1484e613d9e985ecb6867f804fc98d178c2f5bb4e
   ensembl_plants_63_gff3:
     url: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-63/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gff3.gz
     release: Ensembl Plants release 63 (TAIR10 / Araport11, 2026-04-06)

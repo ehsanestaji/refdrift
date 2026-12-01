@@ -31,6 +31,7 @@ ROBUSTNESS = "data/derived/a1/a1_robustness.json"
 CONSEQUENCE = "data/derived/coordinates/snp_consequence.json"
 GO_NULL = "data/derived/a4/arm_a4_null_summary.json"
 PROT_SPLITS = "data/derived/day1/proteins_and_splits.json"
+VIG_ATTR = "data/derived/day1/vignettes_and_attrition.json"
 
 
 def revision_outputs(
@@ -41,6 +42,11 @@ def revision_outputs(
     cq = _load(repo_root, CONSEQUENCE)["summary"]
     go = _load(repo_root, GO_NULL)
     ps = _load(repo_root, PROT_SPLITS)
+    va = _load(repo_root, VIG_ATTR)
+    att = va["supplement_attrition"]["breakdown"]
+    leg = va["legacy_unmatched_agis"]
+    ss = va["strict_liftover_sensitivity"]
+    vg = va["vignettes"]
     pr = ps["protein_comparison"]
     dc = ps["retired_and_split_merge_decomposition"]
     rc = ps["reiser2026_table2_reconciliation"]
@@ -161,6 +167,27 @@ def revision_outputs(
         "InsdcTeTair": _int(rc["insdc_tair12_nuclear_at_te_loci"]),
         "ReiserAltTair": _int(rc["reiser2026_tair12_alt_spliced_genes"]),
         "ReiserAltAraport": _int(rc["reiser2026_araport11_alt_spliced_genes"]),
+        # M6-M9 attrition, legacy IDs, strict liftover, and vignettes
+        "AttNoListTotal": _int(va["supplement_attrition"]["non_qualifying_downloaded_total"]),
+        "AttPdfMedia": _int(att["pdf_or_media_only_no_tabular"]),
+        "AttZeroAgi": _int(att["tabular_with_zero_nuclear_agis"]),
+        "AttSubThresh": _int(att["tabular_with_1_to_9_nuclear_agis"]),
+        "LegAbsentDistinct": _int(leg["total_absent_distinct_agis"]),
+        "LegVerifiedEntries": _int(leg["verified_legacy_pre_araport11_entries"]),
+        "LegVerifiedPct": _pct(leg["verified_legacy_share"]),
+        "LegFromTairTen": _int(leg["entries_by_origin"]["retired_in_araport11_from_tair10"]),
+        "LegPreTairTen": _int(leg["entries_by_origin"]["pre_tair10_legacy_in_databases"]),
+        "LegUnmatched": _int(leg["entries_by_origin"]["unmatched_nonexistent_or_typo"]),
+        "StrictIntronFail": _int(ss["strict_introns"]["successes"]),
+        "StrictIntronPct": _pct(ss["strict_introns"]["proportion"], 2),
+        "StrictGeoFail": _int(ss["strict_geo_peaks"]["successes"]),
+        "StrictGeoPct": _pct(ss["strict_geo_peaks"]["proportion"], 2),
+        "VigLostAgi": str(vg["snp_stop_lost_to_intron"]["agi"]),
+        "VigLostTairTenPos": _int(vg["snp_stop_lost_to_intron"]["tair10_pos"]),
+        "VigLostColPos": _int(vg["snp_stop_lost_to_intron"]["colcc_pos"]),
+        "VigGainAgi": str(vg["snp_utr_to_stop_gained"]["agi"]),
+        "VigGainTairTenPos": _int(vg["snp_utr_to_stop_gained"]["tair10_pos"]),
+        "VigGainColPos": _int(vg["snp_utr_to_stop_gained"]["colcc_pos"]),
     }
     anchors = {
         "a1_curated_list_pct": {"value": cw["proportion"], "format": ".1f", "percent": True},
@@ -179,10 +206,16 @@ def revision_outputs(
             "format": ".1f",
             "percent": True,
         },
+        "legacy_verified_pct": {
+            "value": leg["verified_legacy_share"],
+            "format": ".1f",
+            "percent": True,
+        },
     }
     tracked = [
         ("a1_robustness", ROBUSTNESS, "Europe PMC OA supplements (derived)"),
         ("proteins_and_splits", PROT_SPLITS, "GCF_000001735.4 + GCA_978657495.1"),
+        ("vignettes_and_attrition", VIG_ATTR, "GCA_000001735.1 + NCBI Gene History + EPMC"),
         ("snp_consequence", CONSEQUENCE, "1001 Genomes + GCF_000001735.4 + GCA_978657495.1"),
         ("a4_null_summary", GO_NULL, "EBI GOA 2.2 + go-basic 2026-08-08"),
     ]

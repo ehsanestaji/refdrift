@@ -284,10 +284,12 @@ def run_full_pipeline(repo_root: Path) -> int:
     from tair12audit.consequence import run_snp_consequence_audit
     from tair12audit.enrich_null import run_enrichment_null_audit
     from tair12audit.proteins_splits import run_proteins_and_splits_audit
+    from tair12audit.vignettes_attrition import run_vignettes_and_attrition
 
     run_a1_robustness(repo_root, a0_map)
     run_snp_consequence_audit(repo_root, sources_cfg)
     run_proteins_and_splits_audit(repo_root, sources_cfg, a0_map)
+    run_vignettes_and_attrition(repo_root, sources_cfg, a0_map, fetcher)
     run_enrichment_null_audit(repo_root, sources_cfg, a0_map)
     regenerate_all_figures(repo_root, a0_map)
 

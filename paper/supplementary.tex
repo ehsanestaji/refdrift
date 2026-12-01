@@ -11,16 +11,16 @@
 
 \input{numbers}
 
-\title{Supplementary Material: What the switch to TAIR12 breaks: identifier and coordinate drift in published \textit{Arabidopsis} data}
+\title{Supplementary Material: What the switch to TAIR12 leaves stale: identifier and coordinate drift in published \textit{Arabidopsis} data}
 \author{
 Ehsan Estaji\textsuperscript{1,$\dag$}
-\href{https://orcid.org/0009-0005-0838-228X}{\small(ORCID 0009-0005-0838-228X)} \quad
+\href{https://orcid.org/0009-0005-0838-228X}{\small(ORCID 0009-0005-0838-228X)} \enspace
 Jian-Feng Mao\textsuperscript{1,$\dag$}
 \href{https://orcid.org/0000-0001-9735-8516}{\small(ORCID 0000-0001-9735-8516)} \\[6pt]
 \small \textsuperscript{1}Ume{\aa} Plant Science Centre,
 Department of Plant Physiology, Ume{\aa} University,
 SE-901\,87 Ume{\aa}, Sweden \\[4pt]
-\small \textsuperscript{$\dag$}Correspondence:
+\small \textsuperscript{$\dag$}Authors for contact:
        \href{mailto:ehsan.estaji@umu.se}{\texttt{ehsan.estaji@umu.se}},
        \href{mailto:jianfeng.mao@umu.se}{\texttt{jianfeng.mao@umu.se}}
 }
@@ -50,7 +50,7 @@ Aggregate outcomes for all four study arms are provided in Table~S1 (published s
 \footnotesize
 \begin{tabular}{p{5.0cm}rrp{4.4cm}}
 \toprule
-Metric & Affected / Total & Pct & 95\% Confidence Interval \\
+Metric & Affected / Total & Pct & 95\% Confidence Interval / Breakdown \\
 \midrule
 All qualifying lists ($\ge 10$ nuclear AGIs) & \AOneAffectedLists{} / \AOneQualifyingLists{} & \AOneAffectedPct{}\% & Wilson [\AOneWilsonLow{}\%, \AOneWilsonHigh{}\%]; cluster [\AOneBootLow{}\%, \AOneBootHigh{}\%] \\
 Primary identifier columns only & \AOnePrimaryAffected{} / \AOnePrimaryTotal{} & \AOnePrimaryPct{}\% & Wilson [\AOnePrimaryWilsonLow{}\%, \AOnePrimaryWilsonHigh{}\%]; cluster [\AOnePrimaryBootLow{}\%, \AOnePrimaryBootHigh{}\%] \\
@@ -61,6 +61,8 @@ Curated primary-ID lists ($\le 500$ AGIs, deduplicated) & \AOneCuratedAff{} / \A
 All lists, within-paper duplicates removed & --- / \AOneDedupLists{} & \AOneDedupPct{}\% & --- \\
 All lists, weighted to the annual sampling frame & --- & \AOneWeightedPct{}\% & --- \\
 Nuclear AGI entries across all lists & \AOneGeneMentionsAffected{} / \AOneGeneMentionsTotal{} & \AOneGeneMentionsPct{}\% & --- \\
+Downloaded packages without $\ge 10$ nuclear AGIs & \AttNoListTotal{} / \AOneArchivesDownloaded{} & --- & \AttPdfMedia{} PDF/media, \AttZeroAgi{} 0-AGI tabular, \AttSubThresh{} with 1--9 AGIs \\
+Entries absent from Araport11 and TAIR12 & \LegVerifiedEntries{} / \AOneAbsentEntries{} & \LegVerifiedPct{}\% & verified pre-Araport11 (\LegFromTairTen{} TAIR10; \LegPreTairTen{} pre-TAIR10; \LegUnmatched{} unmatched) \\
 \midrule
 \multicolumn{4}{l}{\textit{By inferred list category (all qualifying lists):} DEG \AOneDegPct{}\% (\AOneDegAff{}/\AOneDegTot{}); Proteomics \AOneProtPct{}\% (\AOneProtAff{}/\AOneProtTot{});} \\
 \multicolumn{4}{l}{Pathway/cluster \AOneClusterPct{}\% (\AOneClusterAff{}/\AOneClusterTot{}); ChIP/DAP \AOneChipPct{}\% (\AOneChipAff{}/\AOneChipTot{}); Unspecified \AOneUnspecPct{}\% (\AOneUnspecAff{}/\AOneUnspecTot{}).} \\
@@ -73,14 +75,16 @@ Nuclear AGI entries across all lists & \AOneGeneMentionsAffected{} / \AOneGeneMe
 \caption{Summary of Arm~A2 \texttt{TAIR10 -> Col-CC.v2} coordinate liftover and model concordance checks.}
 \label{tab:s2}
 \small
-\begin{tabular}{lrr}
+\begin{tabular}{p{8.2cm}rr}
 \toprule
 Feature class & Failed or ambiguous / Total & Rate \\
 \midrule
 1001 Genomes biallelic SNPs & \ATwoSnpFail{} / \ATwoSnpTotal{} & \ATwoSnpPct{}\% \\
 Araport11 nuclear exons & \ATwoExonFail{} / \ATwoExonTotal{} & \ATwoExonPct{}\% \\
 Araport11 canonical \texttt{GT..AG} introns & \ATwoIntronFail{} / \ATwoIntronTotal{} & \ATwoIntronPct{}\% \\
+Araport11 \texttt{GT..AG} introns (strict: 0.95--1.05 length, $\ge 95\%$ identity) & \StrictIntronFail{} / \ATwoIntronTotal{} & \StrictIntronPct{}\% \\
 Deposited GEO BED peaks (\ATwoGeoSeries{} series, $\le 10$k/series) & \ATwoGeoFail{} / \ATwoGeoTotal{} & \ATwoGeoPct{}\% \\
+Deposited GEO BED peaks (strict: 0.95--1.05 length, $\ge 95\%$ identity) & \StrictGeoFail{} / \ATwoGeoTotal{} & \StrictGeoPct{}\% \\
 Chain-lifted Araport11 CDS vs.\ TAIR12 CDS & \ATwoCdsDiff{} / \ATwoCdsTotal{} & \ATwoCdsPct{}\% \\
 \texttt{Liftoff} v1.6.3 genes vs.\ TAIR12 model & \ATwoLiftoffDiff{} / \ATwoLiftoffTotal{} & \ATwoLiftoffPct{}\% \\
 \bottomrule
@@ -155,17 +159,20 @@ Arm~A4 primary and split-drop rules only & Unaffected control lists, fixed-backg
 Headline per all extracted columns & Size-stratified and curated-list estimates added & List size dominated the primary estimate \\
 --- & SNP consequence re-annotation under both annotations & Added after internal review \\
 --- & Locus-level protein translation comparison, lifted-footprint split/merge/TE decomposition, and count check against Reiser et al.\ (2026) & Added after internal review to resolve exon-coordinate vs.\ protein-level change \\
+--- & Supplement attrition breakdown, pre-Araport11 legacy-ID resolution (\texttt{GCA\_000001735.1}, NCBI \texttt{gene\_history}), and strict liftover check & Added during journal audit to separate pre-Araport11 retirees from parser noise and test stricter liftover thresholds \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Supplementary Methods for Added Analyses}
-\textbf{List size and list type.} Lists were binned by distinct nuclear AGIs and modelled with logistic regression on $\log_{10}$ list size, publication year, and primary-ID status. A heuristic screen flagged description columns ($<50\%$ AGI rows; \AOneDescCols{} columns), cross-species best-hit columns identified from headers (\AOneHomologCols{}), and genome-scale tables ($\ge 5{,}000$ AGIs; \AOneGenomeTables{}). Curated lists are primary-ID columns of $\le 500$ AGIs that pass the screen, deduplicated by identical gene set within a paper. A random 100-list sheet for independent manual coding by both authors is provided (\path{list_type_coding_sheet_100.tsv}).
+\textbf{List size and list type.} Lists were binned by distinct nuclear AGIs and modeled with logistic regression on $\log_{10}$ list size, publication year, and primary-ID status. A heuristic screen flagged description columns ($<50\%$ AGI rows; \AOneDescCols{} columns), cross-species best-hit columns identified from headers (\AOneHomologCols{}), and genome-scale tables ($\ge 5{,}000$ AGIs; \AOneGenomeTables{}). Curated lists are primary-ID columns of $\le 500$ AGIs that pass the screen, deduplicated by identical gene set within a paper. A random 100-list sheet for independent manual coding by both authors is provided (\path{list_type_coding_sheet_100.tsv}).
 
 \textbf{SNP consequences.} The same \ATwoSnpTotal{} 1001 Genomes SNPs were annotated under Araport11 on TAIR10 and, after unique and allele-checked liftover, under TAIR12 on Col-CC.v2. For each SNP the most severe consequence across overlapping transcripts was recorded in the order stop or start change, splice site ($\pm 2$~bp of an internal exon boundary), missense, synonymous, UTR, non-coding exon, intron, intergenic. Codon effects used the first-CDS phase; at least \CqQcMetPct{}\% of coding transcripts in both annotations translate from Met to a terminal stop without internal stops.
 
 \textbf{Enrichment null.} The universe was restricted to genes with at least one GO annotation (\GoUnivAraport{} Araport11; \GoUnivTair{} TAIR12). For each affected list, the observed removal of $k$ stale identifiers under a fixed universe was compared with \GoNullReps{} random removals of $k$ retained genes from the same list, using the binary endpoint, the Jaccard index of FDR-significant term sets, and the Spearman correlation of $-\log_{10} p$ across tested terms.
 
 \textbf{Protein comparison and lifted-footprint split/merge check.} All nuclear CDS features in \texttt{GCF\_000001735.4} and \texttt{GCA\_978657495.1} were translated using their GFF3 phase and terminal-stop-stripped amino-acid sets were compared per retained protein-coding AGI (\ProtRetainedTotal{} loci: \ProtExactSet{} [\ProtExactSetPct{}\%] identical isoform proteome, \ProtIsoformDiffOnly{} sharing $\ge 1$ exact protein with pruned/added isoforms, \ProtAllAltered{} [\ProtAllAlteredPct{}\%] altering all encoded proteins, \ProtDemoted{} reclassified non-coding/pseudogenic; \ProtLongestSame{} [\ProtLongestSamePct{}\%] identical longest ORF). All \AZeroRetired{} retired Araport11 spans were lifted via \texttt{ChainIndex} onto Col-CC.v2 and tested for $\ge 50\%$ span overlap against same-strand TAIR12 \texttt{AT[1-5]G} genes and \texttt{AT[1-5]TE} loci (\InsdcTeTair{} nuclear TE genes in \texttt{GCA\_978657495.1}; \path{proteins_and_splits.json}).
+
+\textbf{Attrition, legacy identifiers, and strict liftover.} Non-qualifying supplement packages (\AttNoListTotal{} of \AOneArchivesDownloaded{}) were partitioned into PDF/media-only archives (\AttPdfMedia{}), tabular archives with zero nuclear AGIs (\AttZeroAgi{}), and tabular archives with 1--9 nuclear AGIs (\AttSubThresh{}). The \AOneAbsentEntries{} entries (\LegAbsentDistinct{} distinct codes) absent from both Araport11 and TAIR12 were cross-checked against TAIR's 2010 INSDC TAIR10 submission (\texttt{GCA\_000001735.1}) and NCBI \texttt{gene\_history} (taxon \texttt{3702}). Interval liftover sensitivity was re-evaluated under a stricter 0.95--1.05 target-to-query length ratio and $\ge 95\%$ sequence identity (\path{vignettes_and_attrition.json}).
 
 \end{document}

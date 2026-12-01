@@ -12,11 +12,11 @@ Reproducible measurement of identifier and coordinate drift introduced when TAIR
 
 ## Quick Start
 
+Provision all Python and Bioconda CLI dependencies in one step via `environment.yml` (or individually via `uv` + `mamba`):
+
 ```bash
+mamba env create -f environment.yml && mamba activate tair12audit
 uv sync --extra dev
-brew install minimap2
-uv tool install CrossMap --python 3.12
-mamba create -y -p .tools/liftoff -c conda-forge -c bioconda liftoff=1.6.3
 make lint
 make test
 make all
@@ -32,6 +32,25 @@ Check any spreadsheet (`.xlsx`, `.xls`), delimited table (`.csv`, `.tsv`, `.txt`
 ```bash
 uv run tair12audit check my_gene_list.xlsx --output check_report.json
 uv run tair12audit check my_tair10_peaks.bed.gz --output bed_report.json
+```
+
+Example JSON summary emitted by `tair12audit check`:
+
+```json
+{
+  "input_type": "gene_list_container",
+  "lists_detected": 1,
+  "lists": [
+    {
+      "n_nuclear_agis": 42,
+      "is_affected_in_tair12": true,
+      "n_retired": 2,
+      "n_reassigned": 1,
+      "n_merged": 0,
+      "affected_loci": ["AT1G29418", "AT2G07671", "AT4G05385"]
+    }
+  ]
+}
 ```
 
 ## Make Targets

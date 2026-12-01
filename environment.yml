@@ -1,0 +1,13 @@
+name: tair12audit
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.13
+  - uv>=0.5
+  - minimap2=2.30
+  - liftoff=1.6.3
+  - crossmap=0.7.3
+  - pip
+  - pip:
+      - -e .[dev]
