@@ -240,6 +240,7 @@ def main() -> None:
             "consequence",
             "proteins-splits",
             "vignettes-attrition",
+            "multiomics",
         ],
     )
     parser.add_argument("input_path", nargs="?", type=Path, default=None)
@@ -361,6 +362,17 @@ def main() -> None:
                 indent=2,
             )
         )
+        raise SystemExit(0)
+    if args.command == "multiomics":
+        from tair12audit.multiomics import run_multiomics_and_datasets
+        from tair12audit.plantgraph_export import export_plantgraph_module
+
+        res = run_multiomics_and_datasets(root)
+        export_plantgraph_module(
+            root / "data/derived/Supplementary_Data_Set_S1_Locus_Transition_Map.tsv",
+            root / "dist/plantgraph_tair12_module",
+        )
+        print(json.dumps(res["supplemental_datasets"], indent=2))
         raise SystemExit(0)
     if args.command == "paper":
         from tair12audit.manuscript import build_paper_artifacts

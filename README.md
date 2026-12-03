@@ -66,6 +66,8 @@ Example JSON summary emitted by `tair12audit check`:
 - `uv run tair12audit robustness`: List-size strata, list-type screen, deduplication, and design-weighted Arm A1 estimates (also writes a 100-list sheet for manual coding).
 - `uv run tair12audit consequence`: Most severe consequence of the Arm A2 SNP sample under Araport11 and TAIR12.
 - `uv run tair12audit proteins-splits`: Locus-by-locus protein proteome comparison, lifted-footprint split/merge/TE decomposition, and count reconciliation against Reiser et al. (2026).
+- `uv run tair12audit vignettes-attrition`: Supplement attrition breakdown, pre-Araport11 legacy AGI resolution (`GCA_000001735.1` + NCBI `gene_history`), strict liftover sensitivity, and named biological vignettes.
+- `uv run tair12audit multiomics`: Granular RNA/coding biotype transitions, 5'-TSS and 3'-TES boundary shifts, opposite-strand gene-body overlaps, `Supplementary Data Sets S1-S2` (`.xlsx`/`.tsv`), and the static web lookup + AI chatbot tool package for https://plantgraph.se (`dist/plantgraph_tair12_module/`).
 - `uv run tair12audit enrich-null`: GO enrichment with an annotated universe and a matched random-deletion null.
 - `make zenodo`: Stage the clean archival bundle (`dist/zenodo_package/` with `SHA256SUMS.txt` and `ZENODO_METADATA.json`).
 

@@ -30,11 +30,22 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
         ("data/derived/day1/a0_summary.json", "tables/a0_summary.json"),
         ("data/derived/day1/proteins_and_splits.json", "tables/proteins_and_splits.json"),
         ("data/derived/day1/vignettes_and_attrition.json", "tables/vignettes_and_attrition.json"),
+        ("data/derived/day1/multiomics_impacts.json", "tables/multiomics_impacts.json"),
         ("data/derived/table1_a0_classes.tsv", "tables/table1_a0_classes.tsv"),
         (
             "data/derived/tair12_locus_transition_map.tsv",
             "tables/tair12_locus_transition_map.tsv",
         ),
+        (
+            "data/derived/Supplementary_Data_Set_S1_Locus_Transition_Map.tsv",
+            "tables/Supplementary_Data_Set_S1_Locus_Transition_Map.tsv",
+        ),
+        (
+            "data/derived/Supplementary_Data_Set_S2_Sampled_850_Articles.tsv",
+            "tables/Supplementary_Data_Set_S2_Sampled_850_Articles.tsv",
+        ),
+        ("data/derived/a1/confirmatory_lists.tsv", "tables/confirmatory_lists.tsv"),
+        ("data/derived/a1/confirmatory_list_members.json", "tables/confirmatory_list_members.json"),
         (
             "data/derived/a1/arm_a1_confirmatory_summary.json",
             "tables/arm_a1_confirmatory_summary.json",
@@ -87,15 +98,39 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
                 "name": "Estaji, Ehsan",
                 "affiliation": (
                     "Umeå Plant Science Centre, Department of Plant Physiology, "
-                    "Umeå University, SE-901 87 Umeå, Sweden"
+                    "Umeå University, SE-90187 Umeå, Sweden"
                 ),
                 "orcid": "0009-0005-0838-228X",
+            },
+            {
+                "name": "Zhao, Shi-Wei",
+                "affiliation": (
+                    "Umeå Plant Science Centre, Department of Plant Physiology, "
+                    "Umeå University, SE-90187 Umeå, Sweden"
+                ),
+            },
+            {
+                "name": "Chen, Zhao-Yang",
+                "affiliation": (
+                    "Umeå Plant Science Centre, Department of Plant Physiology, "
+                    "Umeå University, SE-90187 Umeå, Sweden"
+                ),
+            },
+            {
+                "name": "Nie, Shuai",
+                "affiliation": (
+                    "Rice Research Institute, Guangdong Academy of Agricultural Sciences & "
+                    "Key Laboratory of Genetics and Breeding of High Quality Rice in Southern "
+                    "China (Co-construction by Ministry and Province), Ministry of Agriculture "
+                    "and Rural Affairs & Guangdong Key Laboratory of New Technology in Rice "
+                    "Breeding, Guangzhou 510640, China"
+                ),
             },
             {
                 "name": "Mao, Jian-Feng",
                 "affiliation": (
                     "Umeå Plant Science Centre, Department of Plant Physiology, "
-                    "Umeå University, SE-901 87 Umeå, Sweden"
+                    "Umeå University, SE-90187 Umeå, Sweden"
                 ),
                 "orcid": "0000-0001-9735-8516",
             },

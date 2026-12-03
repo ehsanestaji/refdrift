@@ -78,6 +78,13 @@
       "accession": "GCA_000001735.1 + NCBI Gene History + EPMC"
     },
     {
+      "id": "multiomics_impacts",
+      "path": "data/derived/day1/multiomics_impacts.json",
+      "sha256": "1f78e656dc32cad04461bc9cc40e8c9e9292ae1a6ba21257802e02346e910fda",
+      "provenance": "real_public",
+      "accession": "GCF_000001735.4 + GCA_978657495.1 + TAIR10->Col-CC.v2"
+    },
+    {
       "id": "snp_consequence",
       "path": "data/derived/coordinates/snp_consequence.json",
       "sha256": "77ed3c445de27bd6d126e6de247f7f0b851efd65514a3fa2a3588f26782c08a1",
@@ -160,6 +167,21 @@
     },
     "legacy_verified_pct": {
       "value": 0.8474,
+      "format": ".1f",
+      "percent": true
+    },
+    "lncrna_removed_pct": {
+      "value": 0.8126,
+      "format": ".1f",
+      "percent": true
+    },
+    "tss_shifted_50bp_pct": {
+      "value": 0.5951444821926175,
+      "format": ".1f",
+      "percent": true
+    },
+    "tes_shifted_50bp_pct": {
+      "value": 0.5809062106348055,
       "format": ".1f",
       "percent": true
     }

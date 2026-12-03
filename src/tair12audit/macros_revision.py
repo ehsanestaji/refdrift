@@ -32,6 +32,7 @@ CONSEQUENCE = "data/derived/coordinates/snp_consequence.json"
 GO_NULL = "data/derived/a4/arm_a4_null_summary.json"
 PROT_SPLITS = "data/derived/day1/proteins_and_splits.json"
 VIG_ATTR = "data/derived/day1/vignettes_and_attrition.json"
+MULTIOMICS = "data/derived/day1/multiomics_impacts.json"
 
 
 def revision_outputs(
@@ -43,6 +44,11 @@ def revision_outputs(
     go = _load(repo_root, GO_NULL)
     ps = _load(repo_root, PROT_SPLITS)
     va = _load(repo_root, VIG_ATTR)
+    mo = _load(repo_root, MULTIOMICS)
+    ab = mo["granular_biotypes"]["araport11_by_biotype"]
+    tb = mo["granular_biotypes"]["tair12_by_biotype"]
+    bs = mo["coding_boundary_shifts"]
+    ao = mo["antisense_overlaps"]
     att = va["supplement_attrition"]["breakdown"]
     leg = va["legacy_unmatched_agis"]
     ss = va["strict_liftover_sensitivity"]
@@ -188,6 +194,59 @@ def revision_outputs(
         "VigGainAgi": str(vg["snp_utr_to_stop_gained"]["agi"]),
         "VigGainTairTenPos": _int(vg["snp_utr_to_stop_gained"]["tair10_pos"]),
         "VigGainColPos": _int(vg["snp_utr_to_stop_gained"]["colcc_pos"]),
+        # Multi-omics biotype, boundary, and antisense overlap metrics
+        "MoLncTotA": _int(ab["lncRNA"]["araport11_total"]),
+        "MoLncKept": _int(ab["lncRNA"]["retained_in_tair12"]),
+        "MoLncRem": _int(ab["lncRNA"]["removed_in_tair12"]),
+        "MoLncRemPct": _pct(ab["lncRNA"]["removed_share"]),
+        "MoLncNew": _int(tb["lncRNA"]["new_in_tair12"]),
+        "MoLncTotT": _int(tb["lncRNA"]["tair12_total"]),
+        "MoAntiTotA": _int(ab["antisense_RNA"]["araport11_total"]),
+        "MoAntiNew": _int(tb["antisense_RNA"]["new_in_tair12"]),
+        "MoAntiTotT": _int(tb["antisense_RNA"]["tair12_total"]),
+        "MoMirTotA": _int(ab["miRNA"]["araport11_total"]),
+        "MoMirKept": _int(ab["miRNA"]["retained_in_tair12"]),
+        "MoMirKeptPct": _pct(1.0 - ab["miRNA"]["removed_share"]),
+        "MoMirRem": _int(ab["miRNA"]["removed_in_tair12"]),
+        "MoMirNew": _int(tb["miRNA"]["new_in_tair12"]),
+        "MoSnoTotA": _int(ab["snoRNA"]["araport11_total"]),
+        "MoSnoRem": _int(ab["snoRNA"]["removed_in_tair12"]),
+        "MoSnoRemPct": _pct(ab["snoRNA"]["removed_share"]),
+        "MoSnoNew": _int(tb["snoRNA"]["new_in_tair12"]),
+        "MoSnoTotT": _int(tb["snoRNA"]["tair12_total"]),
+        "MoSnTotA": _int(ab["snRNA"]["araport11_total"]),
+        "MoSnRem": _int(ab["snRNA"]["removed_in_tair12"]),
+        "MoSnRemPct": _pct(ab["snRNA"]["removed_share"]),
+        "MoSnNew": _int(tb["snRNA"]["new_in_tair12"]),
+        "MoTrnaTotA": _int(ab["tRNA"]["araport11_total"]),
+        "MoTrnaRem": _int(ab["tRNA"]["removed_in_tair12"]),
+        "MoTrnaRemPct": _pct(ab["tRNA"]["removed_share"]),
+        "MoPcTotA": _int(ab["protein_coding"]["araport11_total"]),
+        "MoPcRem": _int(ab["protein_coding"]["removed_in_tair12"]),
+        "MoPcRemPct": _pct(ab["protein_coding"]["removed_share"]),
+        "MoPcNew": _int(tb["protein_coding"]["new_in_tair12"]),
+        "MoBoundaryN": _int(bs["lifted_retained_coding_genes"]),
+        "MoTssAny": _int(bs["tss_shifted_gt_0bp"]["successes"]),
+        "MoTssAnyPct": _pct(bs["tss_shifted_gt_0bp"]["proportion"]),
+        "MoTssFifty": _int(bs["tss_shifted_ge_50bp"]["successes"]),
+        "MoTssFiftyPct": _pct(bs["tss_shifted_ge_50bp"]["proportion"]),
+        "MoTssTwoH": _int(bs["tss_shifted_ge_200bp"]["successes"]),
+        "MoTssTwoHPct": _pct(bs["tss_shifted_ge_200bp"]["proportion"]),
+        "MoTesAny": _int(bs["tes_shifted_gt_0bp"]["successes"]),
+        "MoTesAnyPct": _pct(bs["tes_shifted_gt_0bp"]["proportion"]),
+        "MoTesFifty": _int(bs["tes_shifted_ge_50bp"]["successes"]),
+        "MoTesFiftyPct": _pct(bs["tes_shifted_ge_50bp"]["proportion"]),
+        "MoTesTwoH": _int(bs["tes_shifted_ge_200bp"]["successes"]),
+        "MoTesTwoHPct": _pct(bs["tes_shifted_ge_200bp"]["proportion"]),
+        "MoOppNcA": _int(ao["araport11"]["overlapped_by_opposite_strand_noncoding"]["successes"]),
+        "MoOppNcAPct": _pct(
+            ao["araport11"]["overlapped_by_opposite_strand_noncoding"]["proportion"]
+        ),
+        "MoOppNcT": _int(ao["tair12"]["overlapped_by_opposite_strand_noncoding"]["successes"]),
+        "MoOppNcTPct": _pct(ao["tair12"]["overlapped_by_opposite_strand_noncoding"]["proportion"]),
+        "MoOppAnyT": _int(ao["tair12"]["overlapped_by_opposite_strand_gene"]["successes"]),
+        "MoOppAnyTPct": _pct(ao["tair12"]["overlapped_by_opposite_strand_gene"]["proportion"]),
+        "MoDatasetLoci": _int(mo["supplemental_datasets"]["s1_total_loci"]),
     }
     anchors = {
         "a1_curated_list_pct": {"value": cw["proportion"], "format": ".1f", "percent": True},
@@ -211,11 +270,27 @@ def revision_outputs(
             "format": ".1f",
             "percent": True,
         },
+        "lncrna_removed_pct": {
+            "value": ab["lncRNA"]["removed_share"],
+            "format": ".1f",
+            "percent": True,
+        },
+        "tss_shifted_50bp_pct": {
+            "value": bs["tss_shifted_ge_50bp"]["proportion"],
+            "format": ".1f",
+            "percent": True,
+        },
+        "tes_shifted_50bp_pct": {
+            "value": bs["tes_shifted_ge_50bp"]["proportion"],
+            "format": ".1f",
+            "percent": True,
+        },
     }
     tracked = [
         ("a1_robustness", ROBUSTNESS, "Europe PMC OA supplements (derived)"),
         ("proteins_and_splits", PROT_SPLITS, "GCF_000001735.4 + GCA_978657495.1"),
         ("vignettes_and_attrition", VIG_ATTR, "GCA_000001735.1 + NCBI Gene History + EPMC"),
+        ("multiomics_impacts", MULTIOMICS, "GCF_000001735.4 + GCA_978657495.1 + TAIR10->Col-CC.v2"),
         ("snp_consequence", CONSEQUENCE, "1001 Genomes + GCF_000001735.4 + GCA_978657495.1"),
         ("a4_null_summary", GO_NULL, "EBI GOA 2.2 + go-basic 2026-08-08"),
     ]
