@@ -261,7 +261,7 @@ def generate_repro_manifest_and_macros(repo_root: Path) -> dict[str, Any]:
 
     t1_lines = [
         "\\footnotesize",
-        "\\begin{tabular}{lp{5.7cm}rr}",
+        "\\begin{tabular}{l>{\\raggedright\\arraybackslash}p{5.8cm}rr}",
         "\\toprule",
         "Class & Operational definition & Count & Share \\\\",
         "\\midrule",
@@ -274,7 +274,7 @@ def generate_repro_manifest_and_macros(repo_root: Path) -> dict[str, Any]:
             cls, defn, cnt, share = line.rstrip("\r\n").split("\t")
             indent = "\\hspace{0.8em}" if cls.startswith("  ") else ""
             cls_tex = _tex_escape(cls.strip())
-            defn_tex = _tex_escape(defn)
+            defn_tex = _tex_escape(defn).replace("5'-anchored", "5$'$-anchored")
             cnt_tex = f"{int(cnt):,}"
             share_tex = _tex_escape(share)
             t1_lines.append(

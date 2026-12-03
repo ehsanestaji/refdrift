@@ -312,14 +312,14 @@ def plot_figure2_gene_lists(
     units = [
         ("Per gene\nentry", stats["per_gene_entry_affected_wilson"], OKABE_ITO["sky"]),
         ("Per list\n(primary ID)", stats["per_primary_id_list_affected_wilson"], OKABE_ITO["blue"]),
-        ("Per list\n(all cols)", stats["per_list_affected_wilson"], OKABE_ITO["purple"]),
+        ("Per list\n(all columns)", stats["per_list_affected_wilson"], OKABE_ITO["purple"]),
         ("Per paper\nwith lists", stats["per_paper_affected_wilson"], OKABE_ITO["vermilion"]),
     ]
     if robustness is not None:
         units.insert(
             2,
             (
-                "Curated list\n(<=500, dedup.)",
+                "Curated list\n(\u2264500, dedup.)",
                 robustness["deduplicated_curated_lists"]["wilson"],
                 OKABE_ITO["green"],
             ),
@@ -342,16 +342,15 @@ def plot_figure2_gene_lists(
         lw=1.2,
         label="95% Wilson CI",
     )
-    ax_comp.axhline(5.0, ls=":", color=OKABE_ITO["grey"], lw=1.1, label="5% kill-test threshold")
     for idx, (_, d_obj, _) in enumerate(units):
         top_y = 100.0 * d_obj["ci_high"] + 2.5
         ax_comp.text(
             idx,
             top_y,
-            f"{d_obj['successes']}/{d_obj['total']}\n({100.0 * d_obj['proportion']:.1f}%)",
+            f"{d_obj['successes']:,}/{d_obj['total']:,}\n({100.0 * d_obj['proportion']:.1f}%)",
             ha="center",
             va="bottom",
-            fontsize=8.0,
+            fontsize=7.8,
         )
     ax_comp.set_xticks(x_pos, [u[0] for u in units], fontsize=8.2)
     ax_comp.set_ylim(0, 105)
@@ -368,17 +367,17 @@ def plot_figure2_gene_lists(
 
     # Panel D: Flow diagram of denominators
     ax_flow.axis("off")
-    ax_flow.set_title("D. Corpus denominator flow", loc="left", fontweight="bold", fontsize=10.5)
+    ax_flow.set_title("D. Literature sampling flow", loc="left", fontweight="bold", fontsize=10.5)
     d_stats = stats["denominators"]
     steps_flow = [
-        f"Europe PMC OA hits (2010–2026): {denom['total_epmc_hits_across_years']:,}",
+        f"Europe PMC OA hits (2010\u20132026): {denom['total_epmc_hits_across_years']:,}",
         (
             f"Articles sampled & downloaded: "
             f"{denom['archives_downloaded']:,} / {denom['papers_attempted']:,}"
         ),
-        f"Articles with >=1 nuclear gene list: {denom['papers_with_qualifying_lists']:,}",
+        f"Articles with \u22651 nuclear gene list: {denom['papers_with_qualifying_lists']:,}",
         (
-            f"Qualifying gene lists (>=10 AGIs): {d_stats['lists']:,} "
+            f"Qualifying gene lists (\u226510 AGIs): {d_stats['lists']:,} "
             f"({d_stats['primary_id_lists']:,} primary-ID)"
         ),
         (
@@ -435,12 +434,20 @@ def _plot_size_strata(ax: plt.Axes, robustness: dict[str, Any]) -> None:
         ax.text(
             i,
             100.0 * d["ci_high"] + 2.5,
-            f"{d['successes']}/{d['total']}",
+            f"{d['successes']:,}/{d['total']:,}",
             ha="center",
             va="bottom",
             fontsize=8.0,
         )
-    ax.set_xticks(x, [k.replace("-", "\u2013") for k in labels], fontsize=8.6)
+    pretty_bins = {
+        "1000-4999": "1,000\u20134,999",
+        ">=5000": "\u22655,000",
+    }
+    ax.set_xticks(
+        x,
+        [pretty_bins.get(k, k.replace("-", "\u2013")) for k in labels],
+        fontsize=8.5,
+    )
     ax.set_xlabel("Nuclear AGIs per list")
     ax.set_ylabel("Affected gene lists (%)")
     ax.set_ylim(0, 112)

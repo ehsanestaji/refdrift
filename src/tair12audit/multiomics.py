@@ -445,7 +445,7 @@ def run_multiomics_and_datasets(repo_root: Path) -> dict[str, Any]:
     with s2_tsv.open("w", encoding="utf-8", newline="") as fh:
         csv.writer(fh, delimiter="\t").writerows([s2_hdr, *s2_rows])
 
-    list_hdr = list(lists_tsv[0].keys()) if lists_tsv else []
+    list_hdr = [k for k in (lists_tsv[0].keys() if lists_tsv else ()) if k != "h4_supplement"]
     list_rows = [[r[k] for k in list_hdr] for r in lists_tsv if r.get("h4_supplement") != "True"]
     a2 = json.loads(
         (repo_root / "data/derived/coordinates/arm_a2_summary.json").read_text(encoding="utf-8")
@@ -460,11 +460,23 @@ def run_multiomics_and_datasets(repo_root: Path) -> dict[str, Any]:
         ]
         for g in a2.get("geo_beds", {}).get("per_series", [])
     ]
+    s2_readme = [
+        [
+            "Sampled_850_Articles",
+            "All 850 stratified open-access Arabidopsis articles (50/year, 2010-2026)",
+        ],
+        [
+            "Qualifying_1014_Gene_Lists",
+            "All 1,014 extracted supplementary gene-list columns (>=10 nuclear AGIs)",
+        ],
+        ["Evaluated_GEO_BED_Series", "All 24 evaluated Arabidopsis GEO BED interval series"],
+    ]
     _write_xlsx(
         [
             ("Sampled_850_Articles", s2_hdr, s2_rows),
             ("Qualifying_1014_Gene_Lists", list_hdr, list_rows),
             ("Evaluated_GEO_BED_Series", geo_hdr, geo_rows),
+            ("README_Sheets", ["Sheet", "Description"], s2_readme),
         ],
         repo_root
         / "dist/supplementary_datasets/Supplementary_Data_Set_S2_Sampled_850_Articles_and_GEO.xlsx",

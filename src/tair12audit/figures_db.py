@@ -39,6 +39,7 @@ def plot_figure4_databases(
             rel_short = rel_short[len(r["resource"]) :].strip()
         if rel_short.lower().startswith("arabidopsis "):
             rel_short = rel_short[len("arabidopsis ") :].strip()
+        rel_short = rel_short.replace("Release ", "release ").replace("v12.5 / v12.0", "v12.5")
         labels.append(f"{r['resource']}\n({rel_short})")
 
     props = np.array([100.0 * r["stale_wilson_95ci"]["proportion"] for r in rows])
@@ -168,10 +169,10 @@ def plot_figure4_databases(
         handles_b,
         labels_b,
         frameon=False,
-        fontsize=8.1,
-        ncol=2,
-        loc="upper right",
-        bbox_to_anchor=(0.98, 1.11),
+        fontsize=8.3,
+        ncol=4,
+        loc="upper center",
+        bbox_to_anchor=(0.50, 1.06),
     )
     ax_stack.spines["top"].set_visible(False)
     ax_stack.spines["right"].set_visible(False)

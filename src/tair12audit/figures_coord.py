@@ -136,7 +136,7 @@ def plot_figure3_coordinates(
     )
     ax_coord.set_xlabel("Non-unambiguous or failed sequence check (%)", fontsize=8.8)
     ax_coord.set_title(
-        "A. Interval/point liftover checks (TAIR10 -> Col-CC.v2)",
+        "A. Interval/point liftover checks (TAIR10 \u2192 Col-CC.v2)",
         loc="left",
         fontweight="bold",
         fontsize=9.9,
@@ -198,7 +198,7 @@ def plot_figure3_coordinates(
             txt_ha = "left" if is_nor else "center"
             ax_c.text(
                 txt_x,
-                88.0,
+                104.0,
                 l_name,
                 ha=txt_ha,
                 va="top",
@@ -209,7 +209,7 @@ def plot_figure3_coordinates(
             )
 
         ax_c.set_xlim(0, max_mb)
-        ax_c.set_ylim(0, 100)
+        ax_c.set_ylim(0, 112)
         ax_c.set_yticks([0, 50, 100])
         ax_c.tick_params(axis="y", labelsize=7.5)
         ax_c.spines["top"].set_visible(False)
@@ -236,7 +236,7 @@ def plot_figure3_coordinates(
 
 CONSEQUENCE_LABELS = (
     ("stop_or_start_change", "Stop/start change"),
-    ("splice_site", "Splice site (+/-2 bp)"),
+    ("splice_site", "Splice site (\u00b12 bp)"),
     ("missense", "Missense"),
     ("synonymous", "Synonymous"),
     ("utr", "UTR"),

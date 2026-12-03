@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{amsmath}
@@ -11,6 +12,8 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
 
 \input{numbers}
 
@@ -56,7 +59,7 @@ Summary statistics across all analyses are provided in Table~S1 (published suppl
 \caption{Summary of published \textit{Arabidopsis thaliana} supplementary gene-list audit ($N = \AOneQualifyingLists{}$ qualifying gene-list columns across \AOnePapersWithLists{} open-access articles from \AOnePapersAttempted{} sampled articles, 2010--2026; full article and list records in Supplementary Data Set~S2).}
 \label{tab:s1}
 \footnotesize
-\begin{tabular}{p{5.2cm}rrp{4.4cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}rr>{\raggedright\arraybackslash}p{4.4cm}}
 \toprule
 Metric & Affected / Total & Pct & 95\% Confidence Interval / Breakdown \\
 \midrule
@@ -83,7 +86,7 @@ Entries absent from both Araport11 and TAIR12 & \LegVerifiedEntries{} / \AOneAbs
 \caption{Summary of offline Gene Ontology enrichment comparisons across \AFourLists{} stratified affected gene lists (\AFourPapers{} articles) and 100 unaffected control lists under annotated-gene and all-gene universes.}
 \label{tab:s2}
 \footnotesize
-\begin{tabular}{p{6.6cm}rrp{4.1cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.6cm}rr>{\raggedright\arraybackslash}p{4.1cm}}
 \toprule
 Enrichment comparison & Lists & Pct & 95\% CI (Wilson; cluster) \\
 \midrule
@@ -106,10 +109,10 @@ Unaffected control lists: fixed all-gene universe & 0 / 100 & 0.0\% & determinis
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of whole-genome \texttt{TAIR10 -> Col-CC.v2} coordinate liftover, strict-threshold sensitivity, and gene-model concordance checks.}
+\caption{Summary of whole-genome \texttt{TAIR10} $\to$ \texttt{Col-CC.v2} coordinate liftover, strict-threshold sensitivity, and gene-model concordance checks.}
 \label{tab:s3}
 \small
-\begin{tabular}{p{8.2cm}rr}
+\begin{tabular}{>{\raggedright\arraybackslash}p{8.2cm}rr}
 \toprule
 Feature class & Failed or ambiguous / Total & Rate \\
 \midrule
@@ -148,7 +151,7 @@ EBI GOA (\texttt{goa\_arabidopsis.gaf} 2.2) & \AThreeGoaStale{} / \AThreeGoaTota
 \caption{Granular nuclear biotype transitions, retained coding-gene boundary shifts after liftover, and opposite-strand gene-body overlaps between Araport11 (\texttt{GCF\_000001735.4}) and TAIR12 (\texttt{GCA\_978657495.1}).}
 \label{tab:s5}
 \footnotesize
-\begin{tabular}{p{4.8cm}rrp{4.8cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.8cm}rr>{\raggedright\arraybackslash}p{4.8cm}}
 \toprule
 Nuclear biotype or boundary metric & Araport11 & Retained / Shifted & Removed or New in TAIR12 \\
 \midrule
