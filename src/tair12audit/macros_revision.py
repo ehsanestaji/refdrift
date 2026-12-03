@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import csv
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -27,12 +29,35 @@ def _load(repo_root: Path, rel: str) -> dict[str, Any]:
     return json.loads((repo_root / rel).read_text(encoding="utf-8"))
 
 
+def _moved_gene_counts(repo_root: Path) -> Counter[str]:
+    with (repo_root / S1_TSV).open(encoding="utf-8") as fh:
+        return Counter(
+            r["tair12_moved_gene_kind"]
+            for r in csv.DictReader(fh, delimiter="\t")
+            if r["tair12_moved_gene_kind"]
+        )
+
+
+def _moved_same_sequence(repo_root: Path) -> int:
+    """Relocated AGIs whose TAIR12 copy TAIR calls identical or nearly identical in sequence."""
+    with (repo_root / MOVED_TSV).open(encoding="utf-8") as fh:
+        return sum(
+            r["kind"] == "relocated_to_other_copy"
+            and r["sequence_vs_araport11"] in ("identical", "nearly identical")
+            for r in csv.DictReader(fh, delimiter="\t")
+        )
+
+
 ROBUSTNESS = "data/derived/a1/a1_robustness.json"
 CONSEQUENCE = "data/derived/coordinates/snp_consequence.json"
 GO_NULL = "data/derived/a4/arm_a4_null_summary.json"
 PROT_SPLITS = "data/derived/day1/proteins_and_splits.json"
 VIG_ATTR = "data/derived/day1/vignettes_and_attrition.json"
 MULTIOMICS = "data/derived/day1/multiomics_impacts.json"
+S1_TSV = "data/derived/Supplementary_Data_Set_S1_Locus_Transition_Map.tsv"
+LEGACY_TSV = "data/derived/legacy_absent_agis.tsv"
+MOVED_TSV = "config/tair12_moved_gene_agis.tsv"
+PG_INDEX = "dist/tair12_lookup_index/tair12_agi_lookup_index.json"
 
 
 def revision_outputs(
@@ -55,6 +80,8 @@ def revision_outputs(
     vg = va["vignettes"]
     pr = ps["protein_comparison"]
     dc = ps["retired_and_split_merge_decomposition"]
+    mv = _moved_gene_counts(repo_root)
+    mv_same = _moved_same_sequence(repo_root)
     rc = ps["reiser2026_table2_reconciliation"]
     a2 = _load(repo_root, "data/derived/coordinates/arm_a2_summary.json")
     fails = [
@@ -162,7 +189,11 @@ def revision_outputs(
         "ProtAllAlteredPct": _pct(pr["all_isoform_proteins_altered"]["proportion"], 2),
         "ProtDemoted": _int(pr["demoted_noncoding_or_pseudogene"]["successes"]),
         "RetSplitCandidates": _int(dc["putative_split_loci"]),
-        "RetSingleGeneOverlap": _int(dc["retired_decomposition"]["overlaps_single_tair12_gene"]),
+        "RetOtherGeneOverlap": _int(dc["retired_overlapping_other_tair12_genes"]),
+        "RetOverlapNewOnly": _int(dc["retired_decomposition"]["overlaps_new_tair12_locus"]),
+        "RetOverlapPreexisting": _int(
+            dc["retired_decomposition"]["overlaps_preexisting_loci_only"]
+        ),
         "RetMergeTargets": _int(dc["putative_merge_target_tair12_loci"]),
         "RetInMerges": _int(dc["retired_loci_in_putative_merges"]),
         "RetTeRetyped": _int(dc["retired_decomposition"]["retyped_to_at_te_locus"]),
@@ -247,6 +278,9 @@ def revision_outputs(
         "MoOppAnyT": _int(ao["tair12"]["overlapped_by_opposite_strand_gene"]["successes"]),
         "MoOppAnyTPct": _pct(ao["tair12"]["overlapped_by_opposite_strand_gene"]["proportion"]),
         "MoDatasetLoci": _int(mo["supplemental_datasets"]["s1_total_loci"]),
+        "MovedRelocatedCopy": _int(mv["relocated_to_other_copy"]),
+        "MovedNeighbourSwap": _int(mv["neighbour_swap"]),
+        "MovedRelocatedSameSeq": _int(mv_same),
     }
     anchors = {
         "a1_curated_list_pct": {"value": cw["proportion"], "format": ".1f", "percent": True},
@@ -285,6 +319,17 @@ def revision_outputs(
             "format": ".1f",
             "percent": True,
         },
+        "moved_relocated_to_other_copy_n": {
+            "value": mv["relocated_to_other_copy"],
+            "format": "d",
+            "percent": False,
+        },
+        "moved_neighbour_swap_n": {
+            "value": mv["neighbour_swap"],
+            "format": "d",
+            "percent": False,
+        },
+        "moved_relocated_same_sequence_n": {"value": mv_same, "format": "d", "percent": False},
     }
     tracked = [
         ("a1_robustness", ROBUSTNESS, "Europe PMC OA supplements (derived)"),
@@ -293,5 +338,10 @@ def revision_outputs(
         ("multiomics_impacts", MULTIOMICS, "GCF_000001735.4 + GCA_978657495.1 + TAIR10->Col-CC.v2"),
         ("snp_consequence", CONSEQUENCE, "1001 Genomes + GCF_000001735.4 + GCA_978657495.1"),
         ("a4_null_summary", GO_NULL, "EBI GOA 2.2 + go-basic 2026-08-08"),
+        ("s1_locus_transition_map", S1_TSV, "GCF_000001735.4 + GCA_978657495.1"),
+        ("legacy_absent_agis", LEGACY_TSV, "GCA_000001735.1 + NCBI Gene History + databases"),
+        ("tair12_moved_gene_agis", MOVED_TSV, "TAIR12 documentation (arabidopsis.org)"),
+        ("plantgraph_lookup_index", PG_INDEX, "GCA_978657495.1"),
+        ("plantgraph_lookup_index_gz", PG_INDEX + ".gz", "GCA_978657495.1"),
     ]
     return m, anchors, tracked

@@ -365,12 +365,15 @@ def main() -> None:
         raise SystemExit(0)
     if args.command == "multiomics":
         from tair12audit.multiomics import run_multiomics_and_datasets
-        from tair12audit.plantgraph_export import export_plantgraph_module
+        from tair12audit.plantgraph_export import current_git_commit, export_lookup_index
+        from tair12audit.vignettes_attrition import write_legacy_absent_agi_table
 
         res = run_multiomics_and_datasets(root)
-        export_plantgraph_module(
+        export_lookup_index(
             root / "data/derived/Supplementary_Data_Set_S1_Locus_Transition_Map.tsv",
-            root / "dist/plantgraph_tair12_module",
+            root / "dist/tair12_lookup_index",
+            legacy_tsv=write_legacy_absent_agi_table(root, sources_cfg, a0_map),
+            git_commit=current_git_commit(root),
         )
         print(json.dumps(res["supplemental_datasets"], indent=2))
         raise SystemExit(0)

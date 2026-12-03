@@ -98,6 +98,13 @@ sources:
     license: EBI GOA CC BY 4.0
     local_path: data/raw/go/goa_arabidopsis.gaf.gz
     expected_sha256: 66950ae334755ae16bdb3e29c8a59e031c06e2344f6bf7832980b5623dcca732
+  tair12_name_moved_loci:
+    url: https://www.arabidopsis.org/download/file?path=Genes%2FTAIR12_genome_release%2FTAIR12_validation%2FTAIR12_name_moved_loci.tsv
+    release: TAIR12 (Genes/TAIR12_genome_release/TAIR12_validation; listed 2026-11-14)
+    access: http_403_waf_or_subscriber_gate (downloaded by hand in a browser, 2026-12-03)
+    license: TAIR Terms of Use (check README before any redistribution)
+    local_path: data/raw/tair12/TAIR12_name_moved_loci.tsv
+    expected_sha256: dfb24c2810a174ad3377d26af0a3114fece701882109b71cadbedc9ad892e806
   tair12_direct_locushistory_optional:
     url: https://www.arabidopsis.org/download/file?path=Genes%2FTAIR12_genome_release%2FTAIR12_locushistory.txt
     release: TAIR12 (Genes/TAIR12_genome_release)
