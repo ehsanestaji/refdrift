@@ -7,7 +7,7 @@
 \usepackage{amsmath}
 \usepackage{lineno}
 \usepackage[authoryear,round]{natbib}
-\setcitestyle{aysep={}}
+\setcitestyle{aysep={,}}
 
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -17,15 +17,13 @@
 
 \input{numbers}
 
-\title{\normalsize\textbf{SUPPLEMENTARY DATA}\\[4pt]
+\title{\normalsize\textbf{SUPPLEMENTAL INFORMATION}\\[4pt]
 \Large What the switch to TAIR12 leaves stale: identifier and coordinate drift across \textit{Arabidopsis thaliana} genomics}
 \author{
 \parbox{0.92\textwidth}{\centering
-\normalsize Ehsan Estaji\textsuperscript{1,*}; Shi-Wei Zhao\textsuperscript{1,*}; Zhao-Yang Chen\textsuperscript{1}; Shuai Nie\textsuperscript{2}; Jian-Feng Mao\textsuperscript{1,$\dag$}\\[6pt]
-\small \textsuperscript{1}Ume{\aa} Plant Science Centre, Department of Plant Physiology, Ume{\aa} University, SE-90187 Ume{\aa}, Sweden\\[2pt]
-\small \textsuperscript{2}Rice Research Institute, Guangdong Academy of Agricultural Sciences \& Key Laboratory of Genetics and Breeding of High Quality Rice in Southern China (Co-construction by Ministry and Province), Ministry of Agriculture and Rural Affairs \& Guangdong Key Laboratory of New Technology in Rice Breeding, Guangzhou 510640, China\\[4pt]
-\small \textsuperscript{*}These authors contributed equally to this work.\enspace
-\textsuperscript{$\dag$}Author for correspondence: \href{mailto:jianfeng.mao@umu.se}{\texttt{jianfeng.mao@umu.se}}
+\normalsize Ehsan Estaji\textsuperscript{1} and Jian-Feng Mao\textsuperscript{1,*}\\[6pt]
+\small \textsuperscript{1}Ume{\aa} Plant Science Centre, Department of Plant Physiology, Ume{\aa} University, SE-901\,87 Ume{\aa}, Sweden\\[4pt]
+\small \textsuperscript{*}Correspondence and Lead Contact: \href{mailto:jianfeng.mao@umu.se}{\texttt{jianfeng.mao@umu.se}}
 }}
 \date{}
 
@@ -36,7 +34,7 @@
 \section{Supplementary Methods}
 
 \subsection{Verification of TAIR12 Release Files Against GenBank/ENA and Locus Classification}
-TAIR's official TAIR12 release documentation and \citet{reiser2026} designate the International Nucleotide Sequence Database Collaboration (INSDC; NCBI GenBank and the European Nucleotide Archive) submission under BioProject \texttt{PRJEB100887} (annotated nuclear assembly \texttt{GCA\_978657495.1}) on the Col-CC.v2 genome backbone (\texttt{GCA\_028009825.2}) as the unrestricted central source of truth for TAIR12. Nuclear Chromosomes 1--5 in \texttt{GCA\_978657495.1} (\texttt{OZ408683.1}--\texttt{OZ408687.1}) are base-for-base identical to \texttt{GCA\_028009825.2} (\texttt{CP116280.1}--\texttt{CP116284.1}) and contain \InsdcPcTair{} nuclear protein-coding genes, matching TAIR's published nuclear protein-coding locus count (\ReiserPcTair{} reported prior to final GenBank processing in \citealp{reiser2026}, and \InsdcPcTair{} in TAIR's November 2026 release summary). Because TAIR12 re-annotated only the five nuclear chromosomes---whereas TAIR's website BLAST sets append 134 unchanged chloroplast genes (\texttt{AP000423.1}) and 66 rebuilt mitochondrial genes (\texttt{BK010421.1})---all comparisons in this study were scoped strictly to nuclear Chromosomes 1--5 against NCBI RefSeq Araport11 on TAIR10.1 (\texttt{GCF\_\allowbreak 000001735.4}; \texttt{NC\_003070.9}--\texttt{NC\_003076.8}) \citep{cheng2017,oleary2016}. Three retained AGIs documented by TAIR as adopting an adjacent retired gene's structural model (\texttt{AT1G29179}, \texttt{AT5G05420}, and \texttt{AT1G19715}) were classified under \texttt{model\_changed} (\texttt{cds\_or\_biotype}). If an institutional subscriber places \texttt{TAIR12\_locushistory.txt} locally, \texttt{tair12audit} optionally overlays TAIR curator split and merge sub-labels without redistributing subscriber-gated files.
+TAIR's official TAIR12 release documentation and \citet{reiser2026} designate the International Nucleotide Sequence Database Collaboration (INSDC; NCBI GenBank and the European Nucleotide Archive) submission under BioProject \texttt{PRJEB100887} (annotated nuclear assembly \texttt{GCA\_978657495.1}) on the Col-CC.v2 genome backbone (\texttt{GCA\_028009825.2}) as the unrestricted central source of truth for TAIR12. Nuclear Chromosomes 1--5 in \texttt{GCA\_978657495.1} (\texttt{OZ408683.1}--\texttt{OZ408687.1}) are base-for-base identical to \texttt{GCA\_028009825.2} (\texttt{CP116280.1}--\texttt{CP116284.1}) and contain \InsdcPcTair{} nuclear protein-coding genes, matching TAIR's published nuclear protein-coding locus count (\ReiserPcTair{} reported prior to final GenBank processing in \citealp{reiser2026}, and \InsdcPcTair{} in TAIR's November 2026 release summary). Because TAIR12 re-annotated only the five nuclear chromosomes (whereas TAIR's website BLAST sets append 134 unchanged chloroplast genes [\texttt{AP000423.1}] and 66 rebuilt mitochondrial genes [\texttt{BK010421.1}]), all comparisons in this study were scoped strictly to nuclear Chromosomes 1--5 against NCBI RefSeq Araport11 on TAIR10.1 (\texttt{GCF\_\allowbreak 000001735.4}; \texttt{NC\_003070.9}--\texttt{NC\_003076.8}) \citep{cheng2017,oleary2016}. Three retained AGIs documented by TAIR as adopting an adjacent retired gene's structural model (\texttt{AT1G29179}, \texttt{AT5G05420}, and \texttt{AT1G19715}) were classified under \texttt{model\_changed} (\texttt{cds\_or\_biotype}). If an institutional subscriber places \texttt{TAIR12\_locushistory.txt} locally, \texttt{tair12audit} optionally overlays TAIR curator split and merge sub-labels without redistributing subscriber-gated files.
 
 To resolve coordinate-level versus protein-level change, all nuclear CDS features in \texttt{GCF\_\allowbreak 000001735.4} and \texttt{GCA\_\allowbreak 978657495.1} were translated using their GFF3 reading-frame phase and compared as terminal-stop-stripped amino-acid sets across all \ProtRetainedTotal{} retained protein-coding AGIs (\ProtExactSet{} [\ProtExactSetPct{}\%] identical full isoform proteome, \ProtIsoformDiffOnly{} sharing at least one exact protein with pruned or added isoforms, \ProtAllAltered{} [\ProtAllAlteredPct{}\%] altering all encoded proteins, and \ProtDemoted{} reclassified as non-coding or pseudogenic; \ProtLongestSame{} [\ProtLongestSamePct{}\%] identical longest open reading frame). All \AZeroRetired{} retired Araport11 nuclear gene spans were projected onto Col-CC.v2 via whole-genome alignment chains and tested for $\ge 50\%$ span overlap against same-strand TAIR12 \texttt{AT[1-5]G} genes and \texttt{AT[1-5]TE} transposable-element loci (\InsdcTeTair{} nuclear \texttt{AT[1-5]TE} genes in \texttt{GCA\_\allowbreak 978657495.1}).
 
@@ -50,11 +48,11 @@ Whole-genome sequence alignment between nuclear TAIR10.1 and nuclear Col-CC.v2 u
 
 For natural-variant re-annotation, 100,000 stratified biallelic 1001 Genomes SNPs \citep{alonsoblanco2016} were lifted onto Col-CC.v2; the \CqN{} uniquely lifted, reference-allele-verified SNPs were annotated across all overlapping transcripts in Araport11 and TAIR12 and summarized by most severe predicted consequence in the order start/stop-codon change, canonical splice site ($\pm 2$~bp of an internal exon boundary), missense, synonymous, UTR, non-coding exon, intron, and intergenic (at least \CqQcMetPct{}\% of coding transcripts in both releases translated from start Met to a terminal stop without internal stop codons). In the database audit, nuclear AGI inventories were extracted from NCBI RefSeq (\texttt{GCF\_000001735.4}) \citep{oleary2016}, Ensembl Plants release~63 \citep{dyer2025}, UniProtKB release \texttt{2026\_04} (\texttt{UP000006548}) \citep{uniprot2025}, STRING \texttt{v12.5} (identical to \texttt{v12.0} for taxon \texttt{3702}) \citep{szklarczyk2023}, and EBI GOA (\texttt{goa\_arabidopsis.gaf.gz} 2.2, 2026-11-04) \citep{huntley2015}. In the GO enrichment analysis (\texttt{GOATOOLS} v1.6.9, \texttt{go-basic.obo} 2026-08-08, excluding \texttt{NOT} qualifiers) \citep{klopfenstein2018,goconsortium2023}, observed removal of $k$ stale identifiers under a fixed GO-annotated gene universe (\GoUnivAraport{} Araport11; \GoUnivTair{} TAIR12) was compared against \GoNullReps{} random removals of $k$ retained genes from each affected list alongside all-gene-universe sensitivity analyses.
 
-\newpage
+\clearpage
 \section{Supplementary Tables}
-Summary statistics across all analyses are provided in Table~S1 (published supplementary gene lists), Table~S2 (Gene Ontology enrichment comparisons), Table~S3 (coordinate liftover and gene-model checks), Table~S4 (public molecular database snapshots), and Table~S5 (granular biotype turnovers, transcript boundary shifts, and opposite-strand overlaps).
+Summary statistics across all analyses are presented one table per page in Table~S1 (published supplementary gene lists), Table~S2 (Gene Ontology enrichment comparisons), Table~S3 (coordinate liftover and gene-model checks), Table~S4 (public molecular database snapshots), and Table~S5 (granular biotype turnovers, transcript boundary shifts, and opposite-strand overlaps).
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
 \caption{Summary of published \textit{Arabidopsis thaliana} supplementary gene-list audit ($N = \AOneQualifyingLists{}$ qualifying gene-list columns across \AOnePapersWithLists{} open-access articles from \AOnePapersAttempted{} sampled articles, 2010--2026; full article and list records in Supplementary Data Set~S2).}
 \label{tab:s1}
@@ -81,7 +79,8 @@ Entries absent from both Araport11 and TAIR12 & \LegVerifiedEntries{} / \AOneAbs
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\clearpage
+\begin{table}[!ht]
 \centering
 \caption{Summary of offline Gene Ontology enrichment comparisons across \AFourLists{} stratified affected gene lists (\AFourPapers{} articles) and 100 unaffected control lists under annotated-gene and all-gene universes.}
 \label{tab:s2}
@@ -107,7 +106,8 @@ Unaffected control lists: fixed all-gene universe & 0 / 100 & 0.0\% & determinis
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\clearpage
+\begin{table}[!ht]
 \centering
 \caption{Summary of whole-genome \texttt{TAIR10} $\to$ \texttt{Col-CC.v2} coordinate liftover, strict-threshold sensitivity, and gene-model concordance checks.}
 \label{tab:s3}
@@ -128,7 +128,8 @@ Chain-lifted Araport11 CDS vs.\ native TAIR12 CDS & \ATwoCdsDiff{} / \ATwoCdsTot
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\clearpage
+\begin{table}[!ht]
 \centering
 \caption{Baseline stale pre-TAIR12 nuclear AGI shares across five public molecular databases (snapshot 2026-11-30).}
 \label{tab:s4}
@@ -146,7 +147,8 @@ EBI GOA (\texttt{goa\_arabidopsis.gaf} 2.2) & \AThreeGoaStale{} / \AThreeGoaTota
 \end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\clearpage
+\begin{table}[!ht]
 \centering
 \caption{Granular nuclear biotype transitions, retained coding-gene boundary shifts after liftover, and opposite-strand gene-body overlaps between Araport11 (\texttt{GCF\_000001735.4}) and TAIR12 (\texttt{GCA\_978657495.1}).}
 \label{tab:s5}

@@ -98,39 +98,15 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
                 "name": "Estaji, Ehsan",
                 "affiliation": (
                     "Umeå Plant Science Centre, Department of Plant Physiology, "
-                    "Umeå University, SE-90187 Umeå, Sweden"
+                    "Umeå University, SE-901 87 Umeå, Sweden"
                 ),
                 "orcid": "0009-0005-0838-228X",
-            },
-            {
-                "name": "Zhao, Shi-Wei",
-                "affiliation": (
-                    "Umeå Plant Science Centre, Department of Plant Physiology, "
-                    "Umeå University, SE-90187 Umeå, Sweden"
-                ),
-            },
-            {
-                "name": "Chen, Zhao-Yang",
-                "affiliation": (
-                    "Umeå Plant Science Centre, Department of Plant Physiology, "
-                    "Umeå University, SE-90187 Umeå, Sweden"
-                ),
-            },
-            {
-                "name": "Nie, Shuai",
-                "affiliation": (
-                    "Rice Research Institute, Guangdong Academy of Agricultural Sciences & "
-                    "Key Laboratory of Genetics and Breeding of High Quality Rice in Southern "
-                    "China (Co-construction by Ministry and Province), Ministry of Agriculture "
-                    "and Rural Affairs & Guangdong Key Laboratory of New Technology in Rice "
-                    "Breeding, Guangzhou 510640, China"
-                ),
             },
             {
                 "name": "Mao, Jian-Feng",
                 "affiliation": (
                     "Umeå Plant Science Centre, Department of Plant Physiology, "
-                    "Umeå University, SE-90187 Umeå, Sweden"
+                    "Umeå University, SE-901 87 Umeå, Sweden"
                 ),
                 "orcid": "0000-0001-9735-8516",
             },
