@@ -1,81 +1,155 @@
-"""Unit tests for plantgraph.se lookup index and chatbot tool export."""
+"""Unit tests for the Araport11 -> TAIR12 lookup index export (data only)."""
 
 from __future__ import annotations
 
-import importlib.util
+import gzip
+import hashlib
+import json
 from pathlib import Path
 
-from tair12audit.plantgraph_export import export_plantgraph_module
+from tair12audit.plantgraph_export import DATA_RELEASE, export_lookup_index
+
+S1_HEADER = [
+    "agi_id",
+    "gene_symbol",
+    "transition_class",
+    "model_change_subtype",
+    "araport11_biotype",
+    "tair12_biotype",
+    "araport11_chr",
+    "araport11_start",
+    "araport11_end",
+    "araport11_strand",
+    "tair12_colcc_chr",
+    "tair12_colcc_start",
+    "tair12_colcc_end",
+    "tair12_strand",
+    "lifted_tss_shift_bp",
+    "lifted_tes_shift_bp",
+    "protein_conservation",
+    "replacement_or_colcc_overlap",
+    "recommended_action",
+    "retired_fate",
+    "colcc_overlap_targets",
+    "lifted_tss_shift_signed_bp",
+    "lifted_tes_shift_signed_bp",
+    "tair12_opposite_strand_overlap_agis",
+    "araport11_opposite_strand_overlap_agis",
+    "araport11_gene_symbol",
+    "araport11_gene_synonyms",
+    "tair12_moved_gene_kind",
+]
 
 
-def test_export_plantgraph_and_chatbot_lookup(tmp_path: Path) -> None:
+def _row(**kw: str) -> list[str]:
+    return [kw.get(col, "") for col in S1_HEADER]
+
+
+def _write_s1(path: Path) -> None:
+    rows = [
+        _row(
+            agi_id="AT1G01010",
+            gene_symbol="NAC001",
+            transition_class="model_changed",
+            lifted_tss_shift_bp="0",
+            lifted_tes_shift_bp="12",
+            lifted_tss_shift_signed_bp="0",
+            lifted_tes_shift_signed_bp="-12",
+            tair12_opposite_strand_overlap_agis="AT1G01015",
+            araport11_gene_symbol="NAC001",
+            araport11_gene_synonyms=(
+                "ANAC001|NAC domain containing protein 1|T25K16.1|2|''COLD|INOSITOL(1|"
+                "6-BISPHOSPHATASE|4)-DIENOYL-|14-3-3EPSILON|EIF(ISO)4E"
+            ),
+            recommended_action="Keep AGI",
+        ),
+        _row(
+            agi_id="AT1G01020",
+            gene_symbol="ARV1",
+            transition_class="model_changed",
+            araport11_gene_symbol="ARV1_OLD",
+            araport11_gene_synonyms="ANAC001",
+            recommended_action="AGI now names a different gene",
+            tair12_moved_gene_kind="neighbour_swap",
+        ),
+        _row(
+            agi_id="AT1G29418",
+            transition_class="retired",
+            retired_fate="overlaps_preexisting_loci_only",
+            colcc_overlap_targets="AT1G06243,AT1G06247",
+            replacement_or_colcc_overlap="AT1G06243,AT1G06247",
+            recommended_action="Drop obsolete AGI",
+        ),
+    ]
+    path.write_text("\n".join("\t".join(r) for r in [S1_HEADER, *rows]) + "\n", encoding="utf-8")
+
+
+def test_export_lookup_index(tmp_path: Path) -> None:
     s1 = tmp_path / "s1.tsv"
-    s1.write_text(
-        "\t".join(
-            [
-                "agi_id",
-                "gene_symbol",
-                "transition_class",
-                "model_change_subtype",
-                "araport11_biotype",
-                "tair12_biotype",
-                "araport11_chr",
-                "araport11_start",
-                "araport11_end",
-                "araport11_strand",
-                "tair12_colcc_chr",
-                "tair12_colcc_start",
-                "tair12_colcc_end",
-                "tair12_strand",
-                "lifted_tss_shift_bp",
-                "lifted_tes_shift_bp",
-                "protein_conservation",
-                "replacement_or_colcc_overlap",
-                "recommended_action",
-            ]
-        )
-        + "\n"
-        + "\t".join(
-            [
-                "AT1G01010",
-                "NAC001",
-                "model_changed",
-                "utr_or_isoform_only",
-                "protein_coding",
-                "protein_coding",
-                "Chr1",
-                "3631",
-                "5899",
-                "+",
-                "Chr1",
-                "3631",
-                "5899",
-                "+",
-                "0",
-                "12",
-                "identical_isoform_proteome",
-                "",
-                "Keep AGI",
-            ]
-        )
-        + "\n",
-        encoding="utf-8",
+    _write_s1(s1)
+    legacy = tmp_path / "legacy.tsv"
+    legacy.write_text(
+        "agi\tlegacy_origin\nAT4G22753\tretired_in_araport11_from_tair10\n", encoding="utf-8"
     )
     out_dir = tmp_path / "pg"
-    stats = export_plantgraph_module(s1, out_dir)
-    assert stats == {"total_loci": 1, "indexed_symbols": 1}
-    assert (out_dir / "index.html").is_file()
-    assert (out_dir / "tool_schema.json").is_file()
+    stats = export_lookup_index(s1, out_dir, legacy_tsv=legacy, git_commit="abc123")
+    assert stats == {
+        "total_loci": 3,
+        "indexed_symbols": 3,
+        "indexed_aliases": 4,
+        "legacy_agis": 1,
+    }
+    # data only: the page and the AI-assisted lookup are PlantGraph's own
+    assert sorted(p.name for p in out_dir.iterdir()) == [
+        "README_DEPLOY.md",
+        "tair12_agi_lookup_index.json",
+        "tair12_agi_lookup_index.json.gz",
+        "tair12_legacy_absent_agis.tsv",
+    ]
+    assert "https://plantgraph.se/tair12" in (out_dir / "README_DEPLOY.md").read_text("utf-8")
 
-    spec = importlib.util.spec_from_file_location("pg_tool", out_dir / "plantgraph_chatbot_tool.py")
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    res_agi = mod.lookup_arabidopsis_tair12_transition(
-        ["AT1G01010.1"], out_dir / "tair12_agi_lookup_index.json.gz"
-    )
-    assert res_agi["results"][0]["s"] == "NAC001"
-    res_sym = mod.lookup_arabidopsis_tair12_transition(
-        ["nac001"], out_dir / "tair12_agi_lookup_index.json.gz"
-    )
-    assert res_sym["results"][0]["matched_agi"] == "AT1G01010"
+    idx = json.loads((out_dir / "tair12_agi_lookup_index.json").read_text(encoding="utf-8"))
+    assert idx["data_release"] == DATA_RELEASE
+    assert idx["source_annotation"] == "GCA_978657495.1"
+    assert idx["git_commit"] == "abc123"
+    assert idx["s1_sha256"] == hashlib.sha256(s1.read_bytes()).hexdigest()
+    assert not any(k.startswith("TAIR12_") for k in idx["symbols"])
+    assert idx["loci"]["AT1G01010"]["sdtes"] == -12
+    assert idx["loci"]["AT1G01010"]["o12"] == ["AT1G01015"]
+    assert idx["loci"]["AT1G29418"]["fate"] == "overlaps_preexisting_loci_only"
+    assert idx["loci"]["AT1G29418"]["cot"] == ["AT1G06243", "AT1G06247"]
+    assert "cot" not in idx["loci"]["AT1G01010"]
+    # multi-word synonyms are not indexed (lookup pages split queries on whitespace)
+    assert "NAC DOMAIN CONTAINING PROTEIN 1" not in idx["aliases"]
+
+    gz = out_dir / "tair12_agi_lookup_index.json.gz"
+    with gzip.open(gz, "rt", encoding="utf-8") as fh:
+        assert json.load(fh) == idx
+
+    assert idx["loci"]["AT1G01020"]["mv"] == "neighbour_swap"
+    assert "mv" not in idx["loci"]["AT1G01010"]
+    assert idx["symbols"]["NAC001"] == ["AT1G01010"]
+    assert idx["symbols"]["ARV1_OLD"] == ["AT1G01020"]
+    assert idx["aliases"]["ANAC001"] == ["AT1G01010", "AT1G01020"]  # every candidate kept
+    assert "T25K16.1" in idx["aliases"]
+    # pieces of comma-split RefSeq phrases are not aliases; real one-word names stay
+    for frag in ("2", "''COLD", "INOSITOL(1", "6-BISPHOSPHATASE", "4)-DIENOYL-"):
+        assert frag not in idx["aliases"]
+    assert "14-3-3EPSILON" in idx["aliases"] and "EIF(ISO)4E" in idx["aliases"]
+    assert idx["legacy"] == {"AT4G22753": "retired_in_araport11_from_tair10"}
+
+
+def test_export_is_byte_reproducible(tmp_path: Path) -> None:
+    s1 = tmp_path / "s1.tsv"
+    _write_s1(s1)
+    digests = []
+    for name in ("a", "b"):
+        out = tmp_path / name
+        export_lookup_index(s1, out, git_commit="abc123")
+        digests.append(
+            [
+                hashlib.sha256((out / f).read_bytes()).hexdigest()
+                for f in ("tair12_agi_lookup_index.json", "tair12_agi_lookup_index.json.gz")
+            ]
+        )
+    assert digests[0] == digests[1]

@@ -2,6 +2,7 @@ from pathlib import Path
 
 from tair12audit.history import A0Map, LocusStatus
 from tair12audit.vignettes_attrition import (
+    build_legacy_absent_agi_table,
     classify_legacy_unmatched_agis,
     classify_supplement_attrition,
 )
@@ -30,6 +31,19 @@ def test_classify_legacy_unmatched_agis() -> None:
     assert res["total_absent_distinct_agis"] == 3
     assert res["verified_legacy_pre_araport11_entries"] == 3
     assert res["entries_by_origin"]["unmatched_nonexistent_or_typo"] == 1
+
+
+def test_build_legacy_absent_agi_table() -> None:
+    rows = build_legacy_absent_agi_table(
+        known_agis={"AT1G01010"},
+        tair10_2010_agis={"AT1G01010", "AT4G22753", "AT2G99990"},
+        db_legacy_agis={"AT2G99990", "AT3G00001", "AT1G01010"},
+    )
+    assert rows == [
+        ("AT2G99990", "retired_in_araport11_from_tair10"),
+        ("AT3G00001", "pre_tair10_legacy_in_databases"),
+        ("AT4G22753", "retired_in_araport11_from_tair10"),
+    ]
 
 
 def test_classify_supplement_attrition(tmp_path: Path) -> None:

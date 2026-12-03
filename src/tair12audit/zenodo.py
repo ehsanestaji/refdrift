@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from tair12audit.fetch import sha256_file
+from tair12audit.plantgraph_export import DATA_RELEASE
 
 
 def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
@@ -18,6 +19,7 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
     (pkg_dir / "chains").mkdir(parents=True, exist_ok=True)
     (pkg_dir / "tables").mkdir(parents=True, exist_ok=True)
     (pkg_dir / "prereg").mkdir(parents=True, exist_ok=True)
+    (pkg_dir / "tair12_lookup_index").mkdir(parents=True, exist_ok=True)
 
     copies = [
         ("LICENSE", "LICENSE"),
@@ -44,6 +46,8 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
             "data/derived/Supplementary_Data_Set_S2_Sampled_850_Articles.tsv",
             "tables/Supplementary_Data_Set_S2_Sampled_850_Articles.tsv",
         ),
+        ("data/derived/legacy_absent_agis.tsv", "tables/legacy_absent_agis.tsv"),
+        ("config/tair12_moved_gene_agis.tsv", "tables/tair12_moved_gene_agis.tsv"),
         ("data/derived/a1/confirmatory_lists.tsv", "tables/confirmatory_lists.tsv"),
         ("data/derived/a1/confirmatory_list_members.json", "tables/confirmatory_list_members.json"),
         (
@@ -78,6 +82,15 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
         ),
         ("data/derived/chains/chromosome_alias_map.json", "chains/chromosome_alias_map.json"),
         ("data/derived/chains/chain_build_stats.json", "chains/chain_build_stats.json"),
+        *(
+            (f"dist/tair12_lookup_index/{name}", f"tair12_lookup_index/{name}")
+            for name in (
+                "README_DEPLOY.md",
+                "tair12_agi_lookup_index.json",
+                "tair12_agi_lookup_index.json.gz",
+                "tair12_legacy_absent_agis.tsv",
+            )
+        ),
     ]
 
     for src_rel, dst_rel in copies:
@@ -91,6 +104,7 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
             "Locus Transition Tables, and Reproducibility Manifests"
         ),
         "upload_type": "dataset",
+        "version": DATA_RELEASE,
         "license": "cc-by-4.0",
         "software_license": "MIT",
         "creators": [

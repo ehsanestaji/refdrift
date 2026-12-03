@@ -91,6 +91,66 @@ def classify_legacy_unmatched_agis(
     }
 
 
+LEGACY_DB_SOURCES = (
+    "ensembl_plants_63_gff3",
+    "uniprot_up000006548_idmapping",
+    "string_3702_v12_5_aliases",
+    "ebi_goa_arabidopsis",
+)
+
+
+def legacy_source_agis(repo_root: Path, sources_cfg: dict[str, Any]) -> tuple[set[str], set[str]]:
+    """Return (AGIs in the 2010 TAIR10 GFF3, AGIs in NCBI gene_history + legacy databases)."""
+    src = sources_cfg["sources"]
+    needed = ["ncbi_genbank_tair10_2010_gff3", "ncbi_gene_history", *LEGACY_DB_SOURCES]
+    missing = [k for k in needed if not (repo_root / src[k]["local_path"]).exists()]
+    if missing:
+        raise FileNotFoundError(f"legacy AGI sources not downloaded: {', '.join(missing)}")
+    t10_2010 = _scan_agis_in_gz(repo_root / src["ncbi_genbank_tair10_2010_gff3"]["local_path"])
+    db_leg = _scan_agis_in_gz(
+        repo_root / src["ncbi_gene_history"]["local_path"], prefix_filter="3702\t"
+    )
+    for k in LEGACY_DB_SOURCES:
+        db_leg |= _scan_agis_in_gz(repo_root / src[k]["local_path"])
+    return t10_2010, db_leg
+
+
+def build_legacy_absent_agi_table(
+    known_agis: set[str],
+    tair10_2010_agis: set[str],
+    db_legacy_agis: set[str],
+) -> list[tuple[str, str]]:
+    """List AGIs absent from Araport11 and TAIR12 with the origin categories used above.
+
+    Uses the categories of classify_legacy_unmatched_agis; an AGI absent from this table and
+    from both catalogs is unmatched (nonexistent or a typo).
+    """
+    rows = [(a, "retired_in_araport11_from_tair10") for a in tair10_2010_agis - known_agis]
+    rows += [
+        (a, "pre_tair10_legacy_in_databases")
+        for a in db_legacy_agis - known_agis - tair10_2010_agis
+    ]
+    return sorted(rows)
+
+
+def write_legacy_absent_agi_table(
+    repo_root: Path,
+    sources_cfg: dict[str, Any],
+    a0_map: A0Map,
+    out_path: Path | None = None,
+) -> Path:
+    """Write data/derived/legacy_absent_agis.tsv (agi, legacy_origin)."""
+    t10_2010, db_leg = legacy_source_agis(repo_root, sources_cfg)
+    known = set(a0_map.araport11_statuses) | set(a0_map.new_in_tair12)
+    rows = build_legacy_absent_agi_table(known, t10_2010, db_leg)
+    out = out_path or repo_root / "data/derived/legacy_absent_agis.tsv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        "agi\tlegacy_origin\n" + "".join(f"{a}\t{o}\n" for a, o in rows), encoding="utf-8"
+    )
+    return out
+
+
 def _has_tabular_member(files: list[Path]) -> bool:
     for f in files:
         suf = f.suffix.lower()
@@ -273,17 +333,7 @@ def run_vignettes_and_attrition(
             e.get("expected_sha256"),
             e.get("release", ""),
         )
-    t10_2010 = _scan_agis_in_gz(repo_root / src["ncbi_genbank_tair10_2010_gff3"]["local_path"])
-    db_leg = _scan_agis_in_gz(
-        repo_root / src["ncbi_gene_history"]["local_path"], prefix_filter="3702\t"
-    )
-    for k in (
-        "ensembl_plants_63_gff3",
-        "uniprot_up000006548_idmapping",
-        "string_3702_v12_5_aliases",
-        "ebi_goa_arabidopsis",
-    ):
-        db_leg |= _scan_agis_in_gz(repo_root / src[k]["local_path"])
+    t10_2010, db_leg = legacy_source_agis(repo_root, sources_cfg)
 
     members = json.loads(
         (repo_root / "data/derived/a1/confirmatory_list_members.json").read_text(encoding="utf-8")
