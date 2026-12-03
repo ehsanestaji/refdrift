@@ -66,7 +66,7 @@
     {
       "id": "proteins_and_splits",
       "path": "data/derived/day1/proteins_and_splits.json",
-      "sha256": "3b1917f05c9e192f1e3b70e24ead31c6eaff9277e9bfe2b2a14c2ff36a68fdfc",
+      "sha256": "96ae76227dc3fc2e2143592f87d94caec2c07fd16dc6faa5ea210a7693eb7303",
       "provenance": "real_public",
       "accession": "GCF_000001735.4 + GCA_978657495.1"
     },
@@ -97,6 +97,41 @@
       "sha256": "d2633f051e71245e1c0db96688773cc26a8fc499cee7c22a0db711aafd7800c1",
       "provenance": "real_public",
       "accession": "EBI GOA 2.2 + go-basic 2026-08-08"
+    },
+    {
+      "id": "s1_locus_transition_map",
+      "path": "data/derived/Supplementary_Data_Set_S1_Locus_Transition_Map.tsv",
+      "sha256": "22979944ce5621314907c240d18cf4ab674cf86b77b279e83901fe3f36d1411f",
+      "provenance": "real_public",
+      "accession": "GCF_000001735.4 + GCA_978657495.1"
+    },
+    {
+      "id": "legacy_absent_agis",
+      "path": "data/derived/legacy_absent_agis.tsv",
+      "sha256": "ca4e2b5d3a2f30d70115fa50a4845b553978f56335c2daf8c752f3d086eead48",
+      "provenance": "real_public",
+      "accession": "GCA_000001735.1 + NCBI Gene History + databases"
+    },
+    {
+      "id": "tair12_moved_gene_agis",
+      "path": "config/tair12_moved_gene_agis.tsv",
+      "sha256": "782dde4a1a0b1c2b56d2299412d66f6e100b3a92b63748f8ebda76d476879d22",
+      "provenance": "real_public",
+      "accession": "TAIR12 documentation (arabidopsis.org)"
+    },
+    {
+      "id": "plantgraph_lookup_index",
+      "path": "dist/tair12_lookup_index/tair12_agi_lookup_index.json",
+      "sha256": "9c6cc5b632358809d39ce1d49013591ac7c84ed5d30fce3ef652a6da2e2122b9",
+      "provenance": "real_public",
+      "accession": "GCA_978657495.1"
+    },
+    {
+      "id": "plantgraph_lookup_index_gz",
+      "path": "dist/tair12_lookup_index/tair12_agi_lookup_index.json.gz",
+      "sha256": "a1f0e3ee59845f1ace01ed2a5f2a302d96550a72e30aed628faf91043e766c7b",
+      "provenance": "real_public",
+      "accession": "GCA_978657495.1"
     }
   ],
   "headline_anchors": {
@@ -184,6 +219,21 @@
       "value": 0.5809062106348055,
       "format": ".1f",
       "percent": true
+    },
+    "moved_relocated_to_other_copy_n": {
+      "value": 67,
+      "format": "d",
+      "percent": false
+    },
+    "moved_neighbour_swap_n": {
+      "value": 3,
+      "format": "d",
+      "percent": false
+    },
+    "moved_relocated_same_sequence_n": {
+      "value": 42,
+      "format": "d",
+      "percent": false
     }
   }
 }
