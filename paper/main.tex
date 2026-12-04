@@ -41,15 +41,17 @@
 \begin{document}
 \linenumbers
 \maketitle
+\clearpage
 
 \section*{Short summary}
 Adopting TAIR12 on the telomere-to-telomere Col-CC.v2 assembly shifts every nuclear coordinate in \textit{Arabidopsis thaliana} while retaining five-digit locus syntax. Auditing \MoDatasetLoci{} nuclear loci, \AOnePapersAttempted{} open-access articles, five molecular databases, and multi-omics features reveals conserved coding proteomes alongside extensive non-coding turnover and transcript-boundary shifts. We provide a complete locus-transition dataset, \texttt{plantgraph.se/tair12} web and chatbot lookup, liftover chains, and practical transition guidelines.
 
-\begin{abstract}
+\section*{Abstract}
 Cross-study integration in \textit{Arabidopsis thaliana} relies on five-digit Arabidopsis Genome Initiative locus identifiers and shared chromosome coordinates. Switching the community reference from Araport11 on TAIR10 to TAIR12 on the telomere-to-telomere Col-CC.v2 assembly closed centromeric and ribosomal DNA gaps while retaining locus syntax, yet shifted every nuclear coordinate and removed \AZeroRemovedPct{}\% of Araport11 nuclear loci as active genes. Across \AOneQualifyingLists{} supplementary gene-list columns from \AOnePapersAttempted{} open-access articles (2010--2026), retired, repeat-reassigned, or merged identifiers appeared in \AOneAffectedPct{}\% of columns overall and \AOneCuratedPct{}\% of curated lists up to 500 genes. Sequence-verified alignment chains lifted \ATwoMinOkPct{}--\ATwoMaxOkPct{}\% of euchromatic variants, exons, introns, and chromatin peaks onto Col-CC.v2, whereas updated gene models altered consequences for \CqChangedPct{}\% of \CqN{} natural single-nucleotide polymorphisms. Furthermore, TAIR12 removed \MoLncRemPct{}\% of Araport11 long non-coding RNAs, shifted 5$'$ transcription start and 3$'$ end sites by $\ge 50$~bp in \MoTssFiftyPct{}\% and \MoTesFiftyPct{}\% of retained coding genes, and nearly doubled opposite-strand non-coding overlaps across coding genes, reshaping small-RNA, single-cell transcriptomic, proteomic, epigenomic, and 3D chromatin-contact analyses. Meanwhile, molecular databases retained \AThreeUniprotPct{}--\AThreeEnsemblPct{}\% obsolete identifiers, and background-universe updates dominated Gene Ontology enrichment shifts. We release a \MoDatasetLoci{}-locus transition dataset, interactive web and chatbot search at \texttt{plantgraph.se/tair12}, liftover chains, and transition workflows.
-\end{abstract}
 
-\noindent\textbf{Keywords:} \textit{Arabidopsis thaliana}; TAIR12; Col-CC.v2; genome annotation; coordinate liftover; multi-omics reproducibility\par\medskip
+\bigskip
+\noindent\textbf{Keywords:} \textit{Arabidopsis thaliana}; TAIR12; Col-CC.v2; genome annotation; coordinate liftover; multi-omics reproducibility\par
+\clearpage
 
 \section{Introduction}
 For a quarter of a century, \textit{Arabidopsis thaliana} has served as the foundational genetic model for plant biology, anchoring gene discovery, comparative genomics, and regulatory network inference across flowering plants \citep{agi2000}. Cross-study synthesis in \textit{A.\ thaliana} relies on two shared reference conventions: five-digit nuclear Arabidopsis Genome Initiative (AGI) locus identifiers (\texttt{AT[1-5]Gxxxxx}) and physical chromosome coordinates. Throughout the microarray and short-read sequencing eras, the TAIR10 nuclear assembly \citep{lamesch2012} paired with the Araport11 re-annotation \citep{cheng2017} provided a stable coordinate and identifier framework used across tens of thousands of transcriptomic, genetic, proteomic, and epigenomic publications.
@@ -109,7 +111,7 @@ Several scope constraints warrant consideration when interpreting our estimates.
 \section{Methods}
 
 \subsection*{Reference assemblies, nuclear gene annotations, and locus transition classification}
-Nuclear genome sequences and gene annotations for Araport11 on TAIR10.1 (NCBI RefSeq \texttt{GCF\_000001735.4}; chromosomes \texttt{NC\_003070.9}--\texttt{NC\_003076.8}) \citep{lamesch2012,cheng2017,oleary2016} and TAIR12 on Col-CC.v2 (INSDC/GenBank \texttt{GCA\_978657495.1}, BioProject \texttt{PRJEB100887}; nuclear chromosomes \texttt{OZ408683.1}--\texttt{OZ408687.1}, sequence-identical to Col-CC.v2 \texttt{GCA\_028009825.2} accessions \texttt{CP116280.1}--\texttt{CP116284.1}) \citep{reiser2024,reiser2026} were retrieved from NCBI. Cross-checking against TAIR's official release notes confirmed identical nuclear chromosome lengths and nuclear protein-coding gene counts (\InsdcPcTair{} loci; plastid and mitochondrial genomes were excluded because TAIR12 re-annotated nuclear Chromosomes 1--5 only; Supplementary Methods). Every nuclear \texttt{AT[1-5]G} locus in Araport11 (\AZeroAraportTotal{}) and TAIR12 (\AZeroTairTwelveTotal{}) was assigned to a mutually exclusive transition class based on AGI retention, 5$'$-anchored exon and CDS coordinate signatures, GFF3 \texttt{overlaps} merge attributes, amino-acid translation across all annotated CDS isoforms, and \texttt{minimap2} \citep{li2018} transcript alignment ($\ge 90\%$ sequence identity over $\ge 50\%$ query length) of removed Araport11 transcripts against TAIR12 centromeric satellite, mobile-element, and \texttt{AT[1-5]R} rRNA annotations. Granular RNA and coding \texttt{gene\_biotype} turnovers and opposite-strand gene-body overlaps were tabulated directly from nuclear GFF3 gene intervals.
+Nuclear genome sequences and gene annotations for Araport11 on TAIR10.1 (NCBI RefSeq \texttt{GCF\_000001735.4}; chromosomes \texttt{NC\_003070.9}--\texttt{NC\_003076.8}) \citep{lamesch2012,cheng2017,oleary2016} and TAIR12 on Col-CC.v2 (INSDC/GenBank \texttt{GCA\_978657495.1}, BioProject \texttt{PRJEB100887}; nuclear chromosomes \texttt{OZ408683.1}--\texttt{OZ408687.1}, sequence-identical to Col-CC.v2 \texttt{GCA\_028009825.2} accessions \texttt{CP116280.1}--\texttt{CP116284.1}) \citep{reiser2024,reiser2026} were retrieved from NCBI. Cross-checking against TAIR's official release notes confirmed identical nuclear chromosome lengths and nuclear protein-coding gene counts (\InsdcPcTair{} loci; plastid and mitochondrial genomes were excluded because TAIR12 re-annotated nuclear Chromosomes 1--5 only; Supplementary Note~1). Every nuclear \texttt{AT[1-5]G} locus in Araport11 (\AZeroAraportTotal{}) and TAIR12 (\AZeroTairTwelveTotal{}) was assigned to a mutually exclusive transition class based on AGI retention, 5$'$-anchored exon and CDS coordinate signatures, GFF3 \texttt{overlaps} merge attributes, amino-acid translation across all annotated CDS isoforms, and \texttt{minimap2} \citep{li2018} transcript alignment ($\ge 90\%$ sequence identity over $\ge 50\%$ query length) of removed Araport11 transcripts against TAIR12 centromeric satellite, mobile-element, and \texttt{AT[1-5]R} rRNA annotations. Granular RNA and coding \texttt{gene\_biotype} turnovers and opposite-strand gene-body overlaps were tabulated directly from nuclear GFF3 gene intervals.
 
 \subsection*{Stratified open-access literature survey and supplementary table parsing}
 All open-access \textit{A.\ thaliana} articles carrying supplementary files in 2010--2026 were enumerated via Europe PMC REST queries \citep{ferguson2021}. After excluding records lacking a \texttt{PMCID} and 45 calibration articles, \AOnePapersAttempted{} articles (50 per year) were sampled uniformly at random (Supplementary Data Set~S2). Supplementary archives (\texttt{.xlsx}, \texttt{.xls}, \texttt{.csv}, \texttt{.tsv}, \texttt{.txt}, \texttt{.docx}, and nested \texttt{.zip}/\texttt{.gz} containers up to depth~3; archives $>40$~MB skipped) were retrieved from the NIH PMC Open Access Subset on AWS S3 and Europe PMC. Tabular columns were scanned case-insensitively at word boundaries using the regular expression \texttt{AT([1-5CM])G(\textbackslash d\{5\})\allowbreak(?:\textbackslash .(\textbackslash d+))?}, ignoring Excel date-formatted cells and deduplicating merged Word table cells; organellar (\texttt{C}, \texttt{M}) identifiers were excluded from nuclear denominators, and columns with $\ge 10$ distinct nuclear AGIs were retained as qualifying supplementary gene-list columns. Nuclear AGIs absent from both Araport11 and TAIR12 were cross-referenced against TAIR's 2010 TAIR10 GenBank release (\texttt{GCA\_000001735.1}) and discontinued taxon-3702 records in NCBI \texttt{gene\_history}.
@@ -160,58 +162,32 @@ Snapshot audited on 30 November 2026 across NCBI RefSeq, Ensembl Plants (release
 \clearpage
 \section*{Tables}
 
-\begin{table}[!ht]
-\centering
-\caption{Transition classification of all \AZeroAraportTotal{} Araport11 nuclear AGI loci and newly added TAIR12 nuclear loci (\texttt{GCA\_978657495.1}; locus-by-locus mapping in Supplementary Data Set~S1).}
-\label{tab:a0}
-\input{table1_rows}
-\end{table}
+\refstepcounter{table}\label{tab:a0}
+\noindent\textbf{Table~\thetable.\ Transition classification of all \AZeroAraportTotal{} Araport11 nuclear AGI loci and newly added TAIR12 nuclear loci (\texttt{GCA\_978657495.1}; locus-by-locus mapping in Supplementary Data Set~S1).}\par\bigskip
+
+\refstepcounter{table}\label{tab:modalities}
+\noindent\textbf{Table~\thetable.\ Domain-specific exposure of \textit{Arabidopsis thaliana} experimental assays to the Araport11-to-TAIR12 reference transition and recommended transition workflows.}\par
+
+\bigskip
+\section*{Supplementary materials}
+
+\noindent\textbf{Supplementary Note~1.\ Verification of TAIR12 Release Files, Literature Sampling, Alignment Chains, Variant Consequences, and Statistical Nulls} (in \texttt{supplementary\allowbreak .pdf}). Detailed procedures covering GenBank/TAIR release equivalence, open-access literature representativeness, supplementary table extraction and independent validation, \texttt{minimap2} chain construction, 1001 Genomes SNP re-annotation, database inventory snapshots, and GO enrichment random-deletion null models.\par\medskip
+
+\noindent\textbf{Supplementary Table~S1.\ Summary of published \textit{Arabidopsis thaliana} supplementary gene-list audit} (individual page in \texttt{supplementary\allowbreak .pdf}). Affected shares, Wilson and paper-clustered 95\% CIs, size-stratified rates, archive attrition categories, and pre-Araport11 identifier resolution across $N = \AOneQualifyingLists{}$ qualifying gene-list columns from \AOnePapersAttempted{} sampled open-access articles (2010--2026).\par\medskip
+
+\noindent\textbf{Supplementary Table~S2.\ Summary of offline Gene Ontology enrichment comparisons} (individual page in \texttt{supplementary\allowbreak .pdf}). Binary and rank-concordance comparisons across \AFourLists{} stratified affected gene lists and 100 unaffected control lists under GO-annotated and all-gene nuclear universes alongside \GoNullReps{} size-matched random-deletion draws per list.\par\medskip
+
+\noindent\textbf{Supplementary Table~S3.\ Summary of whole-genome \texttt{TAIR10} $\to$ \texttt{Col-CC.v2} coordinate liftover and gene-model concordance checks} (individual page in \texttt{supplementary\allowbreak .pdf}). Baseline and strict-threshold liftover failure rates across 1001 Genomes SNPs, Araport11 exons and canonical introns, and \ATwoGeoSeries{} deposited GEO chromatin BED series, plus divergence of chain-lifted and \texttt{Liftoff}-transferred gene models from native TAIR12.\par\medskip
+
+\noindent\textbf{Supplementary Table~S4.\ Baseline stale pre-TAIR12 nuclear AGI shares across five public molecular databases} (individual page in \texttt{supplementary\allowbreak .pdf}). Obsolete identifier counts and proportions across NCBI RefSeq, Ensembl Plants (release~63), UniProtKB (release \texttt{2026\_04}), STRING (\texttt{v12.5}), and EBI GOA (snapshot 30 November 2026).\par\medskip
+
+\noindent\textbf{Supplementary Table~S5.\ Granular nuclear biotype transitions, transcript boundary shifts, and opposite-strand gene-body overlaps} (individual page in \texttt{supplementary\allowbreak .pdf}). Locus turnover across coding and non-coding RNA classes (\texttt{lncRNA}, \texttt{antisense\_RNA}, \texttt{miRNA}, \texttt{snoRNA}, \texttt{snRNA}, \texttt{tRNA}, and \texttt{AT[1-5]R} rRNAs), lifted 5$'$ TSS and 3$'$ TES boundary shifts across \MoBoundaryN{} retained coding genes, and opposite-strand nuclear gene overlaps.\par\medskip
+
+\noindent\textbf{Supplementary Data Set~S1.\ Complete locus-by-locus Araport11-to-TAIR12 nuclear transition map} (separate files \texttt{Supplementary\_\allowbreak Data\_\allowbreak Set\_\allowbreak S1\_\allowbreak Locus\_\allowbreak Transition\_\allowbreak Map.xlsx} and \texttt{.tsv}). One-to-one mapping across all \MoDatasetLoci{} unique nuclear AGI loci (\AZeroAraportTotal{} Araport11 plus \AZeroNewTairTwelve{} newly introduced in TAIR12), reporting TAIR10 and Col-CC.v2 coordinates, TAIR12 and Araport11 gene symbols and Araport11 gene aliases, granular biotypes, absolute and signed lifted 5$'$ TSS and 3$'$ TES shifts (signed in transcript direction; positive values place the TAIR12 end downstream), genes overlapping on the opposite strand in each release, isoform-level protein conservation, the Col-CC.v2 fate of each retired locus, overlap/repeat targets, and recommended workflow handling.\par\medskip
+
+\noindent\textbf{Supplementary Data Set~S2.\ Sampled open-access articles, extracted supplementary gene lists, and evaluated GEO BED series} (separate files \texttt{Supplementary\_\allowbreak Data\_\allowbreak Set\_\allowbreak S2\_\allowbreak Sampled\_\allowbreak 850\_\allowbreak Articles\_\allowbreak and\_\allowbreak GEO.xlsx} and \texttt{.tsv}). Complete metadata and extraction outcomes for all \AOnePapersAttempted{} sampled open-access articles (2010--2026), all \AOneQualifyingLists{} qualifying gene-list columns, and all \ATwoGeoSeries{} evaluated GEO chromatin peak series.\par
 
 \clearpage
-\begin{table}[!ht]
-\centering
-\caption{Domain-specific exposure of \textit{Arabidopsis thaliana} experimental assays to the Araport11-to-TAIR12 reference transition and recommended transition workflows.}
-\label{tab:modalities}
-\footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}}
-\toprule
-Assay / domain & Key empirical shift in TAIR12 & Primary compatibility risk & Recommended workflow \\
-\midrule
-Long \& housekeeping non-coding RNAs (\texttt{lncRNA}, \texttt{antisense}, \texttt{snoRNA}, \texttt{snRNA}) & \MoLncRemPct{}\% (\MoLncRem{}/\MoLncTotA{}) of Araport11 \texttt{lncRNA}s removed; +\MoLncNew{} new \texttt{lncRNA}s; +\MoAntiNew{} new \texttt{antisense\_RNA}s (\MoAntiTotA{} $\to$ \MoAntiTotT{}); +\AZeroAtRTotal{} \texttt{AT[1-5]R} rRNAs & Legacy Araport11 \texttt{lncRNA} and natural-antisense catalogs suffer $>80\%$ identifier turnover & Re-quantify reads on native TAIR12; map legacy candidate AGIs via Supplementary Data Set~S1 \\
-Small RNAs (\texttt{miRNA}, \texttt{phasiRNA}, 24-nt \texttt{hc-siRNA}) & \MoMirKeptPct{}\% (\MoMirKept{}/\MoMirTotA{}) of \texttt{MIR} AGIs retained; +23.33~Mb of \texttt{CEN1}--\texttt{CEN5} and \texttt{NOR2/4} closed; \InsdcTeTair{} conservative \texttt{AT[1-5]TE} loci & \texttt{MIR} IDs remain stable, but degradome UTR targets and pericentromeric 24-nt \texttt{siRNA} clusters shift & Re-align raw \texttt{sRNA-seq} reads to Col-CC.v2; re-predict \texttt{miRNA} target sites on TAIR12 mRNAs \\
-Single-cell \& single-nucleus RNA-seq (\texttt{scRNA-seq}, \texttt{snRNA-seq}) & 3$'$ TES shifts $\ge 50$~bp in \MoTesFiftyPct{}\% (\MoTesFifty{}) of coding genes; coding genes overlapped by opposite-strand ncRNAs rise from \MoOppNcAPct{}\% to \MoOppNcTPct{}\% & Altered 3$'$-tag UMI capture; unstranded counters discard sense reads at antisense overlaps; missing \MoPcNew{} new coding genes & Re-count UMIs against TAIR12 with strand-aware droplet pipelines; map legacy markers before atlas integration \\
-Mass-spectrometry proteomics \& PTMs (\texttt{LC-MS/MS}) & \ProtAnySamePct{}\% of retained coding AGIs preserve $\ge 1$ protein; \ProtAllAlteredPct{}\% (\ProtAllAltered{}) alter all proteins; +\MoPcNew{} new coding AGIs; \texttt{.1/.2} suffixes unsynchronized & Missing new TAIR12 proteins and $\sim$1,130 stale coding AGIs in UniProtKB; shifted phosphosite coordinates & Search spectra against native TAIR12 protein FASTA; match isoforms by sequence rather than \texttt{.1/.2} suffix \\
-Chromatin profiling (\texttt{ATAC-seq}, \texttt{ChIP-seq}, \texttt{DAP-seq}) & \ATwoGeoPct{}\% euchromatic peak liftover failure vs.\ up to \ATwoMaxBinPct{}\% in \texttt{CEN1}--\texttt{CEN5}; 5$'$ TSS shifts $\ge 50$~bp in \MoTssFiftyPct{}\% (\MoTssFifty{}) of coding genes & Lifted euchromatic peaks reassign to different nearest promoters; centromeric ChIP fails liftover & Lift euchromatic BED peaks via chains but re-annotate nearest TSS on TAIR12; re-align \texttt{CENH3}/\texttt{H3K9me2} reads \\
-3D chromatin contact (\texttt{Hi-C}, \texttt{Micro-C}, \texttt{HiChIP}) & +23.33~Mb centromeric/NOR sequence inserted; Chr2 arms displaced by $+5.41$ to $+8.08$~Mb & Fixed-width \texttt{.hic}/\texttt{.cool} contact bins, distance decay $P(s)$, \texttt{KNOT}/\texttt{NAD} contacts cannot lift & Re-align paired-end contact reads directly to Col-CC.v2; re-anchor promoter--enhancer loops to TAIR12 TSSs \\
-DNA methylation (\texttt{WGBS}) \& moved gene copies & \AZeroReassigned{} AGIs reassigned to repeats/rRNA; \MovedRelocatedCopy{} AGIs that TAIR documents as moved to another copy of the gene & Reclassification between gene-body (\texttt{gbM}) and TE (\texttt{teM}) methylation; shifted primer/T-DNA coordinates & Re-call DMRs and \texttt{gbM} status on Col-CC.v2; check which gene copy the alleles of moved AGIs refer to \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\clearpage
-\section*{Supplemental information}
-
-\noindent\textbf{Document S1.\ Supplementary Methods and Supplementary Tables S1--S5} (file \texttt{supplementary\allowbreak .pdf}, with each supplementary table presented on an individual page).\par\medskip
-
-\noindent\textbf{Supplementary Methods.\ Verification of TAIR12 Release Files, Literature Sampling, Alignment Chains, Variant Consequences, and Statistical Nulls.} Detailed procedures covering GenBank/TAIR release equivalence, open-access literature representativeness, supplementary table extraction and independent validation, \texttt{minimap2} chain construction, 1001 Genomes SNP re-annotation, database inventory snapshots, and GO enrichment random-deletion null models.\par\medskip
-
-\noindent\textbf{Supplementary Table~S1.\ Summary of published \textit{Arabidopsis thaliana} supplementary gene-list audit.} Affected shares, Wilson and paper-clustered 95\% CIs, size-stratified rates, archive attrition categories, and pre-Araport11 identifier resolution across $N = \AOneQualifyingLists{}$ qualifying gene-list columns from \AOnePapersAttempted{} sampled open-access articles (2010--2026).\par\medskip
-
-\noindent\textbf{Supplementary Table~S2.\ Summary of offline Gene Ontology enrichment comparisons.} Binary and rank-concordance comparisons across \AFourLists{} stratified affected gene lists and 100 unaffected control lists under GO-annotated and all-gene nuclear universes alongside \GoNullReps{} size-matched random-deletion draws per list.\par\medskip
-
-\noindent\textbf{Supplementary Table~S3.\ Summary of whole-genome \texttt{TAIR10} $\to$ \texttt{Col-CC.v2} coordinate liftover and gene-model concordance checks.} Baseline and strict-threshold liftover failure rates across 1001 Genomes SNPs, Araport11 exons and canonical introns, and \ATwoGeoSeries{} deposited GEO chromatin BED series, plus divergence of chain-lifted and \texttt{Liftoff}-transferred gene models from native TAIR12.\par\medskip
-
-\noindent\textbf{Supplementary Table~S4.\ Baseline stale pre-TAIR12 nuclear AGI shares across five public molecular databases.} Obsolete identifier counts and proportions across NCBI RefSeq, Ensembl Plants (release~63), UniProtKB (release \texttt{2026\_04}), STRING (\texttt{v12.5}), and EBI GOA (snapshot 30 November 2026).\par\medskip
-
-\noindent\textbf{Supplementary Table~S5.\ Granular nuclear biotype transitions, transcript boundary shifts, and opposite-strand gene-body overlaps.} Locus turnover across coding and non-coding RNA classes (\texttt{lncRNA}, \texttt{antisense\_RNA}, \texttt{miRNA}, \texttt{snoRNA}, \texttt{snRNA}, \texttt{tRNA}, and \texttt{AT[1-5]R} rRNAs), lifted 5$'$ TSS and 3$'$ TES boundary shifts across \MoBoundaryN{} retained coding genes, and opposite-strand nuclear gene overlaps.\par\medskip
-
-\noindent\textbf{Supplementary Data Set~S1.\ Complete locus-by-locus Araport11-to-TAIR12 nuclear transition map} (\texttt{Supplementary\_\allowbreak Data\_\allowbreak Set\_\allowbreak S1\_\allowbreak Locus\_\allowbreak Transition\_\allowbreak Map.xlsx} and \texttt{.tsv}). One-to-one mapping across all \MoDatasetLoci{} unique nuclear AGI loci (\AZeroAraportTotal{} Araport11 plus \AZeroNewTairTwelve{} newly introduced in TAIR12), reporting TAIR10 and Col-CC.v2 coordinates, TAIR12 and Araport11 gene symbols and Araport11 gene aliases, granular biotypes, absolute and signed lifted 5$'$ TSS and 3$'$ TES shifts (signed in transcript direction; positive values place the TAIR12 end downstream), genes overlapping on the opposite strand in each release, isoform-level protein conservation, the Col-CC.v2 fate of each retired locus, overlap/repeat targets, and recommended workflow handling.\par\medskip
-
-\noindent\textbf{Supplementary Data Set~S2.\ Sampled open-access articles, extracted supplementary gene lists, and evaluated GEO BED series} (\texttt{Supplementary\_\allowbreak Data\_\allowbreak Set\_\allowbreak S2\_\allowbreak Sampled\_\allowbreak 850\_\allowbreak Articles\_\allowbreak and\_\allowbreak GEO.xlsx} and \texttt{.tsv}). Complete metadata and extraction outcomes for all \AOnePapersAttempted{} sampled open-access articles (2010--2026), all \AOneQualifyingLists{} qualifying gene-list columns, and all \ATwoGeoSeries{} evaluated GEO chromatin peak series.\par
-
-\clearpage
-\section*{Figures}
-
 \noindent\textbf{Figure 1}\par\medskip
 \begin{center}
 \includegraphics[width=0.95\textwidth]{figures/fig1_a0_alluvial.pdf}
@@ -233,6 +209,31 @@ DNA methylation (\texttt{WGBS}) \& moved gene copies & \AZeroReassigned{} AGIs r
 \noindent\textbf{Figure 4}\par\medskip
 \begin{center}
 \includegraphics[width=0.98\textwidth]{figures/fig4_databases.pdf}
+\end{center}
+
+\clearpage
+\noindent\textbf{Table 1.\ Transition classification of all \AZeroAraportTotal{} Araport11 nuclear AGI loci and newly added TAIR12 nuclear loci (\texttt{GCA\_978657495.1}; locus-by-locus mapping in Supplementary Data Set~S1).}\par\medskip
+\begin{center}
+\input{table1_rows}
+\end{center}
+
+\clearpage
+\noindent\textbf{Table 2.\ Domain-specific exposure of \textit{Arabidopsis thaliana} experimental assays to the Araport11-to-TAIR12 reference transition and recommended transition workflows.}\par\medskip
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}}
+\toprule
+Assay / domain & Key empirical shift in TAIR12 & Primary compatibility risk & Recommended workflow \\
+\midrule
+Long \& housekeeping non-coding RNAs (\texttt{lncRNA}, \texttt{antisense}, \texttt{snoRNA}, \texttt{snRNA}) & \MoLncRemPct{}\% (\MoLncRem{}/\MoLncTotA{}) of Araport11 \texttt{lncRNA}s removed; +\MoLncNew{} new \texttt{lncRNA}s; +\MoAntiNew{} new \texttt{antisense\_RNA}s (\MoAntiTotA{} $\to$ \MoAntiTotT{}); +\AZeroAtRTotal{} \texttt{AT[1-5]R} rRNAs & Legacy Araport11 \texttt{lncRNA} and natural-antisense catalogs suffer $>80\%$ identifier turnover & Re-quantify reads on native TAIR12; map legacy candidate AGIs via Supplementary Data Set~S1 \\
+Small RNAs (\texttt{miRNA}, \texttt{phasiRNA}, 24-nt \texttt{hc-siRNA}) & \MoMirKeptPct{}\% (\MoMirKept{}/\MoMirTotA{}) of \texttt{MIR} AGIs retained; +23.33~Mb of \texttt{CEN1}--\texttt{CEN5} and \texttt{NOR2/4} closed; \InsdcTeTair{} conservative \texttt{AT[1-5]TE} loci & \texttt{MIR} IDs remain stable, but degradome UTR targets and pericentromeric 24-nt \texttt{siRNA} clusters shift & Re-align raw \texttt{sRNA-seq} reads to Col-CC.v2; re-predict \texttt{miRNA} target sites on TAIR12 mRNAs \\
+Single-cell \& single-nucleus RNA-seq (\texttt{scRNA-seq}, \texttt{snRNA-seq}) & 3$'$ TES shifts $\ge 50$~bp in \MoTesFiftyPct{}\% (\MoTesFifty{}) of coding genes; coding genes overlapped by opposite-strand ncRNAs rise from \MoOppNcAPct{}\% to \MoOppNcTPct{}\% & Altered 3$'$-tag UMI capture; unstranded counters discard sense reads at antisense overlaps; missing \MoPcNew{} new coding genes & Re-count UMIs against TAIR12 with strand-aware droplet pipelines; map legacy markers before atlas integration \\
+Mass-spectrometry proteomics \& PTMs (\texttt{LC-MS/MS}) & \ProtAnySamePct{}\% of retained coding AGIs preserve $\ge 1$ protein; \ProtAllAlteredPct{}\% (\ProtAllAltered{}) alter all proteins; +\MoPcNew{} new coding AGIs; \texttt{.1/.2} suffixes unsynchronized & Missing new TAIR12 proteins and $\sim$1,130 stale coding AGIs in UniProtKB; shifted phosphosite coordinates & Search spectra against native TAIR12 protein FASTA; match isoforms by sequence rather than \texttt{.1/.2} suffix \\
+Chromatin profiling (\texttt{ATAC-seq}, \texttt{ChIP-seq}, \texttt{DAP-seq}) & \ATwoGeoPct{}\% euchromatic peak liftover failure vs.\ up to \ATwoMaxBinPct{}\% in \texttt{CEN1}--\texttt{CEN5}; 5$'$ TSS shifts $\ge 50$~bp in \MoTssFiftyPct{}\% (\MoTssFifty{}) of coding genes & Lifted euchromatic peaks reassign to different nearest promoters; centromeric ChIP fails liftover & Lift euchromatic BED peaks via chains but re-annotate nearest TSS on TAIR12; re-align \texttt{CENH3}/\texttt{H3K9me2} reads \\
+3D chromatin contact (\texttt{Hi-C}, \texttt{Micro-C}, \texttt{HiChIP}) & +23.33~Mb centromeric/NOR sequence inserted; Chr2 arms displaced by $+5.41$ to $+8.08$~Mb & Fixed-width \texttt{.hic}/\texttt{.cool} contact bins, distance decay $P(s)$, \texttt{KNOT}/\texttt{NAD} contacts cannot lift & Re-align paired-end contact reads directly to Col-CC.v2; re-anchor promoter--enhancer loops to TAIR12 TSSs \\
+DNA methylation (\texttt{WGBS}) \& moved gene copies & \AZeroReassigned{} AGIs reassigned to repeats/rRNA; \MovedRelocatedCopy{} AGIs that TAIR documents as moved to another copy of the gene & Reclassification between gene-body (\texttt{gbM}) and TE (\texttt{teM}) methylation; shifted primer/T-DNA coordinates & Re-call DMRs and \texttt{gbM} status on Col-CC.v2; check which gene copy the alleles of moved AGIs refer to \\
+\bottomrule
+\end{tabular}
 \end{center}
 
 \end{document}
