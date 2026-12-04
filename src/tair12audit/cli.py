@@ -364,7 +364,10 @@ def main() -> None:
         )
         raise SystemExit(0)
     if args.command == "multiomics":
-        from tair12audit.multiomics import run_multiomics_and_datasets
+        from tair12audit.multiomics import (
+            run_multiomics_and_datasets,
+            tair12_insdc_symbol_repairs,
+        )
         from tair12audit.plantgraph_export import current_git_commit, export_lookup_index
         from tair12audit.vignettes_attrition import write_legacy_absent_agi_table
 
@@ -374,6 +377,7 @@ def main() -> None:
             root / "dist/tair12_lookup_index",
             legacy_tsv=write_legacy_absent_agi_table(root, sources_cfg, a0_map),
             git_commit=current_git_commit(root),
+            insdc_symbols=tair12_insdc_symbol_repairs(root),
         )
         print(json.dumps(res["supplemental_datasets"], indent=2))
         raise SystemExit(0)

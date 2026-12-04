@@ -283,7 +283,7 @@ def run_full_pipeline(repo_root: Path) -> int:
     from tair12audit.a1_robustness import run_a1_robustness
     from tair12audit.consequence import run_snp_consequence_audit
     from tair12audit.enrich_null import run_enrichment_null_audit
-    from tair12audit.multiomics import run_multiomics_and_datasets
+    from tair12audit.multiomics import run_multiomics_and_datasets, tair12_insdc_symbol_repairs
     from tair12audit.plantgraph_export import current_git_commit, export_lookup_index
     from tair12audit.proteins_splits import run_proteins_and_splits_audit
     from tair12audit.vignettes_attrition import (
@@ -301,6 +301,7 @@ def run_full_pipeline(repo_root: Path) -> int:
         repo_root / "dist/tair12_lookup_index",
         legacy_tsv=write_legacy_absent_agi_table(repo_root, sources_cfg, a0_map),
         git_commit=current_git_commit(repo_root),
+        insdc_symbols=tair12_insdc_symbol_repairs(repo_root),
     )
     run_enrichment_null_audit(repo_root, sources_cfg, a0_map)
     regenerate_all_figures(repo_root, a0_map)

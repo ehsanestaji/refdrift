@@ -139,6 +139,37 @@ def test_export_lookup_index(tmp_path: Path) -> None:
     assert idx["legacy"] == {"AT4G22753": "retired_in_araport11_from_tair10"}
 
 
+def test_repaired_symbol_keeps_the_insdc_text_searchable(tmp_path: Path) -> None:
+    s1 = tmp_path / "s1.tsv"
+    rows = [
+        _row(agi_id="AT4G16130", gene_symbol="ARA1", araport11_gene_symbol="ARA1"),
+        _row(agi_id="AT1G06400", gene_symbol="ARA-2", araport11_gene_symbol="ARA-2"),
+        _row(agi_id="AT1G05200", gene_symbol="GLR3.4", araport11_gene_symbol="GLR3.4"),
+    ]
+    s1.write_text("\n".join("\t".join(r) for r in [S1_HEADER, *rows]) + "\n", encoding="utf-8")
+    plain, repaired = tmp_path / "plain", tmp_path / "repaired"
+    export_lookup_index(s1, plain, git_commit="abc123")
+    export_lookup_index(
+        s1,
+        repaired,
+        git_commit="abc123",
+        insdc_symbols={"AT4G16130": "ARA 1.00", "AT1G06400": "-ARA 2.00"},
+    )
+    a = json.loads((plain / "tair12_agi_lookup_index.json").read_text(encoding="utf-8"))
+    b = json.loads((repaired / "tair12_agi_lookup_index.json").read_text(encoding="utf-8"))
+    assert b["loci"]["AT4G16130"]["s"] == "ARA1"
+    assert b["symbols"]["ARA1"] == ["AT4G16130"]
+    assert b["symbols"]["ARA 1.00"] == ["AT4G16130"]  # TAIR's own text still resolves
+    assert b["symbols"]["-ARA 2.00"] == ["AT1G06400"]
+    assert b["symbols"]["GLR3.4"] == ["AT1G05200"]
+    # the field contract is unchanged: same keys everywhere, only two extra symbol entries
+    assert b.keys() == a.keys() and b["loci"] == a["loci"] and b["aliases"] == a["aliases"]
+    assert set(b["symbols"]) - set(a["symbols"]) == {"ARA 1.00", "-ARA 2.00"}
+    readme = (repaired / "README_DEPLOY.md").read_text(encoding="utf-8")
+    assert "2 INSDC symbols written as '<name> <n>.00'" in readme
+    assert "original text stays searchable" in readme
+
+
 def test_export_is_byte_reproducible(tmp_path: Path) -> None:
     s1 = tmp_path / "s1.tsv"
     _write_s1(s1)

@@ -31,6 +31,12 @@ AGI_RE = re.compile(r"(AT[1-5]G\d{4,5})", re.IGNORECASE)
 MOVED_GENE_KINDS = ("relocated_to_other_copy", "neighbour_swap")
 MOVED_GENES_TSV = "config/tair12_moved_gene_agis.tsv"
 TOP_FEATURES = {"gene", "ncRNA_gene", "pseudogene", "transposable_element_gene"}
+TAIR12_GFF = "data/raw/ncbi/GCA_978657495.1_TAIR12_genomic.gff.gz"
+# TAIR's INSDC submission (GCA_978657495.1) writes 235 gene symbols as "<name> <n>.00": a
+# spreadsheet number format applied to the trailing number ("ARA 1.00" for ARA1, and "-ARA 2.00"
+# for ARA-2, where the cell held -2). Real decimal names (GLR3.4, HSP22.0) have no space and
+# spaced integers ("IQD 18") have no ".00", so neither matches.
+INSDC_DOT00_SYMBOL_RE = re.compile(r"^(-?)(.*?\S)\s(\d+)\.00$")
 
 
 @dataclass(frozen=True)
@@ -43,6 +49,7 @@ class GranularGene:
     end: int
     strand: str
     synonyms: tuple[str, ...] = ()
+    insdc_symbol: str = ""  # the INSDC text when `symbol` was repaired from it, else ""
 
     @property
     def tss(self) -> int:
@@ -60,6 +67,18 @@ def _clean_symbol(raw: str, agi: str) -> str:
     if not sym or up == agi or up.startswith("TAIR12_") or sym.startswith("gene-"):
         return ""
     return sym
+
+
+def repair_insdc_symbol(sym: str) -> str:
+    """Undo the spreadsheet ".00" format: "ARA 1.00" -> "ARA1", "-ARA 2.00" -> "ARA-2".
+
+    Any other symbol is returned unchanged.
+    """
+    m = INSDC_DOT00_SYMBOL_RE.match(sym)
+    if not m:
+        return sym
+    minus, name, number = m.groups()
+    return f"{name}-{number}" if minus else f"{name}{number}"
 
 
 def _parse_synonyms(raw: str, agi: str) -> tuple[str, ...]:
@@ -132,11 +151,24 @@ def parse_granular_nuclear_genes(gff_path: Path) -> dict[str, GranularGene]:
             )
             if not agi:
                 continue
-            sym = _clean_symbol(attrs.get("gene") or attrs.get("Name") or "", agi)
+            raw = _clean_symbol(attrs.get("gene") or attrs.get("Name") or "", agi)
+            sym = repair_insdc_symbol(raw)
             syns = _parse_synonyms(attrs.get("gene_synonym", ""), agi)
             gb = attrs.get("gene_biotype") or attrs.get("biotype") or ps[2]
-            genes[agi] = GranularGene(agi, sym, gb, ch, int(ps[3]), int(ps[4]), ps[6], syns)
+            genes[agi] = GranularGene(
+                agi, sym, gb, ch, int(ps[3]), int(ps[4]), ps[6], syns, raw if raw != sym else ""
+            )
     return genes
+
+
+def insdc_symbol_repairs(genes: dict[str, GranularGene]) -> dict[str, str]:
+    """Return {AGI: original INSDC text} for every symbol that repair_insdc_symbol changed."""
+    return {agi: g.insdc_symbol for agi, g in sorted(genes.items()) if g.insdc_symbol}
+
+
+def tair12_insdc_symbol_repairs(repo_root: Path) -> dict[str, str]:
+    """Return {AGI: original INSDC text} for the repaired TAIR12 symbols (read from the GFF3)."""
+    return insdc_symbol_repairs(parse_granular_nuclear_genes(repo_root / TAIR12_GFF))
 
 
 def opposite_strand_partners(genes: dict[str, GranularGene]) -> dict[str, tuple[str, ...]]:
@@ -331,7 +363,7 @@ def run_multiomics_and_datasets(repo_root: Path) -> dict[str, Any]:
     """Compute multi-omics boundary/biotype metrics and write Supplemental Data Sets S1 & S2."""
     g11_gff = repo_root / "data/raw/ncbi/GCF_000001735.4_TAIR10.1_genomic.gff.gz"
     g11_fna = repo_root / "data/raw/ncbi/GCF_000001735.4_TAIR10.1_genomic.fna.gz"
-    g12_gff = repo_root / "data/raw/ncbi/GCA_978657495.1_TAIR12_genomic.gff.gz"
+    g12_gff = repo_root / TAIR12_GFF
     g12_fna = repo_root / "data/raw/ncbi/GCA_978657495.1_TAIR12_genomic.fna.gz"
 
     map_rows = {
@@ -447,11 +479,16 @@ def run_multiomics_and_datasets(repo_root: Path) -> dict[str, Any]:
     with s1_tsv.open("w", encoding="utf-8", newline="") as fh:
         csv.writer(fh, delimiter="\t").writerows([s1_hdr, *s1_rows])
 
+    n_symbol_repairs = len(insdc_symbol_repairs(g12))
     s1_readme = [
         ["agi_id", "Nuclear Arabidopsis Genome Initiative (AGI) locus identifier"],
         [
             "gene_symbol",
-            "Gene symbol: TAIR12 INSDC symbol when present, else the Araport11 RefSeq symbol",
+            "Gene symbol: TAIR12 INSDC symbol when present, else the Araport11 RefSeq symbol. "
+            f"The {n_symbol_repairs} INSDC symbols written as '<name> <n>.00' by spreadsheet "
+            "number formatting are repaired to '<name><n>' ('<name>-<n>' when written with a "
+            "leading minus, e.g. '-ARA 2.00' -> ARA-2); the original text stays "
+            "searchable in the lookup index",
         ],
         [
             "transition_class",
