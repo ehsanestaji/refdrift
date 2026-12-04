@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-DATA_RELEASE = "refdrift-tair12-1.0.0"
+DATA_RELEASE = "refdrift-tair12-1.0.1"
 SOURCE_ANNOTATION = "GCA_978657495.1"
 LEGACY_FILE = "tair12_legacy_absent_agis.tsv"
 
@@ -35,6 +35,10 @@ now names a different gene: `relocated_to_other_copy` or `neighbour_swap`), `b11
 `tgt` (targets) and `act` (recommended action). Empty fields are omitted. `symbols` and `aliases`
 map upper-case names to AGIs; `legacy` maps AGIs absent from both catalogs to their origin (also
 in `{legacy_file}`).
+
+{repaired} INSDC symbols written as '<name> <n>.00' by spreadsheet number formatting are repaired
+to '<name><n>' ('<name>-<n>' when written with a leading minus, e.g. '-ARA 2.00' -> ARA-2); the
+original text stays searchable: it is kept in `symbols`, mapped to the same AGI.
 """
 
 
@@ -105,11 +109,15 @@ def export_lookup_index(
     out_dir: Path,
     legacy_tsv: Path | None = None,
     git_commit: str | None = None,
+    insdc_symbols: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Write the lookup index (JSON + gz), the legacy-AGI table and a README to out_dir.
 
     Data only: the page and AI-assisted lookup at https://plantgraph.se/tair12 are PlantGraph's.
+    insdc_symbols maps AGIs to the original INSDC text of repaired symbols ("ARA 1.00"), which
+    stays searchable in `symbols`.
     """
+    insdc_symbols = insdc_symbols or {}
     out_dir.mkdir(parents=True, exist_ok=True)
     loci: dict[str, dict[str, Any]] = {}
     symbols: dict[str, list[str]] = {}
@@ -161,7 +169,7 @@ def export_lookup_index(
             }
             loci[agi] = {k: v for k, v in rec.items() if v not in ("", None, [])}
             own = {agi.upper()}
-            for name in (sym, sym11):
+            for name in (sym, sym11, insdc_symbols.get(agi, "")):
                 if name:
                     _add(symbols, name, agi)
                     own.add(name.upper())
@@ -197,7 +205,10 @@ def export_lookup_index(
         (out_dir / LEGACY_FILE).write_bytes(legacy_tsv.read_bytes())
 
     (out_dir / "README_DEPLOY.md").write_text(
-        README_DEPLOY.format(release=DATA_RELEASE, legacy_file=LEGACY_FILE), encoding="utf-8"
+        README_DEPLOY.format(
+            release=DATA_RELEASE, legacy_file=LEGACY_FILE, repaired=len(insdc_symbols)
+        ),
+        encoding="utf-8",
     )
     return {
         "total_loci": len(loci),

@@ -9,14 +9,18 @@ import pytest
 from tair12audit.liftcheck import ChainIndex
 from tair12audit.multiomics import (
     MOVED_GENES_TSV,
+    TAIR12_GFF,
     GranularGene,
     _recommended_action,
     compute_boundary_shifts,
     count_antisense_overlaps,
+    insdc_symbol_repairs,
     load_moved_gene_agis,
     opposite_strand_partners,
     parse_granular_nuclear_genes,
+    repair_insdc_symbol,
     summarize_granular_biotypes,
+    tair12_insdc_symbol_repairs,
 )
 
 
@@ -86,6 +90,70 @@ def test_symbols_skip_tair12_placeholders_and_read_synonyms(tmp_path: Path) -> N
     assert g11["AT1G01130"].symbol == ""
     assert g11["AT1G01010"].synonyms == ("ANAC001", "NAC domain containing protein 1", "T25K16.1")
     assert g11["AT1G01130"].synonyms == ("F6F3.33,x",)
+
+
+@pytest.mark.parametrize(
+    ("raw", "repaired"),
+    [
+        ("ARA 1.00", "ARA1"),
+        ("MTP 10.00", "MTP10"),
+        ("-ARA 2.00", "ARA-2"),
+        ("-PEN 2.00", "PEN-2"),
+        # left alone: real decimal names, spaced integers, ordinary names
+        ("GLR3.4", "GLR3.4"),
+        ("HSP17.8", "HSP17.8"),
+        ("ACD26.0", "ACD26.0"),
+        ("ATHSP22.0", "ATHSP22.0"),
+        ("HSP22.0", "HSP22.0"),
+        ("ESL3.05", "ESL3.05"),
+        ("IQD 18", "IQD 18"),
+        ("PEARLI 4", "PEARLI 4"),
+        ("NAC001", "NAC001"),
+        ("", ""),
+    ],
+)
+def test_repair_insdc_symbol(raw: str, repaired: str) -> None:
+    assert repair_insdc_symbol(raw) == repaired
+
+
+def test_parse_repairs_dot00_symbols_and_keeps_the_insdc_text(tmp_path: Path) -> None:
+    lines = [
+        ("AT4G16130", "ARA 1.00"),
+        ("AT1G06400", "-ARA 2.00"),
+        ("AT1G05200", "GLR3.4"),
+        ("AT1G01010", "IQD 18"),
+    ]
+    gff12 = tmp_path / "t12.gff"
+    gff12.write_text(
+        "".join(
+            f"OZ408683.1\tEMBL\tgene\t{100 * i + 1}\t{100 * i + 50}\t.\t+\t.\t"
+            f"ID=gene-TAIR12_TAIR12_{agi};Name={sym};gene={sym};gene_biotype=protein_coding;"
+            f"locus_tag=TAIR12_TAIR12_{agi}\n"
+            for i, (agi, sym) in enumerate(lines, 1)
+        ),
+        encoding="utf-8",
+    )
+    g12 = parse_granular_nuclear_genes(gff12)
+    assert {a: g.symbol for a, g in g12.items()} == {
+        "AT4G16130": "ARA1",
+        "AT1G06400": "ARA-2",
+        "AT1G05200": "GLR3.4",
+        "AT1G01010": "IQD 18",
+    }
+    assert insdc_symbol_repairs(g12) == {"AT1G06400": "-ARA 2.00", "AT4G16130": "ARA 1.00"}
+
+
+def test_tair12_has_exactly_235_dot00_symbols() -> None:
+    repo = Path(__file__).resolve().parents[1]
+    if not (repo / TAIR12_GFF).exists():
+        pytest.skip("TAIR12 GFF3 is not downloaded")
+    repairs = tair12_insdc_symbol_repairs(repo)
+    assert len(repairs) == 235
+    assert repairs["AT4G16130"] == "ARA 1.00"
+    assert {a: r for a, r in repairs.items() if r.startswith("-")} == {
+        "AT1G06400": "-ARA 2.00",
+        "AT5G09310": "-PEN 2.00",
+    }
 
 
 def test_signed_boundary_shifts_follow_transcript_direction(tmp_path: Path) -> None:
