@@ -5,9 +5,10 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 
-from tair12audit.plantgraph_export import DATA_RELEASE, export_lookup_index
+from tair12audit.plantgraph_export import DATA_RELEASE, export_lookup_index, write_readme_deploy
 
 S1_HEADER = [
     "agi_id",
@@ -99,7 +100,7 @@ def test_export_lookup_index(tmp_path: Path) -> None:
         "indexed_aliases": 4,
         "legacy_agis": 1,
     }
-    # data only: the page and the AI-assisted lookup are PlantGraph's own
+    # data only: the lookup page is PlantGraph's own
     assert sorted(p.name for p in out_dir.iterdir()) == [
         "README_DEPLOY.md",
         "tair12_agi_lookup_index.json",
@@ -184,3 +185,27 @@ def test_export_is_byte_reproducible(tmp_path: Path) -> None:
             ]
         )
     assert digests[0] == digests[1]
+
+
+def test_readme_deploy_names_only_the_web_page(tmp_path: Path) -> None:
+    # The README ships in the Zenodo package: it names the PlantGraph page, and no AI lookup.
+    write_readme_deploy(tmp_path, repaired=235)
+
+    text = (tmp_path / "README_DEPLOY.md").read_text(encoding="utf-8")
+    assert "https://plantgraph.se/tair12" in text
+    assert not re.search(r"\bAI\b", text)  # no AI lookup claimed (TAIR is fine)
+    assert text.startswith(f"# Araport11 -> TAIR12 locus lookup index ({DATA_RELEASE})")
+    assert "235 INSDC symbols" in text
+
+
+def test_export_writes_the_same_readme_as_write_readme_deploy(tmp_path: Path) -> None:
+    s1 = tmp_path / "s1.tsv"
+    _write_s1(s1)
+    export_lookup_index(
+        s1, tmp_path / "pg", git_commit="abc123", insdc_symbols={"AT1G01010": "X 1.00"}
+    )
+    write_readme_deploy(tmp_path / "alone", repaired=1)
+
+    assert (tmp_path / "pg" / "README_DEPLOY.md").read_bytes() == (
+        tmp_path / "alone" / "README_DEPLOY.md"
+    ).read_bytes()
