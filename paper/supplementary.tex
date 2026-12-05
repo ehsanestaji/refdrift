@@ -32,7 +32,7 @@
 \linenumbers
 \maketitle
 
-\noindent\textit{Contents:} Supplementary Note~1 and Supplementary Tables~S1--S5 (Table~S1, Table~S2, Table~S3, Table~S4, and Table~S5, each presented on an individual page); Supplementary Data Sets~S1 and~S2 are provided as separate spreadsheet files.\par\medskip
+\noindent\textit{Contents:} Supplementary Note~1, Supplementary Note~2, and Supplementary Tables~S1--S5 (Table~S1, Table~S2, Table~S3, Table~S4, and Table~S5, each presented on an individual page); Supplementary Data Sets~S1 and~S2 are provided as separate spreadsheet files.\par\medskip
 
 \section*{Supplementary Note 1.\ Verification of TAIR12 Release Files, Literature Sampling, Alignment Chains, Variant Consequences, and Statistical Nulls}
 
@@ -50,6 +50,122 @@ Supplementary spreadsheets, text tables, Word documents, and nested archives (\t
 Whole-genome sequence alignment between nuclear TAIR10.1 and nuclear Col-CC.v2 used \texttt{minimap2} v2.30-r1287 (\texttt{-cx asm5 --secondary=yes -N 5 -p 0.8}) \citep{li2018}, retaining colinear alignment blocks $\ge 1{,}000$~bp and emitting UCSC \texttt{.chain} files \citep{kent2003} verified with \texttt{CrossMap} v0.7.3 \citep{zhao2014} and \texttt{pyliftover} v0.4.1. Whole-gene model transfer was compared against \texttt{Liftoff} v1.6.3 (\texttt{-copies -sc 0.98 -exclude\_partial}) \citep{shumate2021}. For public chromatin and epigenomic intervals, NCBI GEO was queried via E-utilities \citep{barrett2013} for \textit{A.\ thaliana} \texttt{GSE} series (2011--2025) carrying \texttt{.bed.gz} supplements ($\le 15$~MB, excluding titles naming \texttt{Col-CEN}, \texttt{Col-CC}, or \texttt{TAIR12}), and 25 series were sampled uniformly at random. One deposit (\texttt{GSE192568}) contained coordinates exceeding TAIR10 chromosome lengths and was excluded (\ATwoGeoSeries{} series evaluated); the 8 series exceeding 10,000 intervals were subsampled deterministically to 10,000 peaks (282,646 raw valid intervals $\to$ \ATwoGeoTotal{} evaluated) so no single deposit dominated pooled failure estimates. Interval liftover sensitivity was additionally tested under stricter thresholds requiring a 0.95--1.05 target-to-query length ratio and $\ge 95\%$ sequence identity \citep{luu2020}.
 
 For natural-variant re-annotation, 100,000 stratified biallelic 1001 Genomes SNPs \citep{alonsoblanco2016} were lifted onto Col-CC.v2; the \CqN{} uniquely lifted, reference-allele-verified SNPs were annotated across all overlapping transcripts in Araport11 and TAIR12 and summarized by most severe predicted consequence in the order start/stop-codon change, canonical splice site ($\pm 2$~bp of an internal exon boundary), missense, synonymous, UTR, non-coding exon, intron, and intergenic (at least \CqQcMetPct{}\% of coding transcripts in both releases translated from start Met to a terminal stop without internal stop codons). In the database audit, nuclear AGI inventories were extracted from NCBI RefSeq (\texttt{GCF\_000001735.4}) \citep{oleary2016}, Ensembl Plants release~63 \citep{dyer2025}, UniProtKB release \texttt{2026\_04} (\texttt{UP000006548}) \citep{uniprot2025}, STRING \texttt{v12.5} (identical to \texttt{v12.0} for taxon \texttt{3702}) \citep{szklarczyk2023}, and EBI GOA (\texttt{goa\_arabidopsis.gaf.gz} 2.2, 2026-11-04) \citep{huntley2015}. In the GO enrichment analysis (\texttt{GOATOOLS} v1.6.9, \texttt{go-basic.obo} 2026-08-08, excluding \texttt{NOT} qualifiers) \citep{klopfenstein2018,goconsortium2023}, observed removal of $k$ stale identifiers under a fixed GO-annotated gene universe (\GoUnivAraport{} Araport11; \GoUnivTair{} TAIR12) was compared against \GoNullReps{} random removals of $k$ retained genes from each affected list alongside all-gene-universe sensitivity analyses.
+
+\clearpage
+\section*{Supplementary Note 2.\ User Manual for Querying the TAIR12 Transition Lookup at \texttt{plantgraph.se/tair12}}
+
+\subsection*{Access and Page Organization}
+The interactive TAIR12 transition web lookup is openly accessible without registration or sign-in at \url{https://plantgraph.se/tair12}. Individual gene records also have direct, shareable addresses of the form \url{https://plantgraph.se/tair12?q=AT1G24793}, where \texttt{q} is the queried AGI identifier or gene symbol. From the PlantGraph home page (\url{https://plantgraph.se/}), the page is reached via the ``Moving to TAIR12?'' prompt and its ``Check what happened to your genes'' link; from the About page (\url{https://plantgraph.se/about}), via the button ``Moving to TAIR12? Check your genes''; and from either the site menu or keyboard search (\texttt{Cmd+K} or \texttt{Ctrl+K}), via the entry ``TAIR12 transition'' (``What happened to your genes in TAIR12'').
+
+Opening \url{https://plantgraph.se/tair12} displays the heading ``What happened to your genes in TAIR12'', a brief summary of the Araport11-to-TAIR12 reference switch naming the underlying dataset (\texttt{refdrift-tair12-1.0.1}), two primary workflow tabs (``Look up a gene'', shown by default, and ``Check a gene list''), and an ``About this data'' provenance and download section at the bottom of the page.
+
+\subsection*{Looking Up a Single Gene}
+Under the ``Look up a gene'' tab, the input field ``Gene ID or symbol'' (hint: ``An AGI such as AT1G01010, or a gene symbol such as NAC001.'') paired with the ``Look up'' button accepts a nuclear AGI locus identifier, a TAIR12 gene symbol, an Araport11 gene symbol, or a gene alias up to 64 characters in length. Matching is case-insensitive, and transcript isoform suffixes on AGI codes are stripped automatically (for example, \texttt{AT1G01010.1} is evaluated as \texttt{AT1G01010}; inputs exceeding 64 characters return ``This query is too long''). Typeahead suggestions appear from the second character typed, and selecting a suggestion opens that locus directly by its AGI.
+
+When a query resolves to a single nuclear locus, its full transition record is displayed immediately. When a queried symbol or alias is shared by multiple loci, the page reports \textquotedblleft\textless\textit{name}\textgreater\textquotedblright{} matches $N$ genes, accompanied by ``More than one gene has this name, so none is chosen for you. Open the one you mean.'' and lists each candidate's AGI, symbol, match source, and transition status rather than selecting one arbitrarily. Queries outside the nuclear \texttt{AT[1-5]G} transition catalog return one of five diagnostic messages: ``chloroplast or mitochondrial gene, not covered'' (for example, \texttt{ATCG00490}), ``TAIR12 transposable-element or other ID, not covered by this table'', ``known before Araport11 (2010 TAIR10 / legacy databases), not in Araport11 or TAIR12'', ``not in Araport11 or TAIR12'', or ``not a recognised Arabidopsis gene ID or symbol''.
+
+\subsection*{Checking a Gene List and Exporting Reconciled Tables}
+Under the ``Check a gene list'' tab, users can paste identifiers or multi-column spreadsheet selections into the ``Gene list'' box (hint: ``One AGI or symbol per line, or a table pasted from a spreadsheet. At most 20,000 IDs.''), load a local plain-text \texttt{.txt}, \texttt{.csv}, or \texttt{.tsv} file in the browser via ``Or open a file'' (binary spreadsheets prompt ``This file is not plain text. Save the sheet as CSV or TSV, or paste the column.''), or click ``Try an example list'' to populate six representative AGIs spanning the transition classes (\texttt{AT1G01090}, \texttt{AT1G01010}, \texttt{AT1G01184}, \texttt{AT1G29418}, \texttt{AT1G02228}, and \texttt{AT1G03545}). Once text is present, the page previews the first five parsed rows, reports ``$N$ IDs to check'', and allows the user to override the auto-detected delimiter (``Separated by'': Tab, Comma, Semicolon, or One per line), ``Gene ID column'' (defaulting to the column with the most AGI-like cells), and ``First row is a header'' toggle. Lists exceeding 20,000 entries display ``This list has $N$ IDs; the limit is 20,000.'' without transmitting data. Clicking ``Check the list'' submits only the extracted identifiers for lookup: uploaded files are read locally in the browser, submitted lists are neither stored nor logged, and list contents are never written into the page URL.
+
+Batch results are organized into four interactive panels. First, a summary bar reports ``Matched to one gene'', ``Distinct genes'', ``Ambiguous: choose a gene'', ``Not covered by the table'', ``Could not be read'', and ``Repeats of an earlier entry'' (entries repeating an earlier input string or resolving to an already-counted gene are counted once among distinct genes). Second, ``Status of the genes'' tabulates distinct matched genes per transition status. Third, ``Warnings'' provides clickable filter toggles showing how many genes carry each assay-specific warning; activating one or more toggles restricts the table to affected genes. Fourth, the paginated ``Entries'' table (25 rows per page; columns ``Entry'', ``Gene'', ``Status'', ``Warnings'', and ``Record'') provides a ``Search the entries'' box, a ``Status'' dropdown filter (All entries, each transition status, Ambiguous, Not covered, and Could not be read), ``Show record'' to inspect a gene's full transition card, and ``Choose a gene'' to disambiguate multi-gene symbols with live summary updates. Clicking ``Download TSV'' or ``Download CSV'' downloads \texttt{tair12-check.tsv} or \texttt{tair12-check.csv} containing all entries passing the active search, status filter, and warning toggles in original list order across 14 columns:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.8cm}}
+\toprule
+Exported column & Contents in \texttt{tair12-check.tsv} / \texttt{tair12-check.csv} \\
+\midrule
+\texttt{input} & Query entry exactly as supplied \\
+\texttt{agi} & Matched AGI (for ambiguous names, candidate AGIs joined by ``\texttt{; }'') \\
+\texttt{symbol} & TAIR12 gene symbol \\
+\texttt{araport11\_symbol} & Araport11 gene symbol where it differs from TAIR12 \\
+\texttt{status} & \texttt{unchanged}, \texttt{model\_changed}, \texttt{retired}, \texttt{reassigned}, \texttt{merged}, or \texttt{new\_in\_tair12}; or \texttt{ambiguous}, \texttt{not\_covered}, \texttt{unusable} \\
+\texttt{change\_kind} & For \texttt{model\_changed}: \texttt{utr\_or\_isoform\_only} or \texttt{cds\_or\_biotype} \\
+\texttt{araport11\_location} & TAIR10 span and strand (e.g.\ \texttt{Chr1:3631-5899(+)}) \\
+\texttt{tair12\_location} & Col-CC.v2 span and strand in the same format \\
+\texttt{tss\_shift\_bp (+ = downstream)} & Signed 5$'$ start (TSS) shift in bp along the gene's strand ($+$ toward 3$'$ end) \\
+\texttt{tes\_shift\_bp (+ = downstream)} & Signed 3$'$ end (TES) shift in bp along the gene's strand ($+$ toward 3$'$ end) \\
+\texttt{protein} & Isoform-level protein conservation code \\
+\texttt{targets} & Target AGIs and relation (e.g.\ \texttt{AT1G03540 (merged\_into)}), joined by ``\texttt{; }'' \\
+\texttt{action} & Recommended ``What to do'' guidance (or diagnostic note if not covered) \\
+\texttt{warnings} & Triggered assay-warning labels joined by ``\texttt{; }'' \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Reading a Gene Record: Statuses, Shifts, Protein Labels, and Warnings}
+Each locus record displays, from top to bottom: (1) the AGI identifier and gene symbol; (2) a boxed top notice whenever TAIR12 reassigned that AGI code to a different physical gene (\MovedRelocatedCopy{} relocated-copy AGIs and \MovedNeighbourSwap{} neighbor swaps); (3) how the query matched (``Matched by AGI / TAIR12 symbol / Araport11 symbol / alias''), followed by any differing Araport11 symbol and ``also known as'' aliases; (4) the transition status and one-line explanation; (5) ``What to do:'', giving concrete workflow guidance; (6) side-by-side ``Araport11 (TAIR10)'' and ``TAIR12 (Col-CC.v2)'' chromosome, start--end, strand, and biotype blocks (or ``Not in Araport11'' / ``Not in TAIR12''); (7) strand-oriented ``Start shift (TSS)'' and ``End shift (TES)'' values (such as ``+120~bp, downstream'' or ``$-$45~bp, upstream'', measured along the gene's own strand so downstream points toward its 3$'$ end); (8) ``Protein'' sequence conservation wording; (9) clickable target locus links under ``Merged into'', ``Split into'', or ``Overlaps on Col-CC.v2''; (10) triggered ``Warnings'' stating which experimental assays are affected; and (11) ``See \textless\textit{AGI}\textgreater{} in PlantGraph'' linking to the corresponding PlantGraph gene page when available.
+
+Transition status labels, protein-change classifications, assay warnings, and representative test queries in release \texttt{refdrift-tair12-1.0.1} (which contains no explicit \texttt{Split} records because candidate splits are classified under \texttt{Retired}, as in the main text) are summarized below:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.2cm}}
+\toprule
+Status or protein code & Explanation shown on \texttt{plantgraph.se/tair12} \\
+\midrule
+\multicolumn{2}{l}{\textit{Transition statuses (for the 70 moved/swapped AGIs, the line also states the copy move or neighbor swap):}} \\
+Unchanged & Kept in TAIR12 with the same gene model; only its position moved to Col-CC.v2. \\
+Model changed (UTRs or isoforms) & Kept in TAIR12; its UTRs or isoforms changed. \\
+Model changed (coding sequence or biotype) & Kept in TAIR12; its coding sequence or biotype changed. \\
+Retired & Removed in TAIR12: this ID is no longer an active gene. \\
+Reassigned & Removed from the TAIR12 gene set: reassigned to a repeat or rRNA. \\
+Merged & Merged in TAIR12 into \textless\textit{target AGIs}\textgreater. \\
+New in TAIR12 & New in TAIR12: not in Araport11. \\
+\midrule
+\multicolumn{2}{l}{\textit{Protein-change codes (\texttt{protein} column and ``Protein'' field):}} \\
+\texttt{identical\_isoform\_proteome} & Same proteins: every isoform encodes the protein it encoded in Araport11 \\
+\texttt{longest\_orf\_identical} & Longest protein unchanged; other isoforms differ \\
+\texttt{shared\_isoform\_preserved} & Some proteins kept; the longest one changed \\
+\texttt{all\_proteins\_altered} & All proteins changed: no Araport11 protein remains \\
+\texttt{demoted\_noncoding\_or\_pseudogene} & No longer protein-coding in TAIR12 (non-coding or pseudogene) \\
+\texttt{new\_protein\_coding\_in\_tair12} & New protein-coding gene in TAIR12 \\
+\texttt{not\_protein\_coding} & Not compared: proteins are compared only for coding genes kept in both releases \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{5.8cm}}
+\toprule
+Warning label & Assays affected & Rule triggering warning \\
+\midrule
+Removed lncRNA & Any assay counting lncRNAs & Araport11 \texttt{lncRNA} retired, reassigned, or merged \\
+Start moved & ATAC-seq, ChIP-seq, promoter windows & Coding in both releases and 5$'$ TSS shifted $\ge 50$~bp \\
+End moved & 3$'$ RNA-seq, 3$'$ droplet scRNA-seq & Coding in both releases and 3$'$ TES shifted $\ge 50$~bp \\
+Opposite-strand non-coding RNA & 3$'$ droplet scRNA-seq (antisense reads) & TAIR12 coding gene overlapped on opposite strand by a non-coding gene \\
+All proteins changed & Proteomics & Retained coding gene with no Araport11 protein preserved \\
+Coding sequence or biotype changed & Any coding-gene analysis & Retained locus with altered CDS coordinates or biotype \\
+Now names a different gene copy & Any analysis (boxed top notice) & TAIR moved the AGI to another copy of the gene (\MovedRelocatedCopy{} AGIs) \\
+Took a retired neighbour's gene model & Any analysis (boxed top notice) & TAIR12 gave the AGI a retired neighbor's model (\texttt{AT1G29179}, \texttt{AT5G05420}, \texttt{AT1G19715}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{10.8cm}}
+\toprule
+Worked example query & Returned record or diagnostic message (release \texttt{refdrift-tair12-1.0.1}) \\
+\midrule
+\texttt{AT1G01090} & \texttt{PDH-E1 ALPHA}, Unchanged (first entry of ``Try an example list'') \\
+\texttt{AT1G01010} or \texttt{NAC001} & \texttt{NAC001}, Model changed (UTRs or isoforms) \\
+\texttt{AT1G01184} & \texttt{miPEP165a}, New in TAIR12; warning: Opposite-strand non-coding RNA \\
+\texttt{AT1G29418} & Retired \\
+\texttt{AT1G02228} & Reassigned to a repeat or rRNA \\
+\texttt{AT1G03545} & Merged into \texttt{AT1G03540}; warning: Removed lncRNA \\
+\texttt{AT1G24793} & \texttt{LpxC1}, Model changed; boxed notice ``Now names a different gene copy''; warnings: Start moved, End moved \\
+\texttt{AT1G29179} & Model changed (coding sequence or biotype); boxed notice ``Took a retired neighbour's gene model''; warnings: End moved, Opposite-strand non-coding RNA, All proteins changed, Coding sequence or biotype changed \\
+\texttt{AT2G41650} & Retired (candidate split overlapping new loci \texttt{AT2G49023} and \texttt{AT2G49024}) \\
+\texttt{AT1G3408} & New in TAIR12 (four-digit TAIR12 nuclear identifier) \\
+\texttt{ATCG00490} & ``chloroplast or mitochondrial gene, not covered'' \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Data Provenance, Licensing, Citation, and Scope Limits}
+At the bottom of the page, ``About this data'' documents how \texttt{refdrift} constructed the underlying catalog from the public GFF3 annotations and genome sequences of Araport11 on TAIR10 and TAIR12 on Col-CC.v2 (\texttt{GCA\_978657495.1}), states the active data release (\texttt{refdrift-tair12-1.0.1}, licensed under CC~BY~4.0; DOI shown as ``pending'' until the Zenodo record is minted), provides a ``How to cite'' entry for this study, attributes the moved-gene flags to TAIR's \texttt{TAIR12\_name\_moved\_loci.tsv} and TAIR12 FAQ under the TAIR Terms of Use \citep{reiser2026}, summarizes locus counts per status, and links to the Zenodo archive and GitHub repository (\url{https://github.com/ehsanestaji/refdrift}). Four scope limits apply to the web lookup: (i) coverage is restricted to nuclear \texttt{AT[1-5]G} genes (plastid, mitochondrial, and \texttt{AT[1-5]TE} transposable-element identifiers are reported as not covered); (ii) single queries are capped at 64 characters and batch gene lists at 20,000 entries; (iii) queries are stateless, unlogged, and require no account, so checked lists are not saved on the server; and (iv) all results reflect the pinned release named on the page (\texttt{refdrift-tair12-1.0.1}), which will be incremented explicitly if future TAIR12 updates are issued.
 
 \clearpage
 \begin{table}[!ht]
