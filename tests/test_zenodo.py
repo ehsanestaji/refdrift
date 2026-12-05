@@ -95,6 +95,13 @@ def test_readme_names_only_the_web_page() -> None:
     assert "AI-assisted" not in readme
 
 
+def test_readme_names_the_zenodo_dois() -> None:
+    # The all-versions DOI resolves to the newest package; the paper cites the 1.0.4 version DOI.
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "https://doi.org/10.5281/zenodo.24868010" in readme
+    assert "https://doi.org/10.5281/zenodo.24868011" in readme
+
+
 def test_package_ships_the_list_type_coding_sheet(tmp_path: Path) -> None:
     # The paper (Supplementary Note 1) says the 100-list coding sheet is in the Zenodo archive.
     sheet = tmp_path / "data" / "derived" / "a1" / "list_type_coding_sheet_100.tsv"
