@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from tair12audit.plantgraph_export import DATA_RELEASE
-from tair12audit.zenodo import stage_zenodo_package
+from tair12audit.zenodo import PACKAGE_FILES, stage_zenodo_package
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TAIR_TERMS_URL = "https://phoenixbioinformatics.atlassian.net/wiki/display/COM/TAIR+Terms+of+Use"
@@ -35,11 +36,12 @@ def test_package_ships_code_licence_and_licence_notice(tmp_path: Path) -> None:
 
 
 def test_package_label_is_separate_from_the_data_release(tmp_path: Path) -> None:
-    # 1.0.2 only adds the licence notice; the data and the index's release label stay 1.0.1.
+    # 1.0.2 added the licence notice and 1.0.3 the description; the data and the index's release
+    # label stay 1.0.1.
     pkg_dir = Path(stage_zenodo_package(tmp_path)["package_dir"])
 
     metadata = json.loads((pkg_dir / "ZENODO_METADATA.json").read_text(encoding="utf-8"))
-    assert metadata["version"] == "refdrift-tair12-1.0.2"
+    assert metadata["version"] == "refdrift-tair12-1.0.3"
     assert DATA_RELEASE == "refdrift-tair12-1.0.1"
 
 
@@ -51,3 +53,43 @@ def test_licence_notice_names_both_licences_and_credits_tair() -> None:
     assert "TAIR12_name_moved_loci.tsv" in notice
     assert TAIR_TERMS_URL in notice
     assert "doi:10.1093/genetics/iyaf248" in notice
+
+
+def test_metadata_carries_the_description(tmp_path: Path) -> None:
+    pkg_dir = Path(stage_zenodo_package(tmp_path)["package_dir"])
+    sums = _sums(pkg_dir)
+
+    metadata = json.loads((pkg_dir / "ZENODO_METADATA.json").read_text(encoding="utf-8"))
+    description = metadata["description"]
+    assert description.startswith("<p>")
+    assert "{" not in description and "}" not in description  # every placeholder filled in
+    assert "refdrift-tair12-1.0.3" in description  # the package and the tag that builds it
+    assert DATA_RELEASE in description
+    assert "CC BY 4.0" in description
+    assert "doi:10.1093/genetics/iyaf248" in description
+    assert not re.search(r"\bAI\b", description)  # no AI lookup claimed (TAIR is fine)
+    # the metadata, description included, is covered by the checksums
+    shipped = (pkg_dir / "ZENODO_METADATA.json").read_bytes()
+    assert sums["ZENODO_METADATA.json"] == hashlib.sha256(shipped).hexdigest()
+
+
+def test_description_names_only_files_the_package_ships(tmp_path: Path) -> None:
+    metadata_dir = Path(stage_zenodo_package(tmp_path)["package_dir"])
+    description = json.loads((metadata_dir / "ZENODO_METADATA.json").read_text("utf-8"))[
+        "description"
+    ]
+    shipped = {dst for _src, dst in PACKAGE_FILES} | {"SHA256SUMS.txt"}
+    folders = {dst.split("/")[0] + "/" for dst in shipped if "/" in dst}
+
+    named = re.findall(r"<code>([^<]+)</code>", description)
+    paths = [n for n in named if "/" in n or n == "SHA256SUMS.txt"]
+    assert paths, "the description names the package's files"
+    for path in paths:
+        assert path in shipped or path in folders, path
+
+
+def test_readme_names_only_the_web_page() -> None:
+    # README.md ships in the package; it describes the PlantGraph page and claims no AI lookup.
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "https://plantgraph.se/tair12" in readme
+    assert "AI-assisted" not in readme
