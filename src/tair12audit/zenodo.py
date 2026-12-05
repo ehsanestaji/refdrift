@@ -10,10 +10,10 @@ from typing import Any
 from tair12audit.fetch import sha256_file
 from tair12audit.plantgraph_export import DATA_RELEASE
 
-# The package's own release label. 1.0.2 added the licence notice (LICENSES.md) and 1.0.3 the
-# description below; both leave the data, and the release label inside the lookup index
-# (plantgraph_export.DATA_RELEASE), at 1.0.1.
-PACKAGE_RELEASE = "refdrift-tair12-1.0.3"
+# The package's own release label. 1.0.2 added the licence notice (LICENSES.md), 1.0.3 the
+# description below and 1.0.4 the list-type coding sheet; all leave the data, and the release label
+# inside the lookup index (plantgraph_export.DATA_RELEASE), at 1.0.1.
+PACKAGE_RELEASE = "refdrift-tair12-1.0.4"
 
 # (path in the repository, path in the package). A file that does not exist is skipped.
 PACKAGE_FILES: tuple[tuple[str, str], ...] = (
@@ -46,6 +46,7 @@ PACKAGE_FILES: tuple[tuple[str, str], ...] = (
     ("config/tair12_moved_gene_agis.tsv", "tables/tair12_moved_gene_agis.tsv"),
     ("data/derived/a1/confirmatory_lists.tsv", "tables/confirmatory_lists.tsv"),
     ("data/derived/a1/confirmatory_list_members.json", "tables/confirmatory_list_members.json"),
+    ("data/derived/a1/list_type_coding_sheet_100.tsv", "tables/list_type_coding_sheet_100.tsv"),
     (
         "data/derived/a1/arm_a1_confirmatory_summary.json",
         "tables/arm_a1_confirmatory_summary.json",
@@ -128,8 +129,10 @@ INSDC accessions), with the alignment statistics and a chromosome-alias map.</li
 <em>A. thaliana</em> articles (2010&ndash;2026) sampled for the study. Each has its PMCID, PMID,
 DOI, year, journal, title, whether its supplementary files could be retrieved, and its counts of
 nuclear and outdated AGI mentions. <code>tables/confirmatory_list_members.json</code> holds the
-1,014 gene lists extracted from those supplementary files. The supplementary files themselves are
-not included.</li>
+1,014 gene lists extracted from those supplementary files.
+<code>tables/list_type_coding_sheet_100.tsv</code> is a random sample of 100 of the extracted
+supplementary-table columns, each with the list type the automatic screen gave it and blank columns
+for two independent coders. The supplementary files themselves are not included.</li>
 <li><strong>Lookup index</strong> (<code>tair12_lookup_index/</code>). The transition table as a
 compact JSON index keyed by AGI (also gzipped), with maps from gene symbols and aliases to AGIs.
 It comes with a table of 1,011 AGIs that appear in neither Araport11 nor TAIR12, each with its
@@ -155,7 +158,8 @@ file.</li>
 <p><strong>Versions</strong></p>
 <p>This package, {package_release}, contains data release {data_release}: its tables, chains and
 lookup index are byte-identical to that release. Package refdrift-tair12-1.0.2 added the licence
-files, and {package_release} adds this description and rewords the two README files.</p>
+files, refdrift-tair12-1.0.3 this description and a rewording of the two README files, and
+{package_release} the list-type coding sheet.</p>
 <p>Release refdrift-tair12-1.0.1 repaired 235 TAIR12 gene symbols that the INSDC record writes as
 spreadsheet numbers, for example "ARA 1.00" for ARA1. The original text can still be searched in
 the lookup index.</p>

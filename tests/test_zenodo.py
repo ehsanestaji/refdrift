@@ -36,12 +36,12 @@ def test_package_ships_code_licence_and_licence_notice(tmp_path: Path) -> None:
 
 
 def test_package_label_is_separate_from_the_data_release(tmp_path: Path) -> None:
-    # 1.0.2 added the licence notice and 1.0.3 the description; the data and the index's release
-    # label stay 1.0.1.
+    # 1.0.2 added the licence notice, 1.0.3 the description and 1.0.4 the list-type coding sheet;
+    # the data and the index's release label stay 1.0.1.
     pkg_dir = Path(stage_zenodo_package(tmp_path)["package_dir"])
 
     metadata = json.loads((pkg_dir / "ZENODO_METADATA.json").read_text(encoding="utf-8"))
-    assert metadata["version"] == "refdrift-tair12-1.0.3"
+    assert metadata["version"] == "refdrift-tair12-1.0.4"
     assert DATA_RELEASE == "refdrift-tair12-1.0.1"
 
 
@@ -63,7 +63,7 @@ def test_metadata_carries_the_description(tmp_path: Path) -> None:
     description = metadata["description"]
     assert description.startswith("<p>")
     assert "{" not in description and "}" not in description  # every placeholder filled in
-    assert "refdrift-tair12-1.0.3" in description  # the package and the tag that builds it
+    assert "refdrift-tair12-1.0.4" in description  # the package and the tag that builds it
     assert DATA_RELEASE in description
     assert "CC BY 4.0" in description
     assert "doi:10.1093/genetics/iyaf248" in description
@@ -93,3 +93,19 @@ def test_readme_names_only_the_web_page() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert "https://plantgraph.se/tair12" in readme
     assert "AI-assisted" not in readme
+
+
+def test_package_ships_the_list_type_coding_sheet(tmp_path: Path) -> None:
+    # The paper (Supplementary Note 1) says the 100-list coding sheet is in the Zenodo archive.
+    sheet = tmp_path / "data" / "derived" / "a1" / "list_type_coding_sheet_100.tsv"
+    sheet.parent.mkdir(parents=True)
+    sheet.write_text("paper_id\theuristic_category\tcoder_EE\tcoder_JFM\n", encoding="utf-8")
+
+    pkg_dir = Path(stage_zenodo_package(tmp_path)["package_dir"])
+
+    shipped = (pkg_dir / "tables" / "list_type_coding_sheet_100.tsv").read_bytes()
+    assert shipped == sheet.read_bytes()
+    sums = _sums(pkg_dir)
+    assert sums["tables/list_type_coding_sheet_100.tsv"] == hashlib.sha256(shipped).hexdigest()
+    description = json.loads((pkg_dir / "ZENODO_METADATA.json").read_text("utf-8"))["description"]
+    assert "<code>tables/list_type_coding_sheet_100.tsv</code>" in description
