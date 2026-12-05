@@ -17,8 +17,8 @@ LEGACY_FILE = "tair12_legacy_absent_agis.tsv"
 
 README_DEPLOY = """# Araport11 -> TAIR12 locus lookup index ({release})
 
-This folder holds data only. The lookup page and the AI-assisted lookup that read it are
-PlantGraph's own, at https://plantgraph.se/tair12; refdrift does not ship a page or a tool.
+This folder holds data only. The lookup page that reads it is PlantGraph's own, at
+https://plantgraph.se/tair12; refdrift does not ship a page or a tool.
 
 Files: `tair12_agi_lookup_index.json` (and the same bytes gzipped, `.json.gz`, gzip mtime 0)
 and `{legacy_file}`. The index records `data_release`, `source_annotation`, `git_commit` (the
@@ -43,6 +43,20 @@ original text stays searchable: it is kept in `symbols`, mapped to the same AGI.
 
 
 CODE_PATHS = ("src", "pyproject.toml", "uv.lock")
+
+
+def write_readme_deploy(out_dir: Path, repaired: int) -> None:
+    """Write README_DEPLOY.md, the index folder's README, to out_dir.
+
+    Separate from export_lookup_index so the README can be rewritten without rebuilding the index,
+    whose bytes (and git_commit stamp) a release pins. repaired is the number of '.00' symbols
+    repaired (235 in refdrift-tair12-1.0.1).
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "README_DEPLOY.md").write_text(
+        README_DEPLOY.format(release=DATA_RELEASE, legacy_file=LEGACY_FILE, repaired=repaired),
+        encoding="utf-8",
+    )
 
 
 def current_git_commit(repo_root: Path) -> str:
@@ -113,7 +127,7 @@ def export_lookup_index(
 ) -> dict[str, Any]:
     """Write the lookup index (JSON + gz), the legacy-AGI table and a README to out_dir.
 
-    Data only: the page and AI-assisted lookup at https://plantgraph.se/tair12 are PlantGraph's.
+    Data only: the lookup page at https://plantgraph.se/tair12 is PlantGraph's.
     insdc_symbols maps AGIs to the original INSDC text of repaired symbols ("ARA 1.00"), which
     stays searchable in `symbols`.
     """
@@ -204,12 +218,7 @@ def export_lookup_index(
     if legacy_tsv is not None and legacy_tsv.exists():
         (out_dir / LEGACY_FILE).write_bytes(legacy_tsv.read_bytes())
 
-    (out_dir / "README_DEPLOY.md").write_text(
-        README_DEPLOY.format(
-            release=DATA_RELEASE, legacy_file=LEGACY_FILE, repaired=len(insdc_symbols)
-        ),
-        encoding="utf-8",
-    )
+    write_readme_deploy(out_dir, repaired=len(insdc_symbols))
     return {
         "total_loci": len(loci),
         "indexed_symbols": len(symbols),
