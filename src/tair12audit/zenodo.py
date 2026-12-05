@@ -23,6 +23,7 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
 
     copies = [
         ("LICENSE", "LICENSE"),
+        ("LICENSES.md", "LICENSES.md"),
         ("README.md", "README.md"),
         ("prereg/osf.md", "prereg/osf.md"),
         ("config/sources.yaml", "tables/sources.yaml"),
