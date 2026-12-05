@@ -75,6 +75,10 @@ Example JSON summary emitted by `tair12audit check`:
 
 Third-party downloads live in `data/raw/` (git-ignored) with expected SHA-256 digests pinned in `config/sources.yaml` and `config/geo_beds.yaml`, and sampled non-pilot `PMCID`s pinned in `config/confirmatory_sample_850.json`. Every download is logged with URL, access timestamp, byte count, SHA-256 digest, and licence/terms in `logs/provenance.jsonl`. No subscriber-restricted file is redistributed. The moved-gene list `config/tair12_moved_gene_agis.tsv` is derived from TAIR's `TAIR12_name_moved_loci.tsv` (arabidopsis.org, `Genes/TAIR12_genome_release/TAIR12_validation`; TAIR12 release README, Known Issue #7) and, for three neighbour swaps, the TAIR12 FAQ. It keeps only each AGI, its kind, the TAIR12 gene now at the original copy and TAIR's sequence verdict, and its `source` column cites TAIR's file by name and SHA-256. TAIR's file itself is not redistributed.
 
+## Archive
+
+The data package is archived on Zenodo: https://doi.org/10.5281/zenodo.24868010 always resolves to its newest version. The package of tag `refdrift-tair12-1.0.4` (data release `refdrift-tair12-1.0.1`), the one the paper cites, is https://doi.org/10.5281/zenodo.24868011.
+
 ## Licences
 
 - Code: MIT (`LICENSE`).
