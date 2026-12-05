@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
+from tair12audit.plantgraph_export import DATA_RELEASE
 from tair12audit.zenodo import stage_zenodo_package
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +32,15 @@ def test_package_ships_code_licence_and_licence_notice(tmp_path: Path) -> None:
         shipped = (pkg_dir / name).read_bytes()
         assert shipped == (tmp_path / name).read_bytes(), name
         assert sums[name] == hashlib.sha256(shipped).hexdigest(), name
+
+
+def test_package_label_is_separate_from_the_data_release(tmp_path: Path) -> None:
+    # 1.0.2 only adds the licence notice; the data and the index's release label stay 1.0.1.
+    pkg_dir = Path(stage_zenodo_package(tmp_path)["package_dir"])
+
+    metadata = json.loads((pkg_dir / "ZENODO_METADATA.json").read_text(encoding="utf-8"))
+    assert metadata["version"] == "refdrift-tair12-1.0.2"
+    assert DATA_RELEASE == "refdrift-tair12-1.0.1"
 
 
 def test_licence_notice_names_both_licences_and_credits_tair() -> None:
