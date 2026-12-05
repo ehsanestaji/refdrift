@@ -8,7 +8,10 @@ from pathlib import Path
 from typing import Any
 
 from tair12audit.fetch import sha256_file
-from tair12audit.plantgraph_export import DATA_RELEASE
+
+# The package's own release label. 1.0.2 adds the licence notice (LICENSES.md) and leaves the
+# data, and the release label inside the lookup index (plantgraph_export.DATA_RELEASE), at 1.0.1.
+PACKAGE_RELEASE = "refdrift-tair12-1.0.2"
 
 
 def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
@@ -23,6 +26,7 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
 
     copies = [
         ("LICENSE", "LICENSE"),
+        ("LICENSES.md", "LICENSES.md"),
         ("README.md", "README.md"),
         ("prereg/osf.md", "prereg/osf.md"),
         ("config/sources.yaml", "tables/sources.yaml"),
@@ -104,7 +108,7 @@ def stage_zenodo_package(repo_root: Path) -> dict[str, Any]:
             "Locus Transition Tables, and Reproducibility Manifests"
         ),
         "upload_type": "dataset",
-        "version": DATA_RELEASE,
+        "version": PACKAGE_RELEASE,
         "license": "cc-by-4.0",
         "software_license": "MIT",
         "creators": [
